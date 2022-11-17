@@ -1,0 +1,10 @@
+﻿changer l'image du robot
+
+afficher les vertex, les elements, les obstacles du graph sur la map
+pouvoir définir un point d'arrivée et de départ et faire un graph et PF dessus
+
+
+// TODO : Check if build succed or not
+
+
+
