@@ -16,7 +16,7 @@ using System.Windows.Shapes;
 namespace MecaSim
 {
     /// <summary>
-    /// Interaction logic for MainWindow.xaml
+    /// Logique d'interaction pour MainWindow.xaml
     /// </summary>
     public partial class MainWindow : Window
     {
