@@ -769,6 +769,7 @@ namespace Space_Name_Mecapitronic
             this.textBox_ServerPort.Size = new System.Drawing.Size(40, 20);
             this.textBox_ServerPort.TabIndex = 178;
             this.textBox_ServerPort.Text = "9000";
+            this.textBox_ServerPort.Visible = false;
             // 
             // textBox_ServerAddress
             // 
@@ -777,6 +778,7 @@ namespace Space_Name_Mecapitronic
             this.textBox_ServerAddress.Size = new System.Drawing.Size(89, 20);
             this.textBox_ServerAddress.TabIndex = 178;
             this.textBox_ServerAddress.Text = "192.168.1.39";
+            this.textBox_ServerAddress.Visible = false;
             // 
             // button_ClientSocket
             // 
@@ -787,6 +789,7 @@ namespace Space_Name_Mecapitronic
             this.button_ClientSocket.TabIndex = 177;
             this.button_ClientSocket.Text = "Connect to RPi";
             this.button_ClientSocket.UseVisualStyleBackColor = true;
+            this.button_ClientSocket.Visible = false;
             this.button_ClientSocket.Click += new System.EventHandler(this.button_ClientSocket_Click);
             // 
             // checkBox_Parity
@@ -909,6 +912,7 @@ namespace Space_Name_Mecapitronic
             this.label_Socket.Size = new System.Drawing.Size(98, 20);
             this.label_Socket.TabIndex = 140;
             this.label_Socket.Text = "Socket TCP";
+            this.label_Socket.Visible = false;
             // 
             // comboBox_Port_Serie
             // 
