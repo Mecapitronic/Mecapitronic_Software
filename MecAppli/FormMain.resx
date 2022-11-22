@@ -251,7 +251,7 @@
   <data name="Robot_1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAEEAAAA8CAYAAAA5S9daAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        vwAADr8BOAVTJAAAACZJREFUaEPtwQENAAAAwqD3T20ONyAAAAAAAAAAAAAAAAAAAIA7NT0sAAEQJamy
+        vgAADr4B6kKxwAAAACZJREFUaEPtwQENAAAAwqD3T20ONyAAAAAAAAAAAAAAAAAAAIA7NT0sAAEQJamy
         AAAAAElFTkSuQmCC
 </value>
   </data>
@@ -267,7 +267,7 @@
   <data name="Robot_2.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAEEAAAA8CAYAAAA5S9daAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        vwAADr8BOAVTJAAAACZJREFUaEPtwQENAAAAwqD3T20ONyAAAAAAAAAAAAAAAAAAAIA7NT0sAAEQJamy
+        vgAADr4B6kKxwAAAACZJREFUaEPtwQENAAAAwqD3T20ONyAAAAAAAAAAAAAAAAAAAIA7NT0sAAEQJamy
         AAAAAElFTkSuQmCC
 </value>
   </data>
