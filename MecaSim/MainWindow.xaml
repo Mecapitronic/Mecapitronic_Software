@@ -6,7 +6,40 @@
         xmlns:local="clr-namespace:MecaSim"
         mc:Ignorable="d"
         Title="MainWindow" Width="1280" Height="720" >
-    <Grid>
+    <StackPanel>
+        
+        <!--Bande suppérieure de la page-->
+        <StackPanel VerticalAlignment="Top" Background="AliceBlue">
+            <Label Name="LblNumVersion" Content="V 1.0" HorizontalAlignment="Right"/>
+        </StackPanel>
 
-    </Grid>        
+        <!--Bande du milieu de la page-->
+        <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top">
+            <TabControl TabStripPlacement="Top">
+                
+                <TabItem Name="Vue" HorizontalContentAlignment="Left" VerticalContentAlignment="Top">
+                    <TabItem.Header>
+                            <TextBlock Text="Vue principale" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </TabItem.Header>
+                    
+                </TabItem>
+                <TabItem Name="Config">
+                    <TabItem.Header>
+                        <TextBlock Text="Config" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </TabItem.Header>
+
+                </TabItem>                
+                <TabItem Name="Log">
+                    <TabItem.Header>
+                        <TextBlock Text="Log" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </TabItem.Header>
+
+               
+                </TabItem>
+            </TabControl>
+        </StackPanel>
+        
+        <!--Fin de la page-->
+        
+    </StackPanel>        
 </Window>
