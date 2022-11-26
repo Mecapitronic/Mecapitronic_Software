@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using log4net;
 
 namespace MecaSim
 {
@@ -20,8 +21,15 @@ namespace MecaSim
     /// </summary>
     public partial class MainWindow : Window
     {
+
+        /// <summary>
+        /// Déclaration du LogManager
+        /// </summary>
+        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+
         public MainWindow()
         {
+            log.Info("Lancement de MecaSim");
             InitializeComponent();
         }
     }
