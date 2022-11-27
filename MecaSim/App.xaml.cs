@@ -14,4 +14,16 @@ namespace MecaSim
     public partial class App : Application
     {
     }
+
+    /// <summary>
+    /// Contient les fonctions commune à l'application
+    /// </summary>
+    public static class GlobalFunctions
+    {
+        #region Constantes
+        public static string PATHLOG = @"Log\";
+        public static string LOG = @"Log.xml";
+
+        #endregion
+    }
 }

@@ -23,6 +23,7 @@
                     <TabItem.Header>
                             <TextBlock Text="Vue principale" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </TabItem.Header>
+                    <my:ucParam Valeur="10" TxtApres="apres" TxtAvant="avant"></my:ucParam>
                     
                 </TabItem>
                 <TabItem Name="Config">
@@ -35,8 +36,7 @@
                     <TabItem.Header>
                         <TextBlock Text="Log" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </TabItem.Header>
-
-               
+                    <my:ucLogReader HorizontalAlignment="Left" VerticalAlignment="Top" />
                 </TabItem>
             </TabControl>
         </StackPanel>

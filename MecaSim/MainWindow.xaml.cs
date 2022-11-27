@@ -29,7 +29,10 @@ namespace MecaSim
 
         public MainWindow()
         {
-            log.Info("Lancement de MecaSim");
+            log.Info("Info : Lancement de MecaSim");
+            log.Debug("Debug : Lancement de MecaSim");
+            log.Warn("Warn : Lancement de MecaSim");
+            log.Error("Error : Lancement de MecaSim");
             InitializeComponent();
         }
     }
