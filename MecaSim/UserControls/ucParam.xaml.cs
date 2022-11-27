@@ -17,7 +17,7 @@ using System.Windows.Shapes;
 namespace MecaSim.UserControls
 {
     /// <summary>
-    /// Logique d'interaction pour UserControl1.xaml
+    /// Logique d'interaction pour ucParam.xaml
     /// </summary>
     public partial class ucParam : UserControl, INotifyPropertyChanged
     {
