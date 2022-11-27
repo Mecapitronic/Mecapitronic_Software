@@ -45,16 +45,24 @@ namespace MecaSim.UserControls
               DependencyProperty.Register("TxtAvant", typeof(string), typeof(ucParam));
         public string TxtAvant
         {
-            get { return (string)GetValue(TxtAvantProperty); }
-           
+            get { return (string)GetValue(TxtAvantProperty); }           
             set { SetValue(TxtAvantProperty, value); }
         }
+
         public static readonly DependencyProperty TxtApresProperty =
               DependencyProperty.Register("TxtApres", typeof(string), typeof(ucParam));
         public string TxtApres
         {
             get { return (string)GetValue(TxtApresProperty); }
             set { SetValue(TxtApresProperty, value); }
+        }
+
+        public static readonly DependencyProperty TxtAvantTopProperty =
+              DependencyProperty.Register("TxtAvantTop", typeof(bool), typeof(ucParam), new PropertyMetadata(false));
+        public bool TxtAvantTop
+        {
+            get { return (bool)GetValue(TxtAvantTopProperty); }
+            set { SetValue(TxtAvantTopProperty, value); }
         }
         #endregion
 

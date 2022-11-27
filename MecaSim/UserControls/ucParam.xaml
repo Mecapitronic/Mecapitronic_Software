@@ -4,10 +4,13 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:uc="clr-namespace:MecaSim.UserControls"
-             mc:Ignorable="d" BorderBrush="Black" BorderThickness="1">
-    <StackPanel Name="spParam" Orientation="Horizontal">
-        <Label Name="lblAvant" Content="{Binding Path=TxtAvant, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Margin="0"></Label>
-        <TextBox Name="tbParam" Text="{Binding Path=Valeur, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay, FallbackValue=0}" Margin="0" TextAlignment="Center" VerticalContentAlignment="Center"></TextBox>
-        <Label Name="lblApres" Content="{Binding Path=TxtApres, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Margin="0"></Label>
+             xmlns:Classes="clr-namespace:MecaSim.Classes"
+             mc:Ignorable="d" BorderBrush="Black" BorderThickness="0.1" Width="auto" Height="auto">
+    <StackPanel Name="spParam" Orientation="{Binding Path=TxtAvantTop, Converter={StaticResource BoolToOrientationConverter}}">
+        <Label Name="lblAvant" Content="{Binding Path=TxtAvant, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay, FallbackValue=''}" Margin="0" HorizontalContentAlignment="Left"></Label>
+        <StackPanel Orientation="Horizontal">
+            <TextBox Name="tbParam" Text="{Binding Path=Valeur, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay, FallbackValue=0}" Margin="0" TextAlignment="Right" VerticalContentAlignment="Center" MinWidth="40"></TextBox>
+            <Label Name="lblApres" Content="{Binding Path=TxtApres, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay, FallbackValue=''}" Margin="0"></Label>
+        </StackPanel>
     </StackPanel>
 </UserControl>

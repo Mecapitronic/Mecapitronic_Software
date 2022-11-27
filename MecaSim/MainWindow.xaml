@@ -23,8 +23,14 @@
                     <TabItem.Header>
                             <TextBlock Text="Vue principale" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </TabItem.Header>
-                    <my:ucParam Valeur="10" TxtApres="apres" TxtAvant="avant"></my:ucParam>
+                    <StackPanel Orientation="Vertical" MinWidth="10">
+
+                        <my:ucParam x:Name="X_Robot" Valeur="0" TxtApres="mm" TxtAvant="X Robot" TxtAvantTop="True"/>
+                        <my:ucParam x:Name="Y_Robot" Valeur="0" TxtApres="mm" TxtAvant="Y Robot" TxtAvantTop="True"/>
+                        <my:ucParam x:Name="A_Robot" Valeur="0" TxtApres="deg" TxtAvant="Angle" TxtAvantTop="True"/>
+                    </StackPanel>
                     
+
                 </TabItem>
                 <TabItem Name="Config">
                     <TabItem.Header>
