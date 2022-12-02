@@ -11,7 +11,7 @@ using Space_Name_Mecapitronic.Properties;
 
 namespace Space_Name_Mecapitronic
 {
-    class PictureBoxR : PictureBox
+    class Robot : UserControl
     {
         #region----------------------------------------- Attributs
         private float _angle = 0.0F;
@@ -33,7 +33,7 @@ namespace Space_Name_Mecapitronic
         #endregion
 
         #region ----------------------------------------- Constructeur
-        public PictureBoxR()
+        public Robot()
         {
             this.LocationChanged += new System.EventHandler(this._LocationChanged);
             this.SizeChanged += new System.EventHandler(this._SizeChanged);
@@ -146,7 +146,7 @@ namespace Space_Name_Mecapitronic
                     pen.Dispose();
                 }
             }
-            this.Image = b;
+            this.BackgroundImage = b;
 
             System.Drawing.Drawing2D.GraphicsPath gp = new System.Drawing.Drawing2D.GraphicsPath();
             gp.AddEllipse(0, 0, this.Height, this.Width);
@@ -202,7 +202,7 @@ namespace Space_Name_Mecapitronic
 
         private void _SizeChanged(object sender, EventArgs e)
         {
-            if(this.SizeMode == PictureBoxSizeMode.Zoom)
+            if(this.BackgroundImageLayout == ImageLayout.Zoom)
                 this.Init(SetParent, _firstBitmap, _firstBrush, X, Y, Angle);
         }
 

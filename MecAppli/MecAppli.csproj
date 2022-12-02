@@ -150,8 +150,8 @@
     </Compile>
     <Compile Include="Radar.cs" />
     <Compile Include="RadarItem.cs" />
-    <Compile Include="PictureBoxR.cs">
-      <SubType>Component</SubType>
+    <Compile Include="Robot.cs">
+      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="SerialData.cs" />
     <Compile Include="Settings.cs" />
