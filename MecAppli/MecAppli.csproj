@@ -177,7 +177,8 @@
   <ItemGroup>
     <Content Include="logo_mecapi.ico" />
     <Content Include="Ressources\terrain_2023.png" />
-    <Content Include="Ressources\terrain_2023_2.png" />
+    <Content Include="Ressources\terrain_2023_Full.png" />
+    <Content Include="Ressources\terrain_2023_Img.png" />
     <Content Include="ZedGraph.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

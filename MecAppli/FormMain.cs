@@ -1032,7 +1032,10 @@ namespace Space_Name_Mecapitronic
                     pictureBox_Map.Image = Resources.terrain_2023;
                     break;
                 case 9:
-                    pictureBox_Map.Image = Resources.terrain_2023_2;
+                    pictureBox_Map.Image = Resources.terrain_2023_Full;
+                    break;
+                case 10:
+                    pictureBox_Map.Image = Resources.terrain_2023_Img;
                     break;
                 default:
                     break;

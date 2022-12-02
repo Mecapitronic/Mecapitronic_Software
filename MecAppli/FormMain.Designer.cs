@@ -1078,7 +1078,6 @@ namespace Space_Name_Mecapitronic
             // 
             // pictureBox_Map
             // 
-            this.pictureBox_Map.Image = global::Space_Name_Mecapitronic.Properties.Resources.terrain_2023;
             this.pictureBox_Map.Location = new System.Drawing.Point(466, 25);
             this.pictureBox_Map.Margin = new System.Windows.Forms.Padding(0);
             this.pictureBox_Map.Name = "pictureBox_Map";
