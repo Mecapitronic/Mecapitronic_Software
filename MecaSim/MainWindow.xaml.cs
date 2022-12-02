@@ -34,6 +34,54 @@ namespace MecaSim
             log.Warn("Warn : Lancement de MecaSim");
             log.Error("Error : Lancement de MecaSim");
             InitializeComponent();
+            this.DataContext = this;
+        }
+
+        private bool drag = false;
+        private Point startPt= new Point(0, 0);
+        private void Map_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (drag)
+            {
+                var mp = e.GetPosition(Map);
+                double deltaX = mp.X - startPt.X;
+                double deltaY = mp.Y - startPt.Y;
+
+                var newX = deltaX + Canvas.GetLeft(Robot);
+                var newY = deltaY + Canvas.GetTop(Robot);
+
+                if (newX < 0)
+                    newX = 0;
+                else if (newX + Robot.ActualWidth > Map.ActualWidth)
+                    newX = Map.ActualWidth - Robot.ActualWidth;
+
+                if (newY < 0)
+                    newY = 0;
+                else if (newY + Robot.ActualHeight > Map.ActualHeight)
+                    newY = Map.ActualHeight - Robot.ActualHeight;
+
+                Canvas.SetLeft(Robot, newX);
+                Canvas.SetTop(Robot, newY);
+
+                startPt = mp;
+            }
+
+        }
+
+        private void Map_MouseUp(object sender, MouseButtonEventArgs e)
+        {
+            drag = false;
+            Cursor = Cursors.Hand;
+            Mouse.Capture(null);
+        }
+
+        private void Map_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            drag = true;
+            Cursor = Cursors.Hand;
+            startPt = e.GetPosition(this);
+            Mouse.Capture(this);
+
         }
     }
 }

@@ -9,7 +9,7 @@
         mc:Ignorable="d"
         Title="MainWindow" Width="1280" Height="720" >
     <StackPanel>
-        
+
         <!--Bande suppérieure de la page-->
         <StackPanel VerticalAlignment="Top" Background="AliceBlue">
             <Label Name="LblNumVersion" Content="V 1.0" HorizontalAlignment="Right"/>
@@ -18,18 +18,22 @@
         <!--Bande du milieu de la page-->
         <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top">
             <TabControl TabStripPlacement="Top">
-                
+
                 <TabItem Name="Vue" HorizontalContentAlignment="Left" VerticalContentAlignment="Top">
                     <TabItem.Header>
-                            <TextBlock Text="Vue principale" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <TextBlock Text="Vue principale" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </TabItem.Header>
-                    <StackPanel Orientation="Vertical" MinWidth="10">
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel x:Name="DataRobot" Orientation="Vertical" MinWidth="10">
 
-                        <my:ucParam x:Name="X_Robot" Valeur="0" TxtApres="mm" TxtAvant="X Robot" TxtAvantTop="True"/>
-                        <my:ucParam x:Name="Y_Robot" Valeur="0" TxtApres="mm" TxtAvant="Y Robot" TxtAvantTop="True"/>
-                        <my:ucParam x:Name="A_Robot" Valeur="0" TxtApres="deg" TxtAvant="Angle" TxtAvantTop="True"/>
+                            <my:ucParam x:Name="X_Robot" Valeur="{Binding X, ElementName=Robot}" TxtApres="mm" TxtAvant="X Robot" TxtAvantTop="True"/>
+                            <my:ucParam x:Name="Y_Robot" Valeur="{Binding Y, ElementName=Robot}" TxtApres="mm" TxtAvant="Y Robot" TxtAvantTop="True"/>
+                            <my:ucParam x:Name="A_Robot" Valeur="0" TxtApres="deg" TxtAvant="Angle" TxtAvantTop="True"/>
+                        </StackPanel>
+                        <Canvas x:Name="Map" MouseMove="Map_MouseMove" MouseUp="Map_MouseUp" MouseDown="Map_MouseDown" Width="500" Height="500">
+                            <my:ucRobot x:Name="Robot" Opacity="0.75" Canvas.Left="{Binding Valeur, ElementName=X_Robot}" Canvas.Top="{Binding Valeur, ElementName=Y_Robot}"/>
+                        </Canvas>
                     </StackPanel>
-                    
 
                 </TabItem>
                 <TabItem Name="Config">
@@ -37,7 +41,7 @@
                         <TextBlock Text="Config" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </TabItem.Header>
 
-                </TabItem>                
+                </TabItem>
                 <TabItem Name="Log">
                     <TabItem.Header>
                         <TextBlock Text="Log" HorizontalAlignment="Center" VerticalAlignment="Center" />
@@ -46,8 +50,8 @@
                 </TabItem>
             </TabControl>
         </StackPanel>
-        
+
         <!--Fin de la page-->
-        
-    </StackPanel>        
+
+    </StackPanel>
 </Window>
