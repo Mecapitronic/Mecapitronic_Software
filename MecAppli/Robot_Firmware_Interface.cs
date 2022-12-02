@@ -6,6 +6,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.IO;
 using System.Threading;
 using System.Windows.Forms;
 
@@ -59,31 +60,34 @@ namespace Space_Name_Mecapitronic
         Thread threadFirmware;
         private void pictureBox_START_PILOT_Click(object sender, EventArgs e)
         {
-            if (!Running)
+            if (File.Exists(FirmwareRobot.DLL))
             {
-                ClearLCD();
-                //Initialise the dsPIC INPUT/OUTPUT
-                FirmwareRobot.InitDsPIC();
-                //This does not start the Pilot
-                threadFirmware = new Thread(new ThreadStart(FirmwarePILOT));
-                threadFirmware.Name = "threadFirmwarePILOT";
-                threadFirmware.Start();
-                //FirmwareReturn should be 0
-                Thread.Sleep(1);
-                Running = true;
-                pictureBox_START_PILOT.Image = Properties.Resources.ON;
-                //pictureBox_START_PILOT.Enabled = true;
-                //button_START_PILOT.Enabled = true;
-                button_START_PILOT.Visible = true;
+                if (!Running)
+                {
+                    ClearLCD();
+                    //Initialise the dsPIC INPUT/OUTPUT
+                    FirmwareRobot.InitDsPIC();
+                    //This does not start the Pilot
+                    threadFirmware = new Thread(new ThreadStart(FirmwarePILOT));
+                    threadFirmware.Name = "threadFirmwarePILOT";
+                    threadFirmware.Start();
+                    //FirmwareReturn should be 0
+                    Thread.Sleep(1);
+                    Running = true;
+                    pictureBox_START_PILOT.Image = Properties.Resources.ON;
+                    //pictureBox_START_PILOT.Enabled = true;
+                    //button_START_PILOT.Enabled = true;
+                    button_START_PILOT.Visible = true;
 
-                timer_maj_composant.Start();
-            }
-            else
-            {
-                //Stop all thread
-                FirmwareRobot.AbortFirmware();
-                pictureBox_SELECT.Image = Properties.Resources.LEFT;
-                pictureBox_SWITCH.Image = Properties.Resources.LEFT;
+                    timer_maj_composant.Start();
+                }
+                else
+                {
+                    //Stop all thread
+                    FirmwareRobot.AbortFirmware();
+                    pictureBox_SELECT.Image = Properties.Resources.LEFT;
+                    pictureBox_SWITCH.Image = Properties.Resources.LEFT;
+                }
             }
         }
         private void FirmwarePILOT()
