@@ -29,7 +29,7 @@ namespace Space_Name_Mecapitronic
     {
         //public const string DLL = "..\\Firmware\\Output\\Firmware.dll";
         //public const string DLL = "..\\Mecapitronic_Firmware\\Debug\\Firmware.dll";
-        public const string DLL = "Firmware.dll";
+        public const string DLL = @"Firmware.dll";
 
         #region Structures
         [StructLayout(LayoutKind.Sequential)]
