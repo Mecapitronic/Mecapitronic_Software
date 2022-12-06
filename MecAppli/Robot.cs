@@ -11,7 +11,7 @@ using Space_Name_Mecapitronic.Properties;
 
 namespace Space_Name_Mecapitronic
 {
-    class Robot : UserControl
+    public class Robot : UserControl
     {
         #region----------------------------------------- Attributs
         private float _angle = 0.0F;
@@ -26,7 +26,7 @@ namespace Space_Name_Mecapitronic
         private int firstx;
         private int firsty;
         private float firstrot;
-        private ToolTip _tooltip;
+        //private ToolTip _tooltip;
         private int MAX_RADAR;
         private bool initialized=false;
         private int tolerance;
@@ -43,9 +43,9 @@ namespace Space_Name_Mecapitronic
             this.MouseMove += new System.Windows.Forms.MouseEventHandler(this._MouseMove);
             this.MouseUp += new System.Windows.Forms.MouseEventHandler(this._MouseUp);
 
-            this.PreviewKeyDown += new System.Windows.Forms.PreviewKeyDownEventHandler(this._PreviewKeyDown);
+            this.PreviewKeyDown += new PreviewKeyDownEventHandler(this._PreviewKeyDown);
 
-
+            /*
             System.Windows.Forms.ContextMenu contextMenu1;
             contextMenu1 = new System.Windows.Forms.ContextMenu();
             System.Windows.Forms.MenuItem menuItem1;
@@ -64,7 +64,8 @@ namespace Space_Name_Mecapitronic
             menuItem3.Text = "Soon";
 
             this.ContextMenu = contextMenu1;
-
+            */
+            /*
             // Create the ToolTip and associate with the Form container.
             _tooltip = new ToolTip();
 
@@ -76,7 +77,7 @@ namespace Space_Name_Mecapitronic
             _tooltip.ShowAlways = false;
 
             // Set up the ToolTip text
-            _tooltip.SetToolTip(this, "Wait for it...");
+            _tooltip.SetToolTip(this, "Wait for it...");*/
         }
         #endregion
 
@@ -322,7 +323,7 @@ namespace Space_Name_Mecapitronic
         {
             this.Focus();
             this.BringToFront();
-            _UpdateToolTip();
+            //_UpdateToolTip();
         }
 
         private void _PreviewKeyDown(object sender, PreviewKeyDownEventArgs e)
@@ -358,7 +359,7 @@ namespace Space_Name_Mecapitronic
             }
             this.Refresh();
         }
-
+        /*
         private void _UpdateToolTip()
         {
             if (initialized)
@@ -368,7 +369,7 @@ namespace Space_Name_Mecapitronic
                                     "\n" + "Ang: " + this._angle);
             }
         }
-
+        */
         private int pixel2mm(int pixel)
         {
             double _tmp = pixel;

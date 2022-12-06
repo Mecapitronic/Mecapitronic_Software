@@ -111,6 +111,18 @@
     <Compile Include="SplashScreen.Designer.cs">
       <DependentUpon>SplashScreen.cs</DependentUpon>
     </Compile>
+    <Compile Include="ucRobot.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ucRobot.Designer.cs">
+      <DependentUpon>ucRobot.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ucTerrain.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ucTerrain.Designer.cs">
+      <DependentUpon>ucTerrain.cs</DependentUpon>
+    </Compile>
     <Compile Include="Vertex.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -120,6 +132,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="SplashScreen.resx">
       <DependentUpon>SplashScreen.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ucRobot.resx">
+      <DependentUpon>ucRobot.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ucTerrain.resx">
+      <DependentUpon>ucTerrain.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Keys.cs" />
     <Compile Include="FormConfigCOM.cs">

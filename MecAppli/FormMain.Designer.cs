@@ -118,12 +118,13 @@ namespace Space_Name_Mecapitronic
             this.menuItem_Delete = new System.Windows.Forms.ToolStripMenuItem();
             this.timer_transmit_uart = new System.Windows.Forms.Timer(this.components);
             this.timer_manual_receive = new System.Windows.Forms.Timer(this.components);
-            this.robot_Interface = new Space_Name_Mecapitronic.Robot_Firmware_Interface();
+            this.pictureBox_Map = new System.Windows.Forms.PictureBox();
+            this.ucTerrain1 = new Space_Name_Mecapitronic.ucTerrain();
             this.Robot_1 = new Space_Name_Mecapitronic.Robot();
             this.Pf_End = new Space_Name_Mecapitronic.Robot();
             this.Robot_2 = new Space_Name_Mecapitronic.Robot();
             this.Pf_Start = new Space_Name_Mecapitronic.Robot();
-            this.pictureBox_Map = new System.Windows.Forms.PictureBox();
+            this.robot_Interface = new Space_Name_Mecapitronic.Robot_Firmware_Interface();
             this.menu_Principal.SuspendLayout();
             this.panel_Robot.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox_Repere)).BeginInit();
@@ -671,7 +672,7 @@ namespace Space_Name_Mecapitronic
             // 
             this.buttonGraph.Location = new System.Drawing.Point(20, 514);
             this.buttonGraph.Name = "buttonGraph";
-            this.buttonGraph.Size = new System.Drawing.Size(94, 24);
+            this.buttonGraph.Size = new System.Drawing.Size(112, 24);
             this.buttonGraph.TabIndex = 169;
             this.buttonGraph.Text = "Graphiques";
             this.buttonGraph.UseVisualStyleBackColor = true;
@@ -992,90 +993,6 @@ namespace Space_Name_Mecapitronic
             // 
             this.timer_manual_receive.Tick += new System.EventHandler(this.timer_manual_receive_Tick);
             // 
-            // robot_Interface
-            // 
-            this.robot_Interface.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.robot_Interface.Location = new System.Drawing.Point(1034, 25);
-            this.robot_Interface.Margin = new System.Windows.Forms.Padding(4);
-            this.robot_Interface.Name = "robot_Interface";
-            this.robot_Interface.Size = new System.Drawing.Size(215, 524);
-            this.robot_Interface.TabIndex = 170;
-            this.robot_Interface.Visible = false;
-            // 
-            // Robot_1
-            // 
-            this.Robot_1.Angle = 0F;
-            this.Robot_1.BackColor = System.Drawing.Color.Transparent;
-            this.Robot_1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("Robot_1.BackgroundImage")));
-            this.Robot_1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.Robot_1.ImageOpacity = 100F;
-            this.Robot_1.IsMovable = true;
-            this.Robot_1.Location = new System.Drawing.Point(-30, -3022);
-            this.Robot_1.Name = "Robot_1";
-            this.Robot_1.radar = null;
-            this.Robot_1.SetParent = this;
-            this.Robot_1.Size = new System.Drawing.Size(60, 65);
-            this.Robot_1.TabIndex = 174;
-            this.Robot_1.TabStop = false;
-            this.Robot_1.Tolerance = 0;
-            this.Robot_1.X = 0;
-            this.Robot_1.Y = 3625;
-            // 
-            // Pf_End
-            // 
-            this.Pf_End.Angle = 0F;
-            this.Pf_End.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("Pf_End.BackgroundImage")));
-            this.Pf_End.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.Pf_End.ImageOpacity = 100F;
-            this.Pf_End.IsMovable = false;
-            this.Pf_End.Location = new System.Drawing.Point(-4, -2993);
-            this.Pf_End.Name = "Pf_End";
-            this.Pf_End.radar = null;
-            this.Pf_End.SetParent = this;
-            this.Pf_End.Size = new System.Drawing.Size(8, 8);
-            this.Pf_End.TabIndex = 176;
-            this.Pf_End.TabStop = false;
-            this.Pf_End.Tolerance = 0;
-            this.Pf_End.X = 0;
-            this.Pf_End.Y = 3624;
-            // 
-            // Robot_2
-            // 
-            this.Robot_2.Angle = 0F;
-            this.Robot_2.BackColor = System.Drawing.Color.Transparent;
-            this.Robot_2.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("Robot_2.BackgroundImage")));
-            this.Robot_2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.Robot_2.ImageOpacity = 50F;
-            this.Robot_2.IsMovable = true;
-            this.Robot_2.Location = new System.Drawing.Point(-30, -3022);
-            this.Robot_2.Name = "Robot_2";
-            this.Robot_2.radar = null;
-            this.Robot_2.SetParent = this;
-            this.Robot_2.Size = new System.Drawing.Size(60, 65);
-            this.Robot_2.TabIndex = 175;
-            this.Robot_2.TabStop = false;
-            this.Robot_2.Tolerance = 0;
-            this.Robot_2.X = 0;
-            this.Robot_2.Y = 3625;
-            // 
-            // Pf_Start
-            // 
-            this.Pf_Start.Angle = 0F;
-            this.Pf_Start.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("Pf_Start.BackgroundImage")));
-            this.Pf_Start.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.Pf_Start.ImageOpacity = 100F;
-            this.Pf_Start.IsMovable = false;
-            this.Pf_Start.Location = new System.Drawing.Point(-4, -2993);
-            this.Pf_Start.Name = "Pf_Start";
-            this.Pf_Start.radar = null;
-            this.Pf_Start.SetParent = this;
-            this.Pf_Start.Size = new System.Drawing.Size(8, 8);
-            this.Pf_Start.TabIndex = 176;
-            this.Pf_Start.TabStop = false;
-            this.Pf_Start.Tolerance = 0;
-            this.Pf_Start.X = 0;
-            this.Pf_Start.Y = 3624;
-            // 
             // pictureBox_Map
             // 
             this.pictureBox_Map.Location = new System.Drawing.Point(466, 25);
@@ -1089,6 +1006,98 @@ namespace Space_Name_Mecapitronic
             this.pictureBox_Map.DoubleClick += new System.EventHandler(this.pictureBox_Map_DoubleClick);
             this.pictureBox_Map.MouseMove += new System.Windows.Forms.MouseEventHandler(this.pictureBox_Map_MouseMove);
             // 
+            // ucTerrain1
+            // 
+            this.ucTerrain1.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.ucTerrain1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("ucTerrain1.BackgroundImage")));
+            this.ucTerrain1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.ucTerrain1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.ucTerrain1.Location = new System.Drawing.Point(500, 51);
+            this.ucTerrain1.Margin = new System.Windows.Forms.Padding(0);
+            this.ucTerrain1.Name = "ucTerrain1";
+            this.ucTerrain1.Size = new System.Drawing.Size(386, 533);
+            this.ucTerrain1.TabIndex = 177;
+            // 
+            // Robot_1
+            // 
+            this.Robot_1.Angle = 0F;
+            this.Robot_1.BackColor = System.Drawing.Color.Transparent;
+            this.Robot_1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("Robot_1.BackgroundImage")));
+            this.Robot_1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.Robot_1.ImageOpacity = 100F;
+            this.Robot_1.IsMovable = true;
+            this.Robot_1.Location = new System.Drawing.Point(594, -208);
+            this.Robot_1.Name = "Robot_1";
+            this.Robot_1.SetParent = this;
+            this.Robot_1.Size = new System.Drawing.Size(60, 65);
+            this.Robot_1.TabIndex = 174;
+            this.Robot_1.TabStop = false;
+            this.Robot_1.Tolerance = 0;
+            this.Robot_1.X = 624;
+            this.Robot_1.Y = 811;
+            // 
+            // Pf_End
+            // 
+            this.Pf_End.Angle = 0F;
+            this.Pf_End.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("Pf_End.BackgroundImage")));
+            this.Pf_End.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.Pf_End.ImageOpacity = 100F;
+            this.Pf_End.IsMovable = false;
+            this.Pf_End.Location = new System.Drawing.Point(-4, -6008);
+            this.Pf_End.Name = "Pf_End";
+            this.Pf_End.SetParent = this;
+            this.Pf_End.Size = new System.Drawing.Size(8, 8);
+            this.Pf_End.TabIndex = 176;
+            this.Pf_End.TabStop = false;
+            this.Pf_End.Tolerance = 0;
+            this.Pf_End.X = 0;
+            this.Pf_End.Y = 6639;
+            // 
+            // Robot_2
+            // 
+            this.Robot_2.Angle = 0F;
+            this.Robot_2.BackColor = System.Drawing.Color.Transparent;
+            this.Robot_2.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("Robot_2.BackgroundImage")));
+            this.Robot_2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.Robot_2.ImageOpacity = 50F;
+            this.Robot_2.IsMovable = true;
+            this.Robot_2.Location = new System.Drawing.Point(500, -240);
+            this.Robot_2.Name = "Robot_2";
+            this.Robot_2.SetParent = this;
+            this.Robot_2.Size = new System.Drawing.Size(60, 65);
+            this.Robot_2.TabIndex = 175;
+            this.Robot_2.TabStop = false;
+            this.Robot_2.Tolerance = 0;
+            this.Robot_2.X = 530;
+            this.Robot_2.Y = 843;
+            // 
+            // Pf_Start
+            // 
+            this.Pf_Start.Angle = 0F;
+            this.Pf_Start.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("Pf_Start.BackgroundImage")));
+            this.Pf_Start.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.Pf_Start.ImageOpacity = 100F;
+            this.Pf_Start.IsMovable = false;
+            this.Pf_Start.Location = new System.Drawing.Point(-4, -6008);
+            this.Pf_Start.Name = "Pf_Start";
+            this.Pf_Start.SetParent = this;
+            this.Pf_Start.Size = new System.Drawing.Size(8, 8);
+            this.Pf_Start.TabIndex = 176;
+            this.Pf_Start.TabStop = false;
+            this.Pf_Start.Tolerance = 0;
+            this.Pf_Start.X = 0;
+            this.Pf_Start.Y = 6639;
+            // 
+            // robot_Interface
+            // 
+            this.robot_Interface.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.robot_Interface.Location = new System.Drawing.Point(1034, 25);
+            this.robot_Interface.Margin = new System.Windows.Forms.Padding(4);
+            this.robot_Interface.Name = "robot_Interface";
+            this.robot_Interface.Size = new System.Drawing.Size(215, 524);
+            this.robot_Interface.TabIndex = 170;
+            this.robot_Interface.Visible = false;
+            // 
             // Form_Mecapi
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1096,6 +1105,7 @@ namespace Space_Name_Mecapitronic
             this.AutoSize = true;
             this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.ClientSize = new System.Drawing.Size(1257, 596);
+            this.Controls.Add(this.ucTerrain1);
             this.Controls.Add(this.Robot_1);
             this.Controls.Add(this.Pf_End);
             this.Controls.Add(this.Robot_2);
@@ -1224,6 +1234,7 @@ namespace Space_Name_Mecapitronic
         private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem6;
         private System.Windows.Forms.Button button_MAJVisiGraph;
         private System.Windows.Forms.ToolStripMenuItem menuItemSplashScreen;
+        private ucTerrain ucTerrain1;
     }
 }
 
