@@ -26,12 +26,16 @@
                     <StackPanel Orientation="Horizontal">
                         <StackPanel x:Name="DataRobot" Orientation="Vertical" MinWidth="10">
 
-                            <my:ucParam x:Name="X_Robot" Valeur="{Binding X, ElementName=Robot}" TxtApres="mm" TxtAvant="X Robot" TxtAvantTop="True"/>
-                            <my:ucParam x:Name="Y_Robot" Valeur="{Binding Y, ElementName=Robot}" TxtApres="mm" TxtAvant="Y Robot" TxtAvantTop="True"/>
+                            <my:ucParam x:Name="X_Robot" Valeur="{Binding X, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Robot" TxtAvantTop="True"/>
+                            <my:ucParam x:Name="Y_Robot" Valeur="{Binding Y, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot" TxtAvantTop="True"/>
                             <my:ucParam x:Name="A_Robot" Valeur="0" TxtApres="deg" TxtAvant="Angle" TxtAvantTop="True"/>
+                            <TextBox x:Name="textBox_Mouse" TextWrapping="Wrap" Text="TextBox" Width="auto"/>
                         </StackPanel>
-                        <Canvas x:Name="Map" MouseMove="Map_MouseMove" MouseUp="Map_MouseUp" MouseDown="Map_MouseDown" Width="500" Height="500">
-                            <my:ucRobot x:Name="Robot" Opacity="0.75" Canvas.Left="{Binding Valeur, ElementName=X_Robot}" Canvas.Top="{Binding Valeur, ElementName=Y_Robot}"/>
+                        <Canvas x:Name="Map" Width="400" Height="600" MouseMove="Map_MouseMove">
+                            <Canvas.Background>
+                                <ImageBrush ImageSource="/Ressources/terrain_2023.png" Stretch="Uniform"/>
+                            </Canvas.Background>
+                            <my:ucRobot x:Name="Robot" Opacity="0.75" Canvas.Left="100" Canvas.Top="100"/>
                         </Canvas>
                     </StackPanel>
 

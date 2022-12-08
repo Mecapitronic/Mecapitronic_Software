@@ -15,4 +15,8 @@
     <PackageReference Include="log4net" Version="2.0.15" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Resource Include="Ressources\terrain_2023.png" />
+  </ItemGroup>
+
 </Project>

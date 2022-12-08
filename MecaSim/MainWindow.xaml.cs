@@ -34,54 +34,27 @@ namespace MecaSim
             log.Warn("Warn : Lancement de MecaSim");
             log.Error("Error : Lancement de MecaSim");
             InitializeComponent();
-            this.DataContext = this;
+            //this.DataContext = this;
+            Map.DataContext = this;
+            Robot.DataContext = this;
         }
 
-        private bool drag = false;
-        private Point startPt= new Point(0, 0);
         private void Map_MouseMove(object sender, MouseEventArgs e)
         {
-            if (drag)
-            {
-                var mp = e.GetPosition(Map);
-                double deltaX = mp.X - startPt.X;
-                double deltaY = mp.Y - startPt.Y;
-
-                var newX = deltaX + Canvas.GetLeft(Robot);
-                var newY = deltaY + Canvas.GetTop(Robot);
-
-                if (newX < 0)
-                    newX = 0;
-                else if (newX + Robot.ActualWidth > Map.ActualWidth)
-                    newX = Map.ActualWidth - Robot.ActualWidth;
-
-                if (newY < 0)
-                    newY = 0;
-                else if (newY + Robot.ActualHeight > Map.ActualHeight)
-                    newY = Map.ActualHeight - Robot.ActualHeight;
-
-                Canvas.SetLeft(Robot, newX);
-                Canvas.SetTop(Robot, newY);
-
-                startPt = mp;
-            }
-
+            textBox_Mouse.Text = String.Format("Mouse X: {0}; Y: {1}", pixel2mm((int)e.GetPosition(Map).X), pixel2mm((int)(Map.Height - e.GetPosition(Map).Y)));
         }
 
-        private void Map_MouseUp(object sender, MouseButtonEventArgs e)
+        public int pixel2mm(int pixel)
         {
-            drag = false;
-            Cursor = Cursors.Hand;
-            Mouse.Capture(null);
+            double _tmp = pixel;
+            _tmp = _tmp * 3000 / Map.Width;
+            return (int)_tmp;
         }
 
-        private void Map_MouseDown(object sender, MouseButtonEventArgs e)
+        public int mm2pixel(int mm)
         {
-            drag = true;
-            Cursor = Cursors.Hand;
-            startPt = e.GetPosition(this);
-            Mouse.Capture(this);
-
+            double _tmp = mm * Map.Width / 3000;
+            return (int)_tmp;
         }
     }
 }
