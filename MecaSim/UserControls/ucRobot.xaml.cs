@@ -13,6 +13,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Xml.Linq;
 
 namespace MecaSim.UserControls
 {
@@ -30,29 +31,43 @@ namespace MecaSim.UserControls
         private int _x;
         public int X
         {
-            get { return _x; }
+            //get { return _x; }
             set { _x = value; }
-            //get { return (int)(Canvas.GetLeft(this) + this.Width / 2); }
-            //set { /*Canvas.SetLeft(this, value - this.Width / 2);*/ }
+            get { return (int)(Canvas.GetLeft(this) + this.Width / 2); }
+            //set { Canvas.SetLeft(this, value - this.Width / 2); }
         }
 
         private int _y;
         public int Y
         {
-            get { return _y; }
+            //get { return _y; }
             set { _y = value; }
-            //get { return Canvas.GetBottom(this) + this.Height / 2; }
-            //set { /*Canvas.SetBottom(this, value - this.Height / 2);*/ }
+            get { return (int)(Canvas.GetTop(this) + this.Height / 2); }
+            //set { Canvas.SetTop(this, value - this.Height / 2); }
         }
 
         protected bool isDragging;
         protected bool isRotating;
         private Point clickPosition;
-        private TranslateTransform originTT;
+        private double originX = 0;
+        private double originY = 0;
+        private double originA = 0;
+
         private void myRobot_MouseDown(object sender, MouseButtonEventArgs e)
         {
             var draggableControl = sender as ucRobot;
-            originTT = draggableControl.RenderTransform as TranslateTransform ?? new TranslateTransform();
+            originX = Canvas.GetLeft(this);
+            originY = Canvas.GetTop(this);
+            RotateTransform rotation = this.RenderTransform as RotateTransform;
+            if (rotation == null)
+            {
+                draggableControl.RenderTransform = new RotateTransform(0, this.Width / 2, this.Height / 2);
+            }
+            else
+            {
+                originA = rotation.Angle;
+            }
+
             if (e.LeftButton == MouseButtonState.Pressed)
             {
                 isDragging = true;
@@ -80,17 +95,12 @@ namespace MecaSim.UserControls
             Point currentPosition = e.GetPosition(this.Parent as UIElement);
             if (isDragging && draggableControl != null)
             {
-                var transform = draggableControl.RenderTransform as TranslateTransform ?? new TranslateTransform();
-                transform.X = originTT.X + (currentPosition.X - clickPosition.X);
-                transform.Y = originTT.Y + (currentPosition.Y - clickPosition.Y);
-                draggableControl.RenderTransform = new TranslateTransform(transform.X, transform.Y);
+                Canvas.SetLeft(this, originX + (currentPosition.X - clickPosition.X));
+                Canvas.SetTop(this, originY + (currentPosition.Y - clickPosition.Y));
             }
             if (isRotating && draggableControl != null)
             {
-                var transform = draggableControl.RenderTransform as RotateTransform ?? new RotateTransform();
-                transform.Angle = originTT.X + (currentPosition.X - clickPosition.X);
-                draggableControl.RenderTransform = new RotateTransform(transform.Angle);
-                //this.RenderTransform = new RotateTransform(originTT.X + (currentPosition.X - clickPosition.X), this.Width/2,this.Height/2);
+               ((RotateTransform)draggableControl.RenderTransform).Angle =originA + (currentPosition.X - clickPosition.X);
             }
         }
     }
