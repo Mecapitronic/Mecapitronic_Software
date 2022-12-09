@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Reflection.Metadata;
 using System.Text;
@@ -20,34 +21,58 @@ namespace MecaSim.UserControls
     /// <summary>
     /// Logique d'interaction pour ucRobot.xaml
     /// </summary>
-    public partial class ucRobot : UserControl
+    public partial class ucRobot : UserControl, INotifyPropertyChanged
     {
+        #region INotifyPropertyChanged members
+        public event PropertyChangedEventHandler PropertyChanged;
+        private void OnPropertyChanged(string propertyName)
+        {
+            if (PropertyChanged != null)
+                PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+        }
+        #endregion
+
         public ucRobot()
         {
             InitializeComponent();
             //Déclaration du DataContext
             myRobot.DataContext = this;
         }
-        private int _x;
+        private int _x = 0;
         public int X
         {
-            //get { return _x; }
-            set { _x = value; }
-            get { return (int)(Canvas.GetLeft(this) + this.Width / 2); }
-            //set { Canvas.SetLeft(this, value - this.Width / 2); }
+            get { return _x; }
+            set
+            {
+                _x = value;
+                OnPropertyChanged("X");
+            }
         }
 
-        private int _y;
+        private int _y = 0;
         public int Y
         {
-            //get { return _y; }
-            set { _y = value; }
-            get { return (int)(Canvas.GetTop(this) + this.Height / 2); }
-            //set { Canvas.SetTop(this, value - this.Height / 2); }
+            get { return _y; }
+            set
+            {
+                _y = value;
+                OnPropertyChanged("Y");
+            }
         }
 
-        protected bool isDragging;
-        protected bool isRotating;
+        public double Angle
+        {
+            get { return rot.Angle; }
+            set
+            {
+                rot.Angle = value;
+                OnPropertyChanged("Angle");
+            }
+        }
+
+        #region MouseMove Event
+        private bool isDragging;
+        private bool isRotating;
         private Point clickPosition;
         private double originX = 0;
         private double originY = 0;
@@ -58,16 +83,7 @@ namespace MecaSim.UserControls
             var draggableControl = sender as ucRobot;
             originX = Canvas.GetLeft(this);
             originY = Canvas.GetTop(this);
-            RotateTransform rotation = this.RenderTransform as RotateTransform;
-            if (rotation == null)
-            {
-                draggableControl.RenderTransform = new RotateTransform(0, this.Width / 2, this.Height / 2);
-            }
-            else
-            {
-                originA = rotation.Angle;
-            }
-
+            originA = rot.Angle;
             if (e.LeftButton == MouseButtonState.Pressed)
             {
                 isDragging = true;
@@ -86,7 +102,6 @@ namespace MecaSim.UserControls
             isRotating = false;
             var draggable = sender as ucRobot;
             draggable.ReleaseMouseCapture();
-
         }
 
         private void myRobot_MouseMove(object sender, MouseEventArgs e)
@@ -100,8 +115,9 @@ namespace MecaSim.UserControls
             }
             if (isRotating && draggableControl != null)
             {
-               ((RotateTransform)draggableControl.RenderTransform).Angle =originA + (currentPosition.X - clickPosition.X);
+                Angle = originA + (currentPosition.X - clickPosition.X);
             }
         }
+        #endregion
     }
 }

@@ -28,14 +28,14 @@
 
                             <my:ucParam x:Name="X_Robot" Valeur="{Binding X, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Robot" TxtAvantTop="True"/>
                             <my:ucParam x:Name="Y_Robot" Valeur="{Binding Y, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot" TxtAvantTop="True"/>
-                            <my:ucParam x:Name="A_Robot" Valeur="0" TxtApres="deg" TxtAvant="Angle" TxtAvantTop="True"/>
+                            <my:ucParam x:Name="A_Robot" Valeur="{Binding Angle, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  TxtApres="deg" TxtAvant="Angle" TxtAvantTop="True"/>
                             <TextBox x:Name="textBox_Mouse" TextWrapping="Wrap" Text="TextBox" Width="auto"/>
                         </StackPanel>
                         <Canvas x:Name="Map" Width="400" Height="600" MouseMove="Map_MouseMove">
                             <Canvas.Background>
                                 <ImageBrush ImageSource="/Ressources/terrain_2023.png" Stretch="Uniform"/>
                             </Canvas.Background>
-                            <my:ucRobot x:Name="Robot" Opacity="0.75" Canvas.Left="100" Canvas.Top="100"/>
+                            <my:ucRobot x:Name="Robot" Opacity="0.75" Canvas.Left="{Binding X, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Canvas.Top="{Binding Y, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" RenderTransformOrigin="0.5,0.5" />
                         </Canvas>
                     </StackPanel>
 
