@@ -47,13 +47,13 @@ namespace MecaSim
         public int pixel2mm(int pixel)
         {
             double _tmp = pixel;
-            _tmp = _tmp * 3000 / Map.Width;
+            _tmp = _tmp * 3000 / Map.Height;
             return (int)_tmp;
         }
 
         public int mm2pixel(int mm)
         {
-            double _tmp = mm * Map.Width / 3000;
+            double _tmp = mm * Map.Height / 3000;
             return (int)_tmp;
         }
     }
