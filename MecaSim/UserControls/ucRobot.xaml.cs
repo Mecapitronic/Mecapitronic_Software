@@ -38,6 +38,16 @@ namespace MecaSim.UserControls
             //Déclaration du DataContext
             myRobot.DataContext = this;
         }
+
+        //Déclaration variables pour databinding
+        public int MapPixelHeight
+        {
+            get { return (int)GetValue(MapPixelHeightProperty); }
+            set { SetValue(MapPixelHeightProperty, value); }
+        }
+        public static readonly DependencyProperty MapPixelHeightProperty =
+            DependencyProperty.Register("MapPixelHeight", typeof(int), typeof(ucRobot));
+
         private int _x = 0;
         public int Xpixel
         {
@@ -51,10 +61,10 @@ namespace MecaSim.UserControls
         }
         public int Xmm
         {
-            get { return Xpixel * 3000 / 600 + (int)this.Width / 2; }
+            get { return (Xpixel + (int)this.Width / 2) * 3000 / MapPixelHeight; }
             set
             {
-                Xpixel = (value - (int)this.Width / 2) * 600 / 3000;
+                Xpixel = value * MapPixelHeight / 3000 - (int)this.Width / 2;
                 OnPropertyChanged("Xmm");
             }
         }
@@ -72,10 +82,10 @@ namespace MecaSim.UserControls
         }
         public int Ymm
         {
-            get { return (600 - Ypixel + (int)this.Width / 2) * 3000 / 600; }
+            get { return (MapPixelHeight - Ypixel - (int)this.Width / 2) * 3000 / MapPixelHeight; }
             set
             {
-                Ypixel = value * 600 / 3000;
+                Ypixel = MapPixelHeight - ((value * MapPixelHeight / 3000) + (int)this.Width / 2);
                 OnPropertyChanged("Ymm");
             }
         }

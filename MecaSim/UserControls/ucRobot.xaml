@@ -18,5 +18,6 @@
         <Grid.Background>
             <ImageBrush Stretch="Uniform" ImageSource="/Ressources/robot.png"/>
         </Grid.Background>
+        <Rectangle Opacity="0.2" Fill="Green"/>
     </Grid>
 </UserControl>

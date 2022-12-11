@@ -7,7 +7,7 @@
         xmlns:dt="clr-namespace:MecaSim.Classes"
         xmlns:my="clr-namespace:MecaSim.UserControls"             
         mc:Ignorable="d"
-        Title="MainWindow" Width="1280" Height="720" >
+        Title="MainWindow" Width="700" Height="1000" >
     <StackPanel>
 
         <!--Bande suppérieure de la page-->
@@ -30,13 +30,14 @@
                             <my:ucParam x:Name="A_Robot" Valeur="{Binding Angle, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  TxtApres="deg" TxtAvant="Angle" TxtAvantTop="True"/>
                             <TextBox x:Name="textBox_Mouse" Text="X Y" MinLines="2"/>
                         </StackPanel>
-                        <Canvas x:Name="Map" Width="400" Height="600" MouseMove="Map_MouseMove">
+                        <Canvas x:Name="Map" Width="600" Height="900" MouseMove="Map_MouseMove">
                             <Canvas.Background>
                                 <ImageBrush ImageSource="/Ressources/terrain_2023.png" Stretch="Uniform"/>
                             </Canvas.Background>
                             <my:ucRobot x:Name="Robot"
                                         Canvas.Left="{Binding Xpixel, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                        Canvas.Top="{Binding Ypixel, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                                        Canvas.Top="{Binding Ypixel, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                        MapPixelHeight="{Binding ElementName=Map, Path=Height}">
                             </my:ucRobot>
                         </Canvas>
                     </StackPanel>
