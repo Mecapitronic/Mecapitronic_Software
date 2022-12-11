@@ -37,7 +37,7 @@
                             <my:ucRobot x:Name="Robot"
                                         Canvas.Left="{Binding Xpixel, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                         Canvas.Top="{Binding Ypixel, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                        MapPixelHeight="{Binding ElementName=Map, Path=Height}">
+                                        MapPixelHeight="{Binding ElementName=Map, Path=Height}" Height="135" Width="135">
                             </my:ucRobot>
                         </Canvas>
                     </StackPanel>
