@@ -41,7 +41,7 @@ namespace MecaSim
 
         private void Map_MouseMove(object sender, MouseEventArgs e)
         {
-            textBox_Mouse.Text = String.Format("Mouse X: {0}; Y: {1}", pixel2mm((int)e.GetPosition(Map).X), pixel2mm((int)(Map.Height - e.GetPosition(Map).Y)));
+            textBox_Mouse.Text = String.Format("X: {0}" + System.Environment.NewLine + "Y: {1}", pixel2mm((int)e.GetPosition(Map).X), pixel2mm((int)(Map.Height - e.GetPosition(Map).Y)));
         }
 
         public int pixel2mm(int pixel)

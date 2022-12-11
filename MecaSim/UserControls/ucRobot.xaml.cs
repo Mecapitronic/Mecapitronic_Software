@@ -39,24 +39,44 @@ namespace MecaSim.UserControls
             myRobot.DataContext = this;
         }
         private int _x = 0;
-        public int X
+        public int Xpixel
         {
             get { return _x; }
             set
             {
                 _x = value;
-                OnPropertyChanged("X");
+                OnPropertyChanged("Xpixel");
+                OnPropertyChanged("Xmm");
+            }
+        }
+        public int Xmm
+        {
+            get { return Xpixel * 3000 / 600 + (int)this.Width / 2; }
+            set
+            {
+                Xpixel = (value - (int)this.Width / 2) * 600 / 3000;
+                OnPropertyChanged("Xmm");
             }
         }
 
         private int _y = 0;
-        public int Y
+        public int Ypixel
         {
             get { return _y; }
             set
             {
                 _y = value;
-                OnPropertyChanged("Y");
+                OnPropertyChanged("Ypixel");
+                OnPropertyChanged("Ymm");
+            }
+        }
+        public int Ymm
+        {
+            get { return (600 - Ypixel + (int)this.Width / 2) * 3000 / 600; }
+            set
+            {
+                Ypixel = value * 600 / 3000;
+                OnPropertyChanged("Ymm");
             }
         }
 
@@ -81,8 +101,8 @@ namespace MecaSim.UserControls
         private void myRobot_MouseDown(object sender, MouseButtonEventArgs e)
         {
             var draggableControl = sender as ucRobot;
-            originX = Canvas.GetLeft(this);
-            originY = Canvas.GetTop(this);
+            originX = Xpixel;
+            originY = Ypixel;
             originA = rot.Angle;
             if (e.LeftButton == MouseButtonState.Pressed)
             {
@@ -110,8 +130,8 @@ namespace MecaSim.UserControls
             Point currentPosition = e.GetPosition(this.Parent as UIElement);
             if (isDragging && draggableControl != null)
             {
-                Canvas.SetLeft(this, originX + (currentPosition.X - clickPosition.X));
-                Canvas.SetTop(this, originY + (currentPosition.Y - clickPosition.Y));
+                Xpixel = (int)(originX + (currentPosition.X - clickPosition.X));
+                Ypixel = (int)(originY + (currentPosition.Y - clickPosition.Y));
             }
             if (isRotating && draggableControl != null)
             {

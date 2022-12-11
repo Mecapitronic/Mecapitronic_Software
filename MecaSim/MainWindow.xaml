@@ -25,33 +25,36 @@
                     </TabItem.Header>
                     <StackPanel Orientation="Horizontal">
                         <StackPanel x:Name="DataRobot" Orientation="Vertical" MinWidth="10">
-
-                            <my:ucParam x:Name="X_Robot" Valeur="{Binding X, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Robot" TxtAvantTop="True"/>
-                            <my:ucParam x:Name="Y_Robot" Valeur="{Binding Y, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot" TxtAvantTop="True"/>
+                            <my:ucParam x:Name="X_Robot" Valeur="{Binding Xmm, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Robot" TxtAvantTop="True"/>
+                            <my:ucParam x:Name="Y_Robot" Valeur="{Binding Ymm, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot" TxtAvantTop="True"/>
                             <my:ucParam x:Name="A_Robot" Valeur="{Binding Angle, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  TxtApres="deg" TxtAvant="Angle" TxtAvantTop="True"/>
-                            <TextBox x:Name="textBox_Mouse" TextWrapping="Wrap" Text="TextBox" Width="auto"/>
+                            <TextBox x:Name="textBox_Mouse" Text="X Y" MinLines="2"/>
                         </StackPanel>
                         <Canvas x:Name="Map" Width="400" Height="600" MouseMove="Map_MouseMove">
                             <Canvas.Background>
                                 <ImageBrush ImageSource="/Ressources/terrain_2023.png" Stretch="Uniform"/>
                             </Canvas.Background>
-                            <my:ucRobot x:Name="Robot" Opacity="0.75" Canvas.Left="{Binding X, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Canvas.Top="{Binding Y, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" RenderTransformOrigin="0.5,0.5" />
+                            <my:ucRobot x:Name="Robot"
+                                        Canvas.Left="{Binding Xpixel, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                        Canvas.Top="{Binding Ypixel, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                            </my:ucRobot>
                         </Canvas>
                     </StackPanel>
-
                 </TabItem>
+
                 <TabItem Name="Config">
                     <TabItem.Header>
                         <TextBlock Text="Config" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </TabItem.Header>
-
                 </TabItem>
+
                 <TabItem Name="Log">
                     <TabItem.Header>
                         <TextBlock Text="Log" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </TabItem.Header>
                     <my:ucLogReader HorizontalAlignment="Left" VerticalAlignment="Top" />
                 </TabItem>
+
             </TabControl>
         </StackPanel>
 
