@@ -7,7 +7,8 @@
         xmlns:dt="clr-namespace:MecaSim.Classes"
         xmlns:my="clr-namespace:MecaSim.UserControls"             
         mc:Ignorable="d"
-        Title="MainWindow" Width="700" Height="1000" >
+        Title="MainWindow" Width="1000
+        " Height="1000" >
     <StackPanel>
 
         <!--Bande suppérieure de la page-->
@@ -40,6 +41,9 @@
                                         MapPixelHeight="{Binding ElementName=Map, Path=Height}" Height="135" Width="135">
                             </my:ucRobot>
                         </Canvas>
+                        <my:ucFirmwareInterface VerticalAlignment="Top" Width="auto">
+                            
+                        </my:ucFirmwareInterface>
                     </StackPanel>
                 </TabItem>
 
