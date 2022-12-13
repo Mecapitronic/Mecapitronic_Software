@@ -14,12 +14,15 @@
             <Label x:Name="Ligne_4" Content="0123456789ABCDEFGHIJ" Background="Green" Foreground="GreenYellow" FontFamily="Microsoft Sans Serif" HorizontalAlignment="Right"/>
         </StackPanel>
         <StackPanel x:Name="Switch" Orientation="Vertical">
-            <ToggleButton x:Name="OnOff" Content="Power" IsChecked="False"
+            <ToggleButton x:Name="OnOff" Content="Power" 
+                          Height="30" Width="auto" 
                           Checked="OnOff_Checked" Unchecked="OnOff_Unchecked"
-                          Style="{StaticResource ToggleButtonStyle}"/>
-            <ToggleButton x:Name="Start" Content="Start" IsChecked="False"
+                          IsChecked="False"
+                          Style="{StaticResource ToggleButtonStyle1}"/>
+            <ToggleButton x:Name="Start" Content="Start" Height="30" Width="auto"
                           Checked="Start_Checked" Unchecked="Start_Unchecked"
-                          Style="{StaticResource ToggleButtonStyle}"/>
-            </StackPanel>            
+                          IsChecked="False"
+                          Style="{StaticResource ToggleButtonStyle1}"/>
+        </StackPanel>            
     </StackPanel>
 </UserControl>

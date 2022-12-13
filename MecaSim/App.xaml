@@ -8,143 +8,59 @@
 
         <Classes:BoolToOrientationConverter x:Key="BoolToOrientationConverter" />
 
-        <Style x:Key="ToggleButtonStyle" TargetType="{x:Type ToggleButton}">
+        <Style x:Key="ButtonFocusVisual">
+            <Setter Property="Control.Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Rectangle Margin="2" SnapsToDevicePixels="true" Stroke="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" StrokeThickness="1" StrokeDashArray="1 2"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <LinearGradientBrush x:Key="ButtonNormalBackground" EndPoint="0,1" StartPoint="0,0">
+            <GradientStop Color="#F3F3F3" Offset="0"/>
+            <GradientStop Color="#EBEBEB" Offset="0.5"/>
+            <GradientStop Color="#DDDDDD" Offset="0.5"/>
+            <GradientStop Color="#CDCDCD" Offset="1"/>
+        </LinearGradientBrush>
+        <SolidColorBrush x:Key="ButtonNormalBorder" Color="#FF707070"/>
+        <Style x:Key="ToggleButtonStyle1" TargetType="{x:Type ToggleButton}">
+            <Setter Property="FocusVisualStyle" Value="{StaticResource ButtonFocusVisual}"/>
+            <Setter Property="Background" Value="{StaticResource ButtonNormalBackground}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource ButtonNormalBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="1"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type ToggleButton}">
-                        <StackPanel Orientation="Horizontal" Height="35">
-                            <Separator Margin="5,0,0,0"></Separator>
-                            <ContentPresenter MinWidth="50" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
-                            <Separator Margin="5,0,0,0"></Separator>
-                            <Border x:Name="on" Width="30" Height="30" Background="DarkTurquoise" Margin="0"  CornerRadius="15,15,15,15" BorderBrush="Transparent" BorderThickness="0">
-                                <TextBlock x:Name="onText" Text="ON" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <StackPanel Orientation="Horizontal">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                            <Border x:Name="on" Width="25" Height="25" Background="LightGray" CornerRadius="2,0,0,4" Margin="10,0,0,0">
+                                <TextBlock x:Name="onText" Text="ON" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
-                            <Border x:Name="off" Width="45" Height="20" Background="Transparent" Margin="-5,0,0,0" CornerRadius="0,15,15,0" BorderBrush="DarkTurquoise" BorderThickness="2">
-                                <TextBlock x:Name="offText" Text="OFF" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <Border x:Name="off" Width="25" Height="25" Background="LightGray" CornerRadius="0,2,4,0">
+                                <TextBlock x:Name="offText" Text="OFF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
                         </StackPanel>
                         <ControlTemplate.Triggers>
-                            <MultiTrigger>
-                                <MultiTrigger.Conditions>
-                                    <Condition Property="IsChecked" Value="True" />
-                                    <Condition Property="IsEnabled" Value="True" />
-                                </MultiTrigger.Conditions>
-                                <MultiTrigger.Setters>
-                                    <Setter TargetName="on" Property="Background" Value="DarkTurquoise"/>
-                                    <Setter TargetName="on" Property="CornerRadius" Value="15,15,15,15"/>
-                                    <Setter TargetName="on" Property="Width" Value="30"/>
-                                    <Setter TargetName="on" Property="Height" Value="30"/>
-                                    <Setter TargetName="on" Property="Margin" Value="0"/>
-                                    <Setter TargetName="on" Property="BorderBrush" Value="DarkTurquoise"/>
-                                    <Setter TargetName="on" Property="BorderThickness" Value="0"/>
-
-                                    <Setter TargetName="onText" Property="Foreground" Value="White"/>
-                                    <Setter TargetName="offText" Property="Foreground" Value="DarkGray"/>
-
-                                    <Setter TargetName="off" Property="Width" Value="30"/>
-                                    <Setter TargetName="off" Property="Height" Value="20"/>
-                                    <Setter TargetName="off" Property="Background" Value="Transparent"/>
-                                    <Setter TargetName="off" Property="CornerRadius" Value="0,10,10,0"/>
-                                    <Setter TargetName="off" Property="Width" Value="45"/>
-                                    <Setter TargetName="off" Property="Height" Value="20"/>
-                                    <Setter TargetName="off" Property="Margin" Value="-5,0,0,0"/>
-                                    <Setter TargetName="off" Property="BorderBrush" Value="DarkTurquoise"/>
-                                    <Setter TargetName="off" Property="BorderThickness" Value="2"/>
-                                </MultiTrigger.Setters>
-                            </MultiTrigger>
-                            <MultiTrigger>
-                                <MultiTrigger.Conditions>
-                                    <Condition Property="IsChecked" Value="False" />
-                                    <Condition Property="IsEnabled" Value="True" />
-                                </MultiTrigger.Conditions>
-                                <MultiTrigger.Setters>
-                                    <Setter TargetName="off" Property="Background" Value="Gray"/>
-                                    <Setter TargetName="off" Property="CornerRadius" Value="15,15,15,15"/>
-                                    <Setter TargetName="off" Property="Width" Value="30"/>
-                                    <Setter TargetName="off" Property="Height" Value="30"/>
-                                    <Setter TargetName="off" Property="Margin" Value="0"/>
-                                    <Setter TargetName="off" Property="BorderBrush" Value="DarkTurquoise"/>
-                                    <Setter TargetName="off" Property="BorderThickness" Value="0"/>
-
-                                    <Setter TargetName="onText" Property="Foreground" Value="DarkGray"/>
-                                    <Setter TargetName="offText" Property="Foreground" Value="White"/>
-
-                                    <Setter TargetName="on" Property="Width" Value="30"/>
-                                    <Setter TargetName="on" Property="Height" Value="20"/>
-                                    <Setter TargetName="on" Property="Background" Value="Transparent"/>
-                                    <Setter TargetName="on" Property="CornerRadius" Value="10,0,0,10"/>
-                                    <Setter TargetName="on" Property="Width" Value="45"/>
-                                    <Setter TargetName="on" Property="Height" Value="20"/>
-                                    <Setter TargetName="on" Property="Margin" Value="0,0,-5,0"/>
-                                    <Setter TargetName="on" Property="BorderBrush" Value="DarkGray"/>
-                                    <Setter TargetName="on" Property="BorderThickness" Value="2"/>
-                                </MultiTrigger.Setters>
-                            </MultiTrigger>
-                            <MultiTrigger>
-                                <MultiTrigger.Conditions>
-                                    <Condition Property="IsChecked" Value="True" />
-                                    <Condition Property="IsEnabled" Value="False" />
-                                </MultiTrigger.Conditions>
-                                <MultiTrigger.Setters>
-                                    <Setter Property="Foreground" Value="LightGray"/>
-
-                                    <Setter TargetName="on" Property="Background" Value="LightGray"/>
-                                    <Setter TargetName="on" Property="CornerRadius" Value="15,15,15,15"/>
-                                    <Setter TargetName="on" Property="Width" Value="30"/>
-                                    <Setter TargetName="on" Property="Height" Value="30"/>
-                                    <Setter TargetName="on" Property="Margin" Value="0"/>
-                                    <Setter TargetName="on" Property="BorderBrush" Value="LightGray"/>
-                                    <Setter TargetName="on" Property="BorderThickness" Value="0"/>
-
-                                    <Setter TargetName="onText" Property="Foreground" Value="White"/>
-                                    <Setter TargetName="offText" Property="Foreground" Value="LightGray"/>
-
-                                    <Setter TargetName="off" Property="Width" Value="30"/>
-                                    <Setter TargetName="off" Property="Height" Value="20"/>
-                                    <Setter TargetName="off" Property="Background" Value="Transparent"/>
-                                    <Setter TargetName="off" Property="CornerRadius" Value="0,10,10,0"/>
-                                    <Setter TargetName="off" Property="Width" Value="45"/>
-                                    <Setter TargetName="off" Property="Height" Value="20"/>
-                                    <Setter TargetName="off" Property="Margin" Value="-5,0,0,0"/>
-                                    <Setter TargetName="off" Property="BorderBrush" Value="LightGray"/>
-                                    <Setter TargetName="off" Property="BorderThickness" Value="2"/>
-                                </MultiTrigger.Setters>
-                            </MultiTrigger>
-                            <MultiTrigger>
-                                <MultiTrigger.Conditions>
-                                    <Condition Property="IsChecked" Value="False" />
-                                    <Condition Property="IsEnabled" Value="False" />
-                                </MultiTrigger.Conditions>
-                                <MultiTrigger.Setters>
-                                    <Setter Property="Foreground" Value="LightGray"/>
-                                    
-                                    <Setter TargetName="off" Property="Background" Value="LightGray"/>
-                                    <Setter TargetName="off" Property="CornerRadius" Value="15,15,15,15"/>
-                                    <Setter TargetName="off" Property="Width" Value="30"/>
-                                    <Setter TargetName="off" Property="Height" Value="30"/>
-                                    <Setter TargetName="off" Property="Margin" Value="0"/>
-                                    <Setter TargetName="off" Property="BorderBrush" Value="LightGray"/>
-                                    <Setter TargetName="off" Property="BorderThickness" Value="0"/>
-
-                                    <Setter TargetName="onText" Property="Foreground" Value="LightGray"/>
-                                    <Setter TargetName="offText" Property="Foreground" Value="White"/>
-
-                                    <Setter TargetName="on" Property="Width" Value="30"/>
-                                    <Setter TargetName="on" Property="Height" Value="20"/>
-                                    <Setter TargetName="on" Property="Background" Value="Transparent"/>
-                                    <Setter TargetName="on" Property="CornerRadius" Value="10,0,0,10"/>
-                                    <Setter TargetName="on" Property="Width" Value="45"/>
-                                    <Setter TargetName="on" Property="Height" Value="20"/>
-                                    <Setter TargetName="on" Property="Margin" Value="0,0,-5,0"/>
-                                    <Setter TargetName="on" Property="BorderBrush" Value="LightGray"/>
-                                    <Setter TargetName="on" Property="BorderThickness" Value="2"/>
-                                </MultiTrigger.Setters>
-                            </MultiTrigger>
+                            <Trigger Property="IsEnabled" Value="false">
+                                <Setter Property="Foreground" Value="#ADADAD"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="true">
+                                <Setter TargetName="on" Property="Background" Value="LightBlue"/>
+                                <Setter TargetName="onText" Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="False">
+                                <Setter TargetName="off" Property="Background" Value="LightBlue"/>
+                                <Setter TargetName="offText" Property="Foreground" Value="White"/>
+                            </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
-
     </Application.Resources>
 </Application>
