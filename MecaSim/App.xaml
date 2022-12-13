@@ -30,7 +30,6 @@
                                     <Condition Property="IsEnabled" Value="True" />
                                 </MultiTrigger.Conditions>
                                 <MultiTrigger.Setters>
-
                                     <Setter TargetName="on" Property="Background" Value="DarkTurquoise"/>
                                     <Setter TargetName="on" Property="CornerRadius" Value="15,15,15,15"/>
                                     <Setter TargetName="on" Property="Width" Value="30"/>
@@ -38,10 +37,8 @@
                                     <Setter TargetName="on" Property="Margin" Value="0"/>
                                     <Setter TargetName="on" Property="BorderBrush" Value="DarkTurquoise"/>
                                     <Setter TargetName="on" Property="BorderThickness" Value="0"/>
-
                                     <Setter TargetName="onText" Property="Foreground" Value="White"/>
                                     <Setter TargetName="offText" Property="Foreground" Value="DarkGray"/>
-
                                     <Setter TargetName="off" Property="Width" Value="30"/>
                                     <Setter TargetName="off" Property="Height" Value="20"/>
                                     <Setter TargetName="off" Property="Background" Value="Transparent"/>
@@ -66,10 +63,8 @@
                                     <Setter TargetName="off" Property="Margin" Value="0"/>
                                     <Setter TargetName="off" Property="BorderBrush" Value="DarkTurquoise"/>
                                     <Setter TargetName="off" Property="BorderThickness" Value="0"/>
-
                                     <Setter TargetName="onText" Property="Foreground" Value="DarkGray"/>
                                     <Setter TargetName="offText" Property="Foreground" Value="White"/>
-
                                     <Setter TargetName="on" Property="Width" Value="30"/>
                                     <Setter TargetName="on" Property="Height" Value="20"/>
                                     <Setter TargetName="on" Property="Background" Value="Transparent"/>
@@ -83,11 +78,38 @@
                             </MultiTrigger>
                             <MultiTrigger>
                                 <MultiTrigger.Conditions>
+                                    <Condition Property="IsChecked" Value="True" />
                                     <Condition Property="IsEnabled" Value="False" />
                                 </MultiTrigger.Conditions>
                                 <MultiTrigger.Setters>
                                     <Setter Property="Foreground" Value="LightGray"/>
-
+                                    <Setter TargetName="on" Property="Background" Value="LightGray"/>
+                                    <Setter TargetName="on" Property="CornerRadius" Value="15,15,15,15"/>
+                                    <Setter TargetName="on" Property="Width" Value="30"/>
+                                    <Setter TargetName="on" Property="Height" Value="30"/>
+                                    <Setter TargetName="on" Property="Margin" Value="0"/>
+                                    <Setter TargetName="on" Property="BorderBrush" Value="LightGray"/>
+                                    <Setter TargetName="on" Property="BorderThickness" Value="0"/>
+                                    <Setter TargetName="onText" Property="Foreground" Value="White"/>
+                                    <Setter TargetName="offText" Property="Foreground" Value="LightGray"/>
+                                    <Setter TargetName="off" Property="Width" Value="30"/>
+                                    <Setter TargetName="off" Property="Height" Value="20"/>
+                                    <Setter TargetName="off" Property="Background" Value="Transparent"/>
+                                    <Setter TargetName="off" Property="CornerRadius" Value="0,10,10,0"/>
+                                    <Setter TargetName="off" Property="Width" Value="45"/>
+                                    <Setter TargetName="off" Property="Height" Value="20"/>
+                                    <Setter TargetName="off" Property="Margin" Value="-5,0,0,0"/>
+                                    <Setter TargetName="off" Property="BorderBrush" Value="LightGray"/>
+                                    <Setter TargetName="off" Property="BorderThickness" Value="2"/>
+                                </MultiTrigger.Setters>
+                            </MultiTrigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsChecked" Value="False" />
+                                    <Condition Property="IsEnabled" Value="False" />
+                                </MultiTrigger.Conditions>
+                                <MultiTrigger.Setters>
+                                    <Setter Property="Foreground" Value="LightGray"/>
                                     <Setter TargetName="off" Property="Background" Value="LightGray"/>
                                     <Setter TargetName="off" Property="CornerRadius" Value="15,15,15,15"/>
                                     <Setter TargetName="off" Property="Width" Value="30"/>
@@ -95,10 +117,8 @@
                                     <Setter TargetName="off" Property="Margin" Value="0"/>
                                     <Setter TargetName="off" Property="BorderBrush" Value="LightGray"/>
                                     <Setter TargetName="off" Property="BorderThickness" Value="0"/>
-
                                     <Setter TargetName="onText" Property="Foreground" Value="LightGray"/>
                                     <Setter TargetName="offText" Property="Foreground" Value="White"/>
-
                                     <Setter TargetName="on" Property="Width" Value="30"/>
                                     <Setter TargetName="on" Property="Height" Value="20"/>
                                     <Setter TargetName="on" Property="Background" Value="Transparent"/>
@@ -108,7 +128,6 @@
                                     <Setter TargetName="on" Property="Margin" Value="0,0,-5,0"/>
                                     <Setter TargetName="on" Property="BorderBrush" Value="LightGray"/>
                                     <Setter TargetName="on" Property="BorderThickness" Value="2"/>
-
                                 </MultiTrigger.Setters>
                             </MultiTrigger>
                         </ControlTemplate.Triggers>
