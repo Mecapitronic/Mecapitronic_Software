@@ -8,6 +8,9 @@
 
         <Classes:BoolToOrientationConverter x:Key="BoolToOrientationConverter" />
 
+        <ImageSource x:Key="RobotImg">/Ressources/robot.png</ImageSource>
+        <ImageSource x:Key="MapImg">/Ressources/terrain_2023.png</ImageSource>
+
         <Style x:Key="ToggleButtonStyle" TargetType="{x:Type ToggleButton}">
             <Setter Property="Template">
                 <Setter.Value>

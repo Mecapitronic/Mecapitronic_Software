@@ -33,7 +33,7 @@
                         </StackPanel>
                         <Canvas x:Name="Map" Width="600" Height="900" MouseMove="Map_MouseMove">
                             <Canvas.Background>
-                                <ImageBrush ImageSource="/Ressources/terrain_2023.png" Stretch="Uniform"/>
+                                <ImageBrush ImageSource="{StaticResource MapImg}" Stretch="Uniform"/>
                             </Canvas.Background>
                             <my:ucRobot x:Name="Robot"
                                         Canvas.Left="{Binding Xpixel, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
