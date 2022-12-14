@@ -19,7 +19,7 @@
                           Style="{StaticResource ToggleButtonStyle}"/>
             <ToggleButton x:Name="Start" Content="Start" IsChecked="False"
                           Checked="Start_Checked" Unchecked="Start_Unchecked"
-                          Style="{StaticResource ToggleButtonStyle}"/>
+                          Style="{StaticResource ToggleButtonStyle}" IsEnabled="False"/>
             </StackPanel>            
     </StackPanel>
 </UserControl>

@@ -41,7 +41,7 @@
                                         MapPixelHeight="{Binding ElementName=Map, Path=Height}" Height="135" Width="135">
                             </my:ucRobot>
                         </Canvas>
-                        <my:ucFirmwareInterface VerticalAlignment="Top" Width="auto">
+                        <my:ucFirmwareInterface x:Name="FwInterface" VerticalAlignment="Top" Width="auto">
                             
                         </my:ucFirmwareInterface>
                     </StackPanel>
