@@ -27,7 +27,7 @@ namespace MecaSim.UserControls
 
         private void OnOff_Checked(object sender, RoutedEventArgs e)
         {
-            
+            MecaSim.Classes.FirmwareRobot.InitDsPIC();
         }
 
         private void OnOff_Unchecked(object sender, RoutedEventArgs e)
