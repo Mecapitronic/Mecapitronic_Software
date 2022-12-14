@@ -75,40 +75,47 @@ namespace MecaSim.UserControls
 
         private void btSerialOpen_Click(object sender, RoutedEventArgs e)
         {
-            try
+            if (!portSerie.IsOpen)
             {
-                portSerie.PortName = cbSerialPort.SelectedItem.ToString();
-                portSerie.BaudRate = Convert.ToInt32(cbSerialSpeed.SelectedItem);
-                //if (parity)
-                portSerie.Parity = Parity.Odd;
-                //else
-                //    _portSerie.Parity = Parity.None;
-                portSerie.DataBits = 8;
-                portSerie.StopBits = StopBits.One;
-                portSerie.Handshake = Handshake.None;
-                portSerie.Close();
-                portSerie.Open();
-                this.portSerie.DataReceived += new SerialDataReceivedEventHandler(SerialDataReceived);
+                try
+                {
+                    portSerie.PortName = cbSerialPort.SelectedItem.ToString();
+                    portSerie.BaudRate = Convert.ToInt32(cbSerialSpeed.SelectedItem);
+                    //if (parity)
+                    portSerie.Parity = Parity.Odd;
+                    //else
+                    //    _portSerie.Parity = Parity.None;
+                    portSerie.DataBits = 8;
+                    portSerie.StopBits = StopBits.One;
+                    portSerie.Handshake = Handshake.None;
+                    portSerie.Close();
+                    portSerie.Open();
+                    this.portSerie.DataReceived += new SerialDataReceivedEventHandler(SerialDataReceived);
+                }
+                catch (UnauthorizedAccessException ex)
+                {
+                    MessageBox.Show("1 : " + ex.Message);
+                    return;
+                }
+                catch (System.IO.IOException ex)
+                {
+                    MessageBox.Show("2 : " + ex.Message);
+                    return;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("3 : " + ex.Message);
+                    return;
+                }
+                cbSerialPort.IsEnabled = false;
+                cbSerialSpeed.IsEnabled = false;
+                btSerialClose.IsEnabled = true;
+                btSerialOpen.IsEnabled = false;
             }
-            catch (UnauthorizedAccessException ex)
+            else
             {
-                MessageBox.Show("1 : " + ex.Message);
-                return;
+                MessageBox.Show("4 : " + "SerialPort is already opened !");
             }
-            catch (System.IO.IOException ex)
-            {
-                MessageBox.Show("2 : " + ex.Message);
-                return;
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("3 : " + ex.Message);
-                return;
-            }
-            cbSerialPort.IsEnabled = false;
-            cbSerialSpeed.IsEnabled = false;
-            btSerialClose.IsEnabled = true;
-            btSerialOpen.IsEnabled = false;
         }
 
         private void SerialDataReceived(object sender, SerialDataReceivedEventArgs e)
@@ -127,7 +134,10 @@ namespace MecaSim.UserControls
 
         private void cbSerialPort_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            btSerialOpen.IsEnabled = true;
+            if (cbSerialPort.SelectedItem != null)
+            {
+                btSerialOpen.IsEnabled = true;
+            }
         }
     }
 }

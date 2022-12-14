@@ -8,7 +8,7 @@
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
         <StackPanel x:Name="SerialConfig" Orientation="Vertical" Width="200" HorizontalAlignment="Left">
-            <Label Content="Port Série" />
+            <Label Content="Port Série UART" />
             <ComboBox x:Name="cbSerialPort" Width="120"
                       SelectionChanged="cbSerialPort_SelectionChanged" PreviewMouseDown="cbSerialPort_PreviewMouseDown"
                       ItemsSource="{Binding SerialPortList, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:ucSerialCom}}}">
