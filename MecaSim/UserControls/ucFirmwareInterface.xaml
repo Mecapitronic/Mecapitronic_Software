@@ -8,10 +8,10 @@
              d:DesignHeight="400" d:DesignWidth="160">
     <StackPanel Orientation="Vertical">
         <StackPanel x:Name="LCD" Orientation="Vertical" Background="Green" Width="160" Height="auto">
-            <Label x:Name="Ligne_1" Content="0123456789ABCDEFGHIJ" Background="Green" Foreground="GreenYellow" FontFamily="Microsoft Sans Serif" HorizontalAlignment="Right"/>
-            <Label x:Name="Ligne_2" Content="0123456789ABCDEFGHIJ" Background="Green" Foreground="GreenYellow" FontFamily="Microsoft Sans Serif" HorizontalAlignment="Right"/>
-            <Label x:Name="Ligne_3" Content="0123456789ABCDEFGHIJ" Background="Green" Foreground="GreenYellow" FontFamily="Microsoft Sans Serif" HorizontalAlignment="Right"/>
-            <Label x:Name="Ligne_4" Content="0123456789ABCDEFGHIJ" Background="Green" Foreground="GreenYellow" FontFamily="Microsoft Sans Serif" HorizontalAlignment="Right"/>
+            <Label x:Name="Ligne_1" Content="0123456789ABCDEFGHIJ" Background="Green" Foreground="GreenYellow" FontFamily="Microsoft Sans Serif" HorizontalAlignment="Left"/>
+            <Label x:Name="Ligne_2" Content="0123456789ABCDEFGHIJ" Background="Green" Foreground="GreenYellow" FontFamily="Microsoft Sans Serif" HorizontalAlignment="Left"/>
+            <Label x:Name="Ligne_3" Content="0123456789ABCDEFGHIJ" Background="Green" Foreground="GreenYellow" FontFamily="Microsoft Sans Serif" HorizontalAlignment="Left"/>
+            <Label x:Name="Ligne_4" Content="0123456789ABCDEFGHIJ" Background="Green" Foreground="GreenYellow" FontFamily="Microsoft Sans Serif" HorizontalAlignment="Left"/>
         </StackPanel>
         <StackPanel x:Name="Switch" Orientation="Vertical">
             <ToggleButton x:Name="OnOff" Content="Power" IsChecked="False"
