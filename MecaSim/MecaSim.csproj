@@ -11,10 +11,11 @@
 	<StartupObject>MecaSim.App</StartupObject>
 	<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 	<Configurations>Debug</Configurations>
-	<Platforms>AnyCPU</Platforms>
+	<Platforms>x86</Platforms>
+	<BaseOutputPath>..\Debug\</BaseOutputPath>
   </PropertyGroup>
 
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x86'">
     <Optimize>False</Optimize>
   </PropertyGroup>
 
