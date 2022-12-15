@@ -5,14 +5,14 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:MecaSim.UserControls"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="450" d:DesignWidth="200">
     <Grid>
         <StackPanel x:Name="SerialConfig" Orientation="Vertical" Width="200" HorizontalAlignment="Left">
             <Label Content="Port Série UART" />
             <ComboBox x:Name="cbSerialPort" Width="120"
                       SelectionChanged="cbSerialPort_SelectionChanged" PreviewMouseDown="cbSerialPort_PreviewMouseDown"
-                      ItemsSource="{Binding SerialPortList, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:ucSerialCom}}}">
-               
+                      ItemsSource="{Binding SerialPortList, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:ucSerialCom}}}"
+                      IsSynchronizedWithCurrentItem="True">               
             </ComboBox>
             <ComboBox x:Name="cbSerialSpeed" Width="120"/>
             <StackPanel Orientation="Horizontal" Height="30">

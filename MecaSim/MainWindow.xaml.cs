@@ -26,6 +26,7 @@ namespace MecaSim
             Map.DataContext = this;
             Robot.DataContext = this;
             SerialCom.DataContext = this;
+            Config.IsSelected = true;
         }
 
         private void Map_MouseMove(object sender, MouseEventArgs e)

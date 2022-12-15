@@ -56,6 +56,10 @@ namespace MecaSim.UserControls
         private void cbSerialPort_PreviewMouseDown(object sender, MouseButtonEventArgs e)
         {
             SerialPortList.Clear();
+            if (cbSerialPort.SelectedItem == null)
+            {
+                btSerialOpen.IsEnabled = false;
+            }
             foreach (var item in SerialPort.GetPortNames())
             {
                 SerialPortList.Add(item);
