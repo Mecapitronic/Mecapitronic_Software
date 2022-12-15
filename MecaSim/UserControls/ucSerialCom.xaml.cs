@@ -106,7 +106,7 @@ namespace MecaSim.UserControls
         {
             if (portSerie.IsOpen)
             {
-                var btr = portSerie.BytesToRead;
+                int btr = portSerie.BytesToRead;
                 string buffer = portSerie.ReadExisting();
 
                 if (!first)
@@ -144,44 +144,46 @@ namespace MecaSim.UserControls
                 while (serialdata.Contains(separator_line))
                 {
                     String[] lineSplited = serialdata.Split(separator_line);
-                    String[] dataSplited = lineSplited[0].Split(separator_data);
-
                     //+ 1 to include the '\n' to remove
                     serialdata = serialdata.Substring(lineSplited[0].Length + 1);
+                    if (lineSplited[0] != string.Empty)
+                    {
+                        String[] dataSplited = lineSplited[0].Split(separator_data);
 
-                    if (dataSplited.Length > 0)
-                    {
-                        var x = dataSplited[0];
+                        if (dataSplited.Length > 0)
+                        {
+                            var x = dataSplited[0];
+                        }
+                        if (dataSplited.Length > 1)
+                        {
+                            var y = dataSplited[1];
+                        }
+                        if (dataSplited.Length > 2)
+                        {
+                            var angle = dataSplited[2];
+                        }
+                        if (dataSplited.Length > 3)
+                        {
+                            var startX = dataSplited[3];
+                        }
+                        if (dataSplited.Length > 4)
+                        {
+                            var startY = dataSplited[4];
+                        }
+                        if (dataSplited.Length > 5)
+                        {
+                            var endX = dataSplited[5];
+                        }
+                        if (dataSplited.Length > 6)
+                        {
+                            var endY = dataSplited[6];
+                        }
+                        Application.Current.Dispatcher.Invoke(new Action(() =>
+                        {
+                            lblErreur.Content = lineSplited[0];
+                            lblRxBytes.Content = serialdata.Length.ToString();
+                        }));
                     }
-                    if (dataSplited.Length > 1)
-                    {
-                        var y = dataSplited[1];
-                    }
-                    if (dataSplited.Length > 2)
-                    {
-                        var angle = dataSplited[2];
-                    }
-                    if (dataSplited.Length > 3)
-                    {
-                        var startX = dataSplited[3];
-                    }
-                    if (dataSplited.Length > 4)
-                    {
-                        var startY = dataSplited[4];
-                    }
-                    if (dataSplited.Length > 5)
-                    {
-                        var endX = dataSplited[5];
-                    }
-                    if (dataSplited.Length > 6)
-                    {
-                        var endY = dataSplited[6];
-                    }
-                    Application.Current.Dispatcher.Invoke(new Action(() =>
-                    {
-                        lblErreur.Content = lineSplited[0];
-                        lblRxBytes.Content = serialdata.Length.ToString();
-                    }));
                 }
             }
         }
