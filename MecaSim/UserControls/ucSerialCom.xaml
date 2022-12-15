@@ -81,13 +81,13 @@
                 <Button x:Name="btTxUpdate" Content="TX" Width="40" IsEnabled="True" Click="btTxUpdate_Click"/>
                 <Button x:Name="btTxClear" Content="Clear" Width="40" Margin="40,0,0,0" IsEnabled="True" Click="btTxClear_Click"/>
             </StackPanel>
-            <TextBox x:Name="tbTX" TextWrapping="Wrap" Text="" Width="auto" MinHeight="50"/>
+            <TextBox x:Name="tbTX" TextWrapping="Wrap" Text="" Width="auto" MinHeight="50" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
             <StackPanel Orientation="Horizontal" Height="30">
                 <Label Content="Reception" Width="80"/>
                 <Button x:Name="btRxUpdate" Content="RX" Width="40" IsEnabled="True" Click="btRxUpdate_Click"/>
                 <Button x:Name="btRxClear" Content="Clear" Width="40" Margin="40,0,0,0" IsEnabled="True" Click="btRxClear_Click"/>
             </StackPanel>
-            <TextBox x:Name="tbRX" TextWrapping="Wrap" Text="" Width="auto" MinHeight="50"/>
+            <TextBox x:Name="tbRX" TextWrapping="Wrap" Text="" Width="auto" MinHeight="50" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
             <Label x:Name="lblErreur" Content="Erreur : " Foreground="Red"/>
         </StackPanel>
     </Grid>
