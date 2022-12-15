@@ -1,14 +1,6 @@
 ﻿
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Windows.Media.Imaging;
-using System.Drawing;
-using System.Windows.Interop;
-using System.Windows;
 using System.ComponentModel;
-using System.Collections.ObjectModel;
 
 namespace MecaSim.Classes
 {
@@ -17,8 +9,8 @@ namespace MecaSim.Classes
     /// </summary>
     public class clLogEntry : INotifyPropertyChanged
     {
+        #region INotifyPropertyChanged
         public event PropertyChangedEventHandler PropertyChanged;
-
         protected void OnPropertyChanged(string info)
         {
             PropertyChangedEventHandler handler = PropertyChanged;
@@ -27,6 +19,7 @@ namespace MecaSim.Classes
                 handler(this, new PropertyChangedEventArgs(info));
             }
         }
+        #endregion
 
         private int _Item = 0;
         public int Item
