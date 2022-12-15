@@ -1,36 +1,94 @@
-﻿<UserControl x:Name="mySerialCom" x:Class="MecaSim.UserControls.ucSerialCom"
+﻿<UserControl
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:MecaSim.UserControls"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib" 
+             xmlns:io="clr-namespace:System.IO.Ports;assembly=System"
+             xmlns:Configuration="clr-namespace:System.Configuration;assembly=System.Configuration.ConfigurationManager" x:Name="mySerialCom" x:Class="MecaSim.UserControls.ucSerialCom"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="200">
+    <UserControl.Resources>
+        <ObjectDataProvider x:Key="EnumParity"
+                        ObjectType="{x:Type sys:Enum}"
+                        MethodName="GetValues">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="io:Parity" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <ObjectDataProvider x:Key="EnumStopBits"
+                        ObjectType="{x:Type sys:Enum}"
+                        MethodName="GetValues">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="io:StopBits" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+    </UserControl.Resources>
     <Grid>
         <StackPanel x:Name="SerialConfig" Orientation="Vertical" Width="200" HorizontalAlignment="Left">
-            <Label Content="Port Série UART" />
-            <ComboBox x:Name="cbSerialPort" Width="120"
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Port Série" Width="80"/>
+                <ComboBox x:Name="cbSerialPort" Width="80"
                       SelectionChanged="cbSerialPort_SelectionChanged" PreviewMouseDown="cbSerialPort_PreviewMouseDown"
                       ItemsSource="{Binding SerialPortList, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:ucSerialCom}}}"
-                      IsSynchronizedWithCurrentItem="True">
-            </ComboBox>
-            <ComboBox x:Name="cbSerialSpeed" Width="120"/>
-            <StackPanel Orientation="Horizontal" Height="30">
-                <Button x:Name="btSerialOpen" Content="Open UART" Width="80" Margin="10,0,10,0" Click="btSerialOpen_Click" IsEnabled="False"/>
-                <Button x:Name="btSerialClose" Content="Close UART" Width="80" Margin="10,0,10,0" Click="btSerialClose_Click" IsEnabled="False"/>
+                      IsSynchronizedWithCurrentItem="True"/>
+                <Button x:Name="btSerialOpen" Content="Open" Width="40" Click="btSerialOpen_Click" IsEnabled="False"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Baud Rate" Width="80"/>
+                <ComboBox x:Name="cbSerialBaudRate" Width="80" IsSynchronizedWithCurrentItem="True" SelectedIndex="6">
+                    <ComboBox.ItemsSource>
+                        <x:Array Type="{x:Type sys:Int32}">
+                            <sys:Int32>2400</sys:Int32>
+                            <sys:Int32>4800</sys:Int32>
+                            <sys:Int32>9600</sys:Int32>
+                            <sys:Int32>19200</sys:Int32>
+                            <sys:Int32>38400</sys:Int32>
+                            <sys:Int32>115200</sys:Int32>
+                            <sys:Int32>125000</sys:Int32>
+                            <sys:Int32>250000</sys:Int32>
+                        </x:Array>
+                    </ComboBox.ItemsSource>
+                </ComboBox>
+                <Button x:Name="btSerialClose" Content="Close" Width="40" Click="btSerialClose_Click" IsEnabled="False"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Data Size" Width="80"/>
+                <ComboBox x:Name="cbSerialDataSize" Width="80" IsSynchronizedWithCurrentItem="True"  SelectedIndex="3">
+                    <ComboBox.ItemsSource>
+                        <x:Array Type="{x:Type sys:Int32}">
+                            <sys:Int32>5</sys:Int32>
+                            <sys:Int32>6</sys:Int32>
+                            <sys:Int32>7</sys:Int32>
+                            <sys:Int32>8</sys:Int32>
+                        </x:Array>
+                    </ComboBox.ItemsSource>
+                </ComboBox>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Parity" Width="80"/>
+                <ComboBox x:Name="cbSerialParity" Width="80" IsSynchronizedWithCurrentItem="True"
+                          ItemsSource="{Binding Source={StaticResource EnumParity}}" SelectedIndex="0"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Stop Bits" Width="80"/>
+                <ComboBox x:Name="cbSerialStopBits" Width="80" IsSynchronizedWithCurrentItem="True"
+                          ItemsSource="{Binding Source={StaticResource EnumStopBits}}" SelectedIndex="1"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Height="30">
-                <Label Content="TX" />
-                <Button x:Name="btTxUpdate" Content="TX" Width="50" Margin="10,0,10,0" IsEnabled="True" Click="btTxUpdate_Click"/>
-                <Button x:Name="btTxClear" Content="Clear" Width="50" Margin="10,0,10,0" IsEnabled="True" Click="btTxClear_Click"/>
+                <Label Content="Transmission" Width="80"/>
+                <Button x:Name="btTxUpdate" Content="TX" Width="40" IsEnabled="True" Click="btTxUpdate_Click"/>
+                <Button x:Name="btTxClear" Content="Clear" Width="40" Margin="40,0,0,0" IsEnabled="True" Click="btTxClear_Click"/>
             </StackPanel>
-            <TextBox x:Name="tbTX" TextWrapping="Wrap" Text="TextBox" Width="auto" MinHeight="50"/>
+            <TextBox x:Name="tbTX" TextWrapping="Wrap" Text="" Width="auto" MinHeight="50"/>
             <StackPanel Orientation="Horizontal" Height="30">
-                <Label Content="RX" />
-                <Button x:Name="btRxUpdate" Content="RX" Width="50" Margin="10,0,10,0" IsEnabled="True" Click="btRxUpdate_Click"/>
-                <Button x:Name="btRxClear" Content="Clear" Width="50" Margin="10,0,10,0" IsEnabled="True" Click="btRxClear_Click"/>
+                <Label Content="Reception" Width="80"/>
+                <Button x:Name="btRxUpdate" Content="RX" Width="40" IsEnabled="True" Click="btRxUpdate_Click"/>
+                <Button x:Name="btRxClear" Content="Clear" Width="40" Margin="40,0,0,0" IsEnabled="True" Click="btRxClear_Click"/>
             </StackPanel>
-            <TextBox x:Name="tbRX" TextWrapping="Wrap" Text="TextBox" Width="auto" MinHeight="50"/>
+            <TextBox x:Name="tbRX" TextWrapping="Wrap" Text="" Width="auto" MinHeight="50"/>
+            <Label x:Name="lblErreur" Content="Erreur : " Foreground="Red"/>
         </StackPanel>
     </Grid>
 </UserControl>

@@ -1,7 +1,9 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.IO.Ports;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -22,24 +24,11 @@ namespace MecaSim.UserControls
         }
         #endregion
 
-        private SerialPort portSerie;
-
+        private SerialPort portSerie = new SerialPort();
         public ucSerialCom()
         {
             InitializeComponent();
             mySerialCom.DataContext = this;
-
-            portSerie = new SerialPort();
-            cbSerialSpeed.Items.Add("2400");
-            cbSerialSpeed.Items.Add("4800");
-            cbSerialSpeed.Items.Add("9600");
-            cbSerialSpeed.Items.Add("19200");
-            cbSerialSpeed.Items.Add("38400");
-            cbSerialSpeed.Items.Add("115200");
-            cbSerialSpeed.Items.Add("125000");
-            cbSerialSpeed.Items.Add("250000");
-            cbSerialSpeed.SelectedIndex = 5;
-            btSerialOpen.IsEnabled = true;
         }
 
         private ObservableCollection<string> mSerialPortList = new ObservableCollection<string>();
@@ -72,14 +61,11 @@ namespace MecaSim.UserControls
             {
                 try
                 {
-                    portSerie.PortName = cbSerialPort.SelectedItem.ToString();
-                    portSerie.BaudRate = Convert.ToInt32(cbSerialSpeed.SelectedItem);
-                    //if (parity)
-                    portSerie.Parity = Parity.Odd;
-                    //else
-                    //    _portSerie.Parity = Parity.None;
-                    portSerie.DataBits = 8;
-                    portSerie.StopBits = StopBits.One;
+                    portSerie.PortName = cbSerialPort.SelectedValue.ToString();
+                    portSerie.BaudRate = (int)cbSerialBaudRate.SelectedValue;
+                    portSerie.Parity = (Parity)cbSerialParity.SelectedValue;
+                    portSerie.DataBits = (int)cbSerialDataSize.SelectedValue;
+                    portSerie.StopBits = (StopBits)cbSerialStopBits.SelectedValue;
                     portSerie.Handshake = Handshake.None;
                     portSerie.Close();
                     portSerie.Open();
@@ -101,9 +87,13 @@ namespace MecaSim.UserControls
                     return;
                 }
                 cbSerialPort.IsEnabled = false;
-                cbSerialSpeed.IsEnabled = false;
-                btSerialClose.IsEnabled = true;
+                cbSerialBaudRate.IsEnabled = false;
+                cbSerialParity.IsEnabled = false;
+                cbSerialDataSize.IsEnabled = false;
+                cbSerialStopBits.IsEnabled = false;
+
                 btSerialOpen.IsEnabled = false;
+                btSerialClose.IsEnabled = true;
             }
             else
             {
@@ -116,11 +106,12 @@ namespace MecaSim.UserControls
         {
             if (portSerie.IsOpen)
             {
-                var b = portSerie.BytesToRead;
+                var btr = portSerie.BytesToRead;
                 string buffer = portSerie.ReadExisting();
+
                 if (!first)
                 {
-                    if (!buffer.Contains("\n"))
+                    if (!buffer.Contains('\n'))
                     {
                         buffer = "";
                     }
@@ -130,7 +121,8 @@ namespace MecaSim.UserControls
                         first = true;
                     }
                 }
-                Application.Current.Dispatcher.Invoke(new System.Action(() => { tbRX.AppendText(buffer); }));                
+                Application.Current.Dispatcher.Invoke(new Action(() => { tbRX.AppendText(buffer); }));
+                AnalyseSerialData(buffer);
             }
             else
             {
@@ -138,13 +130,69 @@ namespace MecaSim.UserControls
             }
         }
 
+        private char[] separator_line = new char[] { '\n', '?' };
+        private char separator_data = ';';
+        private List<SerialData> serialdatatmp = new List<SerialData>();
+        private void AnalyseSerialData(string data)
+        {
+            // Data frame :
+            // [sync byte][data length byte][data bytes][checksum byte]
+            // [data bytes] = X;Y;AngleDeg;StartX;StartY;EndX;EndY;\n
+            if (data != String.Empty)
+            {
+                if (data.Contains(separator_line[0].ToString()) || data.Contains(separator_line[1].ToString()))
+                {
+                    String[] lineSplited = data.Split(separator_line);
+                    String[] dataSplited = lineSplited[0].Split(separator_data);
+
+                    data = data.Substring(lineSplited[0].Length + 1);
+
+                    if (dataSplited.Length > 0)
+                    {
+                        var x = dataSplited[0];
+                    }
+                    if (dataSplited.Length > 1)
+                    {
+                        var y = dataSplited[1];
+                    }
+                    if (dataSplited.Length > 2)
+                    {
+                        var angle = dataSplited[2];
+                    }
+                    if (dataSplited.Length > 3)
+                    {
+                        var startX = dataSplited[3];
+                    }
+                    if (dataSplited.Length > 4)
+                    {
+                        var startY = dataSplited[4];
+                    }
+                    if (dataSplited.Length > 5)
+                    {
+                        var endX = dataSplited[5];
+                    }
+                    if (dataSplited.Length > 6)
+                    {
+                        var endY = dataSplited[6];
+                    }
+
+                    Application.Current.Dispatcher.Invoke(new Action(() => { lblErreur.Content = data; }));
+                }
+            }
+        }
+
         private void btSerialClose_Click(object sender, RoutedEventArgs e)
         {
-            cbSerialPort.IsEnabled = true;
-            cbSerialSpeed.IsEnabled = true;
             portSerie.Close();
-            btSerialClose.IsEnabled = false;
+
+            cbSerialPort.IsEnabled = true;
+            cbSerialBaudRate.IsEnabled = true;
+            cbSerialParity.IsEnabled = true;
+            cbSerialDataSize.IsEnabled = true;
+            cbSerialStopBits.IsEnabled = true;
+
             btSerialOpen.IsEnabled = true;
+            btSerialClose.IsEnabled = false;
         }
 
         private void cbSerialPort_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -157,8 +205,12 @@ namespace MecaSim.UserControls
 
         private void btTxUpdate_Click(object sender, RoutedEventArgs e)
         {
-            if(portSerie.IsOpen)
-                portSerie.Write(tbTX.Text + '\r' + '\n');
+            if (portSerie.IsOpen)
+            {
+                string send = tbTX.Text + '\r' + '\n';
+                byte[] bytes = Encoding.ASCII.GetBytes(send);
+                portSerie.Write(bytes, 0, bytes.Length);
+            }
         }
 
         private void btTxClear_Click(object sender, RoutedEventArgs e)
