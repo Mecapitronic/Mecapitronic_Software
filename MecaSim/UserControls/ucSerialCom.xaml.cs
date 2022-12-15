@@ -111,9 +111,31 @@ namespace MecaSim.UserControls
             }
         }
 
+        private bool first = false;
         private void SerialDataReceived(object sender, SerialDataReceivedEventArgs e)
         {
-
+            if (portSerie.IsOpen)
+            {
+                var b = portSerie.BytesToRead;
+                string buffer = portSerie.ReadExisting();
+                if (!first)
+                {
+                    if (!buffer.Contains("\n"))
+                    {
+                        buffer = "";
+                    }
+                    else
+                    {
+                        buffer = "";
+                        first = true;
+                    }
+                }
+                Application.Current.Dispatcher.Invoke(new System.Action(() => { tbRX.AppendText(buffer); }));                
+            }
+            else
+            {
+                first = false;
+            }
         }
 
         private void btSerialClose_Click(object sender, RoutedEventArgs e)
@@ -131,6 +153,27 @@ namespace MecaSim.UserControls
             {
                 btSerialOpen.IsEnabled = true;
             }
+        }
+
+        private void btTxUpdate_Click(object sender, RoutedEventArgs e)
+        {
+            if(portSerie.IsOpen)
+                portSerie.Write(tbTX.Text + '\r' + '\n');
+        }
+
+        private void btTxClear_Click(object sender, RoutedEventArgs e)
+        {
+            tbTX.Clear();
+        }
+
+        private void btRxUpdate_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btRxClear_Click(object sender, RoutedEventArgs e)
+        {
+            tbRX.Clear();
         }
     }
 }

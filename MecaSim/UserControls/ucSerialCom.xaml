@@ -12,13 +12,25 @@
             <ComboBox x:Name="cbSerialPort" Width="120"
                       SelectionChanged="cbSerialPort_SelectionChanged" PreviewMouseDown="cbSerialPort_PreviewMouseDown"
                       ItemsSource="{Binding SerialPortList, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:ucSerialCom}}}"
-                      IsSynchronizedWithCurrentItem="True">               
+                      IsSynchronizedWithCurrentItem="True">
             </ComboBox>
             <ComboBox x:Name="cbSerialSpeed" Width="120"/>
             <StackPanel Orientation="Horizontal" Height="30">
                 <Button x:Name="btSerialOpen" Content="Open UART" Width="80" Margin="10,0,10,0" Click="btSerialOpen_Click" IsEnabled="False"/>
                 <Button x:Name="btSerialClose" Content="Close UART" Width="80" Margin="10,0,10,0" Click="btSerialClose_Click" IsEnabled="False"/>
             </StackPanel>
+            <StackPanel Orientation="Horizontal" Height="30">
+                <Label Content="TX" />
+                <Button x:Name="btTxUpdate" Content="TX" Width="50" Margin="10,0,10,0" IsEnabled="True" Click="btTxUpdate_Click"/>
+                <Button x:Name="btTxClear" Content="Clear" Width="50" Margin="10,0,10,0" IsEnabled="True" Click="btTxClear_Click"/>
+            </StackPanel>
+            <TextBox x:Name="tbTX" TextWrapping="Wrap" Text="TextBox" Width="auto" MinHeight="50"/>
+            <StackPanel Orientation="Horizontal" Height="30">
+                <Label Content="RX" />
+                <Button x:Name="btRxUpdate" Content="RX" Width="50" Margin="10,0,10,0" IsEnabled="True" Click="btRxUpdate_Click"/>
+                <Button x:Name="btRxClear" Content="Clear" Width="50" Margin="10,0,10,0" IsEnabled="True" Click="btRxClear_Click"/>
+            </StackPanel>
+            <TextBox x:Name="tbRX" TextWrapping="Wrap" Text="TextBox" Width="auto" MinHeight="50"/>
         </StackPanel>
     </Grid>
 </UserControl>
