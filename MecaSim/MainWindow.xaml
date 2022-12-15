@@ -50,7 +50,7 @@
                     <TabItem.Header>
                         <TextBlock Text="Config" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </TabItem.Header>
-                    <my:ucSerialCom x:Name="SerialCom">
+                    <my:ucSerialCom x:Name="SerialCom" SerialDataReceivedEvent="SerialCom_SerialDataReceivedEvent">
                         
                     </my:ucSerialCom>
                 </TabItem>

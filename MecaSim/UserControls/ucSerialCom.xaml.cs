@@ -24,6 +24,8 @@ namespace MecaSim.UserControls
         }
         #endregion
 
+        public event SerialDataReceivedEventHandler SerialDataReceivedEvent;
+
         private SerialPort portSerie = new SerialPort();
         public ucSerialCom()
         {
@@ -59,6 +61,7 @@ namespace MecaSim.UserControls
         {
             if (!portSerie.IsOpen)
             {
+                SerialData.Clear();
                 try
                 {
                     portSerie.PortName = cbSerialPort.SelectedValue.ToString();
@@ -183,10 +186,18 @@ namespace MecaSim.UserControls
                             lblErreur.Content = lineSplited[0];
                             lblRxBytes.Content = serialdata.Length.ToString();
                         }));
+                        //We fire the event to the parent so the data can be retrieved
+                        if (SerialDataReceivedEvent != null)
+                        {
+                            SerialData.Add(lineSplited[0]);
+                            SerialDataReceivedEvent(this, null);
+                        }
                     }
                 }
             }
         }
+
+        public List<string> SerialData = new List<string>();
 
         private void btSerialClose_Click(object sender, RoutedEventArgs e)
         {

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MecaSim.UserControls;
+using System;
 using System.Windows;
 using System.Windows.Input;
 
@@ -45,6 +46,57 @@ namespace MecaSim
         {
             double _tmp = mm * Map.Height / 3000;
             return (int)_tmp;
+        }
+
+        private void SerialCom_SerialDataReceivedEvent(object sender, System.IO.Ports.SerialDataReceivedEventArgs e)
+        {
+            ucSerialCom sc = sender as ucSerialCom;
+            if (sc.SerialData.Capacity > 0)
+            {
+                String[] dataSplited = sc.SerialData[0].Split(';');
+                sc.SerialData.RemoveAt(0);
+
+                if (dataSplited.Length > 0)
+                {
+                    int var_out;
+                    if (int.TryParse(dataSplited[0], out var_out))
+                    {
+                        Application.Current.Dispatcher.Invoke(new Action(() => { Robot.Xmm = var_out; }));
+                    }
+                }
+                if (dataSplited.Length > 1)
+                {
+                    int var_out;
+                    if (int.TryParse(dataSplited[1], out var_out))
+                    {
+                        Application.Current.Dispatcher.Invoke(new Action(() => { Robot.Ymm = var_out; }));
+                    }
+                }
+                if (dataSplited.Length > 2)
+                {
+                    double var_out;
+                    if (double.TryParse(dataSplited[2], out var_out))
+                    {
+                        Application.Current.Dispatcher.Invoke(new Action(() => { Robot.Angle = var_out; }));
+                    }
+                }
+                if (dataSplited.Length > 3)
+                {
+                    var startX = dataSplited[3];
+                }
+                if (dataSplited.Length > 4)
+                {
+                    var startY = dataSplited[4];
+                }
+                if (dataSplited.Length > 5)
+                {
+                    var endX = dataSplited[5];
+                }
+                if (dataSplited.Length > 6)
+                {
+                    var endY = dataSplited[6];
+                }
+            }
         }
     }
 }
