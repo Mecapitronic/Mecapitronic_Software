@@ -1,7 +1,10 @@
+﻿using MecaSim.Classes;
 ﻿using MecaSim.UserControls;
 using System;
+using System.Text;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Threading;
 
 namespace MecaSim
 {
@@ -23,11 +26,16 @@ namespace MecaSim
             log.Warn("Warn : Lancement de MecaSim");
             log.Error("Error : Lancement de MecaSim");
             InitializeComponent();
-            //this.DataContext = this;
+            FwInterface.DataContext = this;
             Map.DataContext = this;
             Robot.DataContext = this;
             SerialCom.DataContext = this;
             Config.IsSelected = true;
+
+            DispatcherTimer timerUARTSimulation = new DispatcherTimer();
+            timerUARTSimulation.Interval = TimeSpan.FromMilliseconds(40); //40ms = 25fps
+            timerUARTSimulation.Tick += timerUARTSimulation_Tick;
+            timerUARTSimulation.Start();
         }
 
         private void Map_MouseMove(object sender, MouseEventArgs e)
@@ -96,6 +104,27 @@ namespace MecaSim
                 {
                     var endY = dataSplited[6];
                 }
+            }
+        }
+
+        string[] messageUart = new string[100];
+        int indexLecture = 0;
+        private void timerUARTSimulation_Tick(object sender, EventArgs e)
+        {
+            if (FwInterface.threadIsRunning)
+            {
+                while (indexLecture != FirmwareRobot.IndexUart())
+                {
+                    StringBuilder message = new StringBuilder(128);
+                    FirmwareRobot.MessageUart(indexLecture++, message);
+                    SerialCom.AnalyseSerialData(message.ToString());
+                    if (indexLecture >= 100)
+                        indexLecture = 0;
+                };
+            }
+            else
+            {
+                indexLecture = 0;
             }
         }
     }

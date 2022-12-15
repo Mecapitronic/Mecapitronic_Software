@@ -136,7 +136,7 @@ namespace MecaSim.UserControls
         private char separator_line = '\n';
         private char separator_data = ';';
         private string serialdata = "";
-        private void AnalyseSerialData(string buffer)
+        public void AnalyseSerialData(string buffer)
         {
             serialdata += buffer.Replace("\r", "");
             // Data frame :
