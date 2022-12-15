@@ -130,22 +130,24 @@ namespace MecaSim.UserControls
             }
         }
 
-        private char[] separator_line = new char[] { '\n', '?' };
+        private char separator_line = '\n';
         private char separator_data = ';';
-        private List<SerialData> serialdatatmp = new List<SerialData>();
-        private void AnalyseSerialData(string data)
+        private string serialdata = "";
+        private void AnalyseSerialData(string buffer)
         {
+            serialdata += buffer.Replace("\r", "");
             // Data frame :
             // [sync byte][data length byte][data bytes][checksum byte]
-            // [data bytes] = X;Y;AngleDeg;StartX;StartY;EndX;EndY;\n
-            if (data != String.Empty)
+            // [data bytes] = X;Y;AngleDeg;StartX;StartY;EndX;EndY\n
+            if (serialdata != String.Empty)
             {
-                if (data.Contains(separator_line[0].ToString()) || data.Contains(separator_line[1].ToString()))
+                while (serialdata.Contains(separator_line))
                 {
-                    String[] lineSplited = data.Split(separator_line);
+                    String[] lineSplited = serialdata.Split(separator_line);
                     String[] dataSplited = lineSplited[0].Split(separator_data);
 
-                    data = data.Substring(lineSplited[0].Length + 1);
+                    //+ 1 to include the '\n' to remove
+                    serialdata = serialdata.Substring(lineSplited[0].Length + 1);
 
                     if (dataSplited.Length > 0)
                     {
@@ -175,8 +177,11 @@ namespace MecaSim.UserControls
                     {
                         var endY = dataSplited[6];
                     }
-
-                    Application.Current.Dispatcher.Invoke(new Action(() => { lblErreur.Content = data; }));
+                    Application.Current.Dispatcher.Invoke(new Action(() =>
+                    {
+                        lblErreur.Content = lineSplited[0];
+                        lblRxBytes.Content = serialdata.Length.ToString();
+                    }));
                 }
             }
         }
@@ -207,7 +212,7 @@ namespace MecaSim.UserControls
         {
             if (portSerie.IsOpen)
             {
-                string send = tbTX.Text + '\r' + '\n';
+                string send = tbTX.Text /*+ '\r'*/ + '\n';
                 byte[] bytes = Encoding.ASCII.GetBytes(send);
                 portSerie.Write(bytes, 0, bytes.Length);
             }
@@ -220,7 +225,7 @@ namespace MecaSim.UserControls
 
         private void btRxUpdate_Click(object sender, RoutedEventArgs e)
         {
-
+            Application.Current.Dispatcher.Invoke(new Action(() => { AnalyseSerialData(tbRX.Text); }));
         }
 
         private void btRxClear_Click(object sender, RoutedEventArgs e)
