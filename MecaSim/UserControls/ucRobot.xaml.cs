@@ -76,13 +76,16 @@ namespace MecaSim.UserControls
                 OnPropertyChanged("Ymm");
             }
         }
-
+        
         public double Angle
         {
-            get { return rot.Angle; }
+            get { return -rot.Angle; }
             set
             {
-                rot.Angle = value;
+                double angle = value;
+                while (angle > 180) angle -= 360;
+                while (angle < -180) angle += 360;
+                rot.Angle = -angle;
                 OnPropertyChanged("Angle");
             }
         }
@@ -100,7 +103,7 @@ namespace MecaSim.UserControls
             var draggableControl = sender as ucRobot;
             originX = Xpixel;
             originY = Ypixel;
-            originA = rot.Angle;
+            originA = Angle;
             if (e.LeftButton == MouseButtonState.Pressed)
             {
                 isDragging = true;
@@ -132,7 +135,7 @@ namespace MecaSim.UserControls
             }
             if (isRotating && draggableControl != null)
             {
-                Angle = originA + (currentPosition.X - clickPosition.X);
+                Angle = originA + clickPosition.X - currentPosition.X + clickPosition.Y - currentPosition.Y;
             }
         }
         #endregion
