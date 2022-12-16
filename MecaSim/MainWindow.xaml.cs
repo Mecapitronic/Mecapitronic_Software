@@ -1,5 +1,5 @@
 ﻿using MecaSim.Classes;
-﻿using MecaSim.UserControls;
+using MecaSim.UserControls;
 using System;
 using System.Text;
 using System.Windows;
@@ -126,6 +126,11 @@ namespace MecaSim
             {
                 indexLecture = 0;
             }
+        }
+
+        private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            FwInterface.StopFirmwareRobot();
         }
     }
 }

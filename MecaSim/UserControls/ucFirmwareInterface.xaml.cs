@@ -67,12 +67,19 @@ namespace MecaSim.UserControls
             Start.IsEnabled = true;
             Start.IsChecked = false;
         }
+        public void StopFirmwareRobot()
+        {
+            if (threadIsRunning)
+            {
+                FirmwareRobot.AbortFirmware();
+                threadFirmware.Join();
+            }
+            threadIsRunning = false;
+        }
 
         private void OnOff_Unchecked(object sender, RoutedEventArgs e)
         {
-            FirmwareRobot.AbortFirmware();
-            threadFirmware.Join();
-            threadIsRunning = false;
+            StopFirmwareRobot();
             Start.IsChecked = false;
             Start.IsEnabled = false;
         }
