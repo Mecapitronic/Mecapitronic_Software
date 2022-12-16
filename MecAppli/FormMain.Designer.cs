@@ -119,10 +119,10 @@ namespace Space_Name_Mecapitronic
             this.timer_transmit_uart = new System.Windows.Forms.Timer(this.components);
             this.timer_manual_receive = new System.Windows.Forms.Timer(this.components);
             this.robot_Interface = new Space_Name_Mecapitronic.Robot_Firmware_Interface();
-            this.Robot_1 = new Space_Name_Mecapitronic.PictureBoxR();
-            this.Pf_End = new Space_Name_Mecapitronic.PictureBoxR();
-            this.Robot_2 = new Space_Name_Mecapitronic.PictureBoxR();
-            this.Pf_Start = new Space_Name_Mecapitronic.PictureBoxR();
+            this.Robot_1 = new Space_Name_Mecapitronic.Robot();
+            this.Pf_End = new Space_Name_Mecapitronic.Robot();
+            this.Robot_2 = new Space_Name_Mecapitronic.Robot();
+            this.Pf_Start = new Space_Name_Mecapitronic.Robot();
             this.pictureBox_Map = new System.Windows.Forms.PictureBox();
             this.menu_Principal.SuspendLayout();
             this.panel_Robot.SuspendLayout();
@@ -130,10 +130,6 @@ namespace Space_Name_Mecapitronic
             this.panel_Com.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.trackBar_log)).BeginInit();
             this.menu_Log.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.Robot_1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.Pf_End)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.Robot_2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.Pf_Start)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox_Map)).BeginInit();
             this.SuspendLayout();
             // 
@@ -769,6 +765,7 @@ namespace Space_Name_Mecapitronic
             this.textBox_ServerPort.Size = new System.Drawing.Size(40, 20);
             this.textBox_ServerPort.TabIndex = 178;
             this.textBox_ServerPort.Text = "9000";
+            this.textBox_ServerPort.Visible = false;
             // 
             // textBox_ServerAddress
             // 
@@ -777,6 +774,7 @@ namespace Space_Name_Mecapitronic
             this.textBox_ServerAddress.Size = new System.Drawing.Size(89, 20);
             this.textBox_ServerAddress.TabIndex = 178;
             this.textBox_ServerAddress.Text = "192.168.1.39";
+            this.textBox_ServerAddress.Visible = false;
             // 
             // button_ClientSocket
             // 
@@ -787,6 +785,7 @@ namespace Space_Name_Mecapitronic
             this.button_ClientSocket.TabIndex = 177;
             this.button_ClientSocket.Text = "Connect to RPi";
             this.button_ClientSocket.UseVisualStyleBackColor = true;
+            this.button_ClientSocket.Visible = false;
             this.button_ClientSocket.Click += new System.EventHandler(this.button_ClientSocket_Click);
             // 
             // checkBox_Parity
@@ -909,6 +908,7 @@ namespace Space_Name_Mecapitronic
             this.label_Socket.Size = new System.Drawing.Size(98, 20);
             this.label_Socket.TabIndex = 140;
             this.label_Socket.Text = "Socket TCP";
+            this.label_Socket.Visible = false;
             // 
             // comboBox_Port_Serie
             // 
@@ -1006,28 +1006,29 @@ namespace Space_Name_Mecapitronic
             // 
             this.Robot_1.Angle = 0F;
             this.Robot_1.BackColor = System.Drawing.Color.Transparent;
-            this.Robot_1.Image = ((System.Drawing.Image)(resources.GetObject("Robot_1.Image")));
+            this.Robot_1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("Robot_1.BackgroundImage")));
+            this.Robot_1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.Robot_1.ImageOpacity = 100F;
             this.Robot_1.IsMovable = true;
-            this.Robot_1.Location = new System.Drawing.Point(-30, -2687);
+            this.Robot_1.Location = new System.Drawing.Point(-30, -3022);
             this.Robot_1.Name = "Robot_1";
             this.Robot_1.radar = null;
             this.Robot_1.SetParent = this;
             this.Robot_1.Size = new System.Drawing.Size(60, 65);
-            this.Robot_1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.Robot_1.TabIndex = 174;
             this.Robot_1.TabStop = false;
             this.Robot_1.Tolerance = 0;
             this.Robot_1.X = 0;
-            this.Robot_1.Y = 3290;
+            this.Robot_1.Y = 3625;
             // 
             // Pf_End
             // 
             this.Pf_End.Angle = 0F;
-            this.Pf_End.Image = ((System.Drawing.Image)(resources.GetObject("Pf_End.Image")));
+            this.Pf_End.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("Pf_End.BackgroundImage")));
+            this.Pf_End.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.Pf_End.ImageOpacity = 100F;
             this.Pf_End.IsMovable = false;
-            this.Pf_End.Location = new System.Drawing.Point(-4, -2658);
+            this.Pf_End.Location = new System.Drawing.Point(-4, -2993);
             this.Pf_End.Name = "Pf_End";
             this.Pf_End.radar = null;
             this.Pf_End.SetParent = this;
@@ -1036,34 +1037,35 @@ namespace Space_Name_Mecapitronic
             this.Pf_End.TabStop = false;
             this.Pf_End.Tolerance = 0;
             this.Pf_End.X = 0;
-            this.Pf_End.Y = 3289;
+            this.Pf_End.Y = 3624;
             // 
             // Robot_2
             // 
             this.Robot_2.Angle = 0F;
             this.Robot_2.BackColor = System.Drawing.Color.Transparent;
-            this.Robot_2.Image = ((System.Drawing.Image)(resources.GetObject("Robot_2.Image")));
+            this.Robot_2.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("Robot_2.BackgroundImage")));
+            this.Robot_2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.Robot_2.ImageOpacity = 50F;
             this.Robot_2.IsMovable = true;
-            this.Robot_2.Location = new System.Drawing.Point(-30, -2687);
+            this.Robot_2.Location = new System.Drawing.Point(-30, -3022);
             this.Robot_2.Name = "Robot_2";
             this.Robot_2.radar = null;
             this.Robot_2.SetParent = this;
             this.Robot_2.Size = new System.Drawing.Size(60, 65);
-            this.Robot_2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.Robot_2.TabIndex = 175;
             this.Robot_2.TabStop = false;
             this.Robot_2.Tolerance = 0;
             this.Robot_2.X = 0;
-            this.Robot_2.Y = 3290;
+            this.Robot_2.Y = 3625;
             // 
             // Pf_Start
             // 
             this.Pf_Start.Angle = 0F;
-            this.Pf_Start.Image = ((System.Drawing.Image)(resources.GetObject("Pf_Start.Image")));
+            this.Pf_Start.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("Pf_Start.BackgroundImage")));
+            this.Pf_Start.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.Pf_Start.ImageOpacity = 100F;
             this.Pf_Start.IsMovable = false;
-            this.Pf_Start.Location = new System.Drawing.Point(-4, -2658);
+            this.Pf_Start.Location = new System.Drawing.Point(-4, -2993);
             this.Pf_Start.Name = "Pf_Start";
             this.Pf_Start.radar = null;
             this.Pf_Start.SetParent = this;
@@ -1072,11 +1074,10 @@ namespace Space_Name_Mecapitronic
             this.Pf_Start.TabStop = false;
             this.Pf_Start.Tolerance = 0;
             this.Pf_Start.X = 0;
-            this.Pf_Start.Y = 3289;
+            this.Pf_Start.Y = 3624;
             // 
             // pictureBox_Map
             // 
-            this.pictureBox_Map.Image = global::Space_Name_Mecapitronic.Properties.Resources.terrain_2017;
             this.pictureBox_Map.Location = new System.Drawing.Point(466, 25);
             this.pictureBox_Map.Margin = new System.Windows.Forms.Padding(0);
             this.pictureBox_Map.Name = "pictureBox_Map";
@@ -1123,10 +1124,6 @@ namespace Space_Name_Mecapitronic
             ((System.ComponentModel.ISupportInitialize)(this.trackBar_log)).EndInit();
             this.menu_Log.ResumeLayout(false);
             this.menu_Log.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.Robot_1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.Pf_End)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.Robot_2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.Pf_Start)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox_Map)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -1189,8 +1186,8 @@ namespace Space_Name_Mecapitronic
         private System.Windows.Forms.ToolStripMenuItem menuItem_Delete;
         private System.Windows.Forms.ToolStripMenuItem menuItem_Ouvrir;
         private System.Windows.Forms.ComboBox comboBox_Map;
-        private PictureBoxR Robot_1;
-        private PictureBoxR Robot_2;
+        private Robot Robot_1;
+        private Robot Robot_2;
         private System.Windows.Forms.Label label_byte_to_read;
         private System.Windows.Forms.Label label_trackBar_Max;
         private System.Windows.Forms.Label label_trackBar_End;
@@ -1201,8 +1198,8 @@ namespace Space_Name_Mecapitronic
         private System.Windows.Forms.Label label_dist;
         private System.Windows.Forms.Label label_angl;
         private System.Windows.Forms.Button button_Manual_Receive;
-        private PictureBoxR Pf_End;
-        private PictureBoxR Pf_Start;
+        private Robot Pf_End;
+        private Robot Pf_Start;
         private System.Windows.Forms.Button button_sharp_IO;
         private System.Windows.Forms.Timer timer_transmit_uart;
         private System.Windows.Forms.CheckBox checkBox_Parity;
