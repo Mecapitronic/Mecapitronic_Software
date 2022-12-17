@@ -30,7 +30,6 @@ namespace MecaSim
             Map.DataContext = this;
             Robot.DataContext = this;
             SerialCom.DataContext = this;
-            Config.IsSelected = true;
 
             DispatcherTimer timerUARTSimulation = new DispatcherTimer();
             timerUARTSimulation.Interval = TimeSpan.FromMilliseconds(40); //40ms = 25fps

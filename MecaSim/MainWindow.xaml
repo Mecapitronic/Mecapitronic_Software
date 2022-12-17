@@ -7,7 +7,7 @@
         xmlns:dt="clr-namespace:MecaSim.Classes"
         xmlns:my="clr-namespace:MecaSim.UserControls"             
         mc:Ignorable="d"
-        Title="MainWindow" Width="850" Height="1000" Closing="Window_Closing" >
+        Title="MainWindow" Width="1050" Height="1000" Closing="Window_Closing" >
     <StackPanel>
 
         <!--Bande suppérieure de la page-->
@@ -24,6 +24,7 @@
                         <TextBlock Text="Vue principale" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </TabItem.Header>
                     <StackPanel Orientation="Horizontal">
+                        <my:ucSerialCom x:Name="SerialCom" SerialDataReceivedEvent="SerialCom_SerialDataReceivedEvent" />
                         <StackPanel x:Name="DataRobot" Orientation="Vertical" MinWidth="10">
                             <my:ucParam x:Name="X_Robot" Valeur="{Binding Xmm, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Robot" TxtAvantTop="True"/>
                             <my:ucParam x:Name="Y_Robot" Valeur="{Binding Ymm, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot" TxtAvantTop="True"/>
@@ -40,9 +41,7 @@
                                         MapPixelHeight="{Binding ElementName=Map, Path=Height}" Height="135" Width="135">
                             </my:ucRobot>
                         </Canvas>
-                        <my:ucFirmwareInterface x:Name="FwInterface" VerticalAlignment="Top" Width="auto">
-                            
-                        </my:ucFirmwareInterface>
+                        <my:ucFirmwareInterface x:Name="FwInterface" VerticalAlignment="Top" Width="auto" />
                     </StackPanel>
                 </TabItem>
 
@@ -50,9 +49,6 @@
                     <TabItem.Header>
                         <TextBlock Text="Config" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </TabItem.Header>
-                    <my:ucSerialCom x:Name="SerialCom" SerialDataReceivedEvent="SerialCom_SerialDataReceivedEvent">
-                        
-                    </my:ucSerialCom>
                 </TabItem>
 
                 <TabItem Name="Log">
