@@ -18,5 +18,9 @@
         <Grid.Background>
             <ImageBrush Stretch="Uniform" ImageSource="{StaticResource RobotImg}"/>
         </Grid.Background>
+        <local:ucRadarItem Distance="50" Angle="0" Color="Red"/>
+        <local:ucRadarItem Distance="50" Angle="90" Color="Green"/>
+        <local:ucRadarItem Distance="50" Angle="-90" Color="Yellow"/>
+        <local:ucRadarItem Distance="50" Angle="180" Color="Blue"/>
     </Grid>
 </UserControl>
