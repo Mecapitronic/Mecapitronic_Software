@@ -1,4 +1,6 @@
-﻿using System.ComponentModel;
+﻿using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -76,7 +78,7 @@ namespace MecaSim.UserControls
                 OnPropertyChanged("Ymm");
             }
         }
-        
+
         public double Angle
         {
             get { return -rot.Angle; }
@@ -87,6 +89,43 @@ namespace MecaSim.UserControls
                 while (angle < -180) angle += 360;
                 rot.Angle = -angle;
                 OnPropertyChanged("Angle");
+            }
+        }
+
+        public int Lidar0
+        {
+            get { return _Lidar0.Distance; }
+            set
+            {
+                _Lidar0.Distance = value;
+                OnPropertyChanged("Lidar0");
+            }
+        }
+        public int Lidar90
+        {
+            get { return _Lidar90.Distance; }
+            set
+            {
+                _Lidar90.Distance = value;
+                OnPropertyChanged("Lidar90");
+            }
+        }
+        public int Lidar180
+        {
+            get { return _Lidar180.Distance; }
+            set
+            {
+                _Lidar180.Distance = value;
+                OnPropertyChanged("Lidar180");
+            }
+        }
+        public int Lidar270
+        {
+            get { return _Lidar270.Distance; }
+            set
+            {
+                _Lidar270.Distance = value;
+                OnPropertyChanged("Lidar270");
             }
         }
 

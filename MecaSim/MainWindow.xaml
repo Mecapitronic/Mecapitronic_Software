@@ -30,6 +30,23 @@
                             <my:ucParam x:Name="Y_Robot" Valeur="{Binding Ymm, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot" TxtAvantTop="True"/>
                             <my:ucParam x:Name="A_Robot" Valeur="{Binding Angle, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  TxtApres="deg" TxtAvant="Angle" TxtAvantTop="True"/>
                             <TextBox x:Name="textBox_Mouse" Text="X Y" MinLines="2"/>
+                            <Separator></Separator>
+                            <my:ucParam x:Name="slider0Text" Valeur="{Binding Lidar0, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                        TxtApres="mm" TxtAvant="Lidar 0°" TxtAvantTop="True"/>
+                            <Slider x:Name="slider0" Width="120" Minimum="0" Maximum="500" Interval="1"
+                                    Value="{Binding Lidar0, ElementName=Robot}"/>
+                            <my:ucParam x:Name="slider90Text" Valeur="{Binding Lidar90, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                        TxtApres="mm" TxtAvant="Lidar 90°" TxtAvantTop="True"/>
+                            <Slider x:Name="slider90" Width="120" Minimum="0" Maximum="500" Interval="1"
+                                    Value="{Binding Lidar90, ElementName=Robot}"/>
+                            <my:ucParam x:Name="slider180Text" Valeur="{Binding Lidar180, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                        TxtApres="mm" TxtAvant="Lidar 180°" TxtAvantTop="True"/>
+                            <Slider x:Name="slider180" Width="120" Minimum="0" Maximum="500" Interval="1"
+                                    Value="{Binding Lidar180, ElementName=Robot}"/>
+                            <my:ucParam x:Name="slider270Text" Valeur="{Binding Lidar270, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                        TxtApres="mm" TxtAvant="Lidar 270°" TxtAvantTop="True"/>
+                            <Slider x:Name="slider270" Width="120" Minimum="0" Maximum="500" Interval="1"
+                                    Value="{Binding Lidar270, ElementName=Robot}"/>
                         </StackPanel>
                         <Canvas x:Name="Map" Width="600" Height="900" MouseMove="Map_MouseMove">
                             <Canvas.Background>

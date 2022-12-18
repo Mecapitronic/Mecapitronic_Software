@@ -36,8 +36,6 @@ namespace MecaSim.UserControls
             myRadarItem.DataContext= this;
         }
 
-
-        //private int dist = 0;
         public int Distance
         {
             get { return (int)polygon.Width-50; }
