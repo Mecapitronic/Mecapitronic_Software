@@ -20,6 +20,7 @@ namespace MecaSim.UserControls
             timerUI.Interval = TimeSpan.FromMilliseconds(100);
             timerUI.Tick += timerUI_Tick;
             timerUI.Start();
+            TeamColorA.IsChecked = true;
         }
 
         void timerUI_Tick(object sender, EventArgs e)
@@ -106,5 +107,16 @@ namespace MecaSim.UserControls
             threadIsRunning = false;
         }
 
+        private void TeamColorA_Checked(object sender, RoutedEventArgs e)
+        {
+            FirmwareRobot.Set_SELECT(false);
+            TeamColorB.IsChecked = false;
+        }
+
+        private void TeamColorB_Checked(object sender, RoutedEventArgs e)
+        {
+            FirmwareRobot.Set_SELECT(true);
+            TeamColorA.IsChecked = false;
+        }
     }
 }
