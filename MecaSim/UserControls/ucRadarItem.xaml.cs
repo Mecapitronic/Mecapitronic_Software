@@ -49,6 +49,17 @@ namespace MecaSim.UserControls
             }
         }
 
+        public double SweepAngle
+        {
+            get { return arcII.SweepAngle; }
+            set
+            {
+                arcII.SweepAngle = value;
+                arcII.StartAngle = -value / 2;
+                OnPropertyChanged("SweepAngle");
+            }
+        }
+
         public Brush Color
         {
             get { return arcII.Stroke; }
