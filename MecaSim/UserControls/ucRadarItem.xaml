@@ -14,7 +14,14 @@
                 <TranslateTransform/>
             </TransformGroup>
         </Grid.RenderTransform>
-        <Polygon x:Name="polygon" Points="100,0 100,100, 0,50" Stretch="Fill" Fill="Black" Opacity="0.5"
-                  Width="100" Margin="50,0,-50,0"/>
-    </Grid>
+        <!--Polygon x:Name="polygon" Points="100,0 100,100, 0,50" Stretch="Fill" Fill="Black" Opacity="0.5"
+                  Width="100" Margin="50,0,-50,0"/-->
+        <local:ArcII x:Name="arcII" Center="50,50"
+                 StartAngle="-22.5"
+                 SweepAngle="45"
+                 Radius="100"
+                 Stroke="Red"
+                 StrokeThickness="2"
+                 />
+    </Grid>    
 </UserControl>

@@ -92,7 +92,7 @@ namespace MecaSim.UserControls
             }
         }
 
-        public int Lidar0
+        public double Lidar0
         {
             get { return _Lidar0.Distance; }
             set
@@ -101,7 +101,7 @@ namespace MecaSim.UserControls
                 OnPropertyChanged("Lidar0");
             }
         }
-        public int Lidar90
+        public double Lidar90
         {
             get { return _Lidar90.Distance; }
             set
@@ -110,7 +110,7 @@ namespace MecaSim.UserControls
                 OnPropertyChanged("Lidar90");
             }
         }
-        public int Lidar180
+        public double Lidar180
         {
             get { return _Lidar180.Distance; }
             set
@@ -119,7 +119,7 @@ namespace MecaSim.UserControls
                 OnPropertyChanged("Lidar180");
             }
         }
-        public int Lidar270
+        public double Lidar270
         {
             get { return _Lidar270.Distance; }
             set

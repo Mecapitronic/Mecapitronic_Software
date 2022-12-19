@@ -1,18 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
+﻿using System.ComponentModel;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace MecaSim.UserControls
 {
@@ -29,20 +17,21 @@ namespace MecaSim.UserControls
                 PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
         }
         #endregion
-    
+
         public ucRadarItem()
         {
             InitializeComponent();
-            myRadarItem.DataContext= this;
+            myRadarItem.DataContext = this;
         }
 
-        public int Distance
+        public double Distance
         {
-            get { return (int)polygon.Width-50; }
+            get { return arcII.Radius; }
             set
             {
-                polygon.Width = value+50;
-                polygon.Margin = new Thickness(50, 0, -value+50, 0);
+                //polygon.Width = value + 50;
+                //polygon.Margin = new Thickness(50, 0, -value + 50, 0);
+                arcII.Radius = value;
                 OnPropertyChanged("Distance");
             }
         }
@@ -62,10 +51,11 @@ namespace MecaSim.UserControls
 
         public Brush Color
         {
-            get { return polygon.Fill; }
+            get { return arcII.Stroke; }
             set
             {
-                polygon.Fill = value;
+                arcII.Stroke = value;
+                //polygon.Fill = value;
                 OnPropertyChanged("Color");
             }
         }
