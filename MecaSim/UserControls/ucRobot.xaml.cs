@@ -44,6 +44,7 @@ namespace MecaSim.UserControls
             set
             {
                 _x = value;
+                Canvas.SetLeft(this, Xpixel);
                 OnPropertyChanged("Xpixel");
                 OnPropertyChanged("Xmm");
             }
@@ -65,6 +66,7 @@ namespace MecaSim.UserControls
             set
             {
                 _y = value;
+                Canvas.SetTop(this, Ypixel);
                 OnPropertyChanged("Ypixel");
                 OnPropertyChanged("Ymm");
             }
