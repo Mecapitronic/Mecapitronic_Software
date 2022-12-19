@@ -50,6 +50,7 @@
                             <ToggleButton x:Name="VisiGraph" Content="VisiGraph" IsChecked="False"
                                 Checked="VisiGraph_Checked" Unchecked="VisiGraph_Unchecked"
                                 Style="{StaticResource ToggleButtonStyle}"/>
+                            <Label x:Name="test" Content="Label"/>
                         </StackPanel>
                         <Canvas x:Name="Map" Width="600" Height="900" MouseMove="Map_MouseMove">
                             <Canvas.Background>

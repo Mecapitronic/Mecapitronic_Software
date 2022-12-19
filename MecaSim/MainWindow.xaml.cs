@@ -43,7 +43,8 @@ namespace MecaSim
                 Map.Children.Add(vertexList[i]);
                 vertexList[i].MapPixelHeight = (int)Map.Height;
                 vertexList[i].Visibility = Visibility.Collapsed;
-        }
+                vertexList[i].MouseEnter += new MouseEventHandler(OnMouseEnterVertex);
+            }
         }
 
         private void Map_MouseMove(object sender, MouseEventArgs e)
@@ -170,6 +171,12 @@ namespace MecaSim
             {
                 vertex.Visibility = Visibility.Collapsed;
             }
+        }
+
+        private void OnMouseEnterVertex(object sender, MouseEventArgs e)
+        {
+            ucVertex vertex = (ucVertex)sender;
+            if (vertex != null) { test.Content = vertex.ID.ToString(); }
         }
 
     }

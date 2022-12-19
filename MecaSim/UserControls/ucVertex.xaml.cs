@@ -21,6 +21,8 @@ namespace MecaSim.UserControls
     /// </summary>
     public partial class ucVertex : UserControl, INotifyPropertyChanged
     {
+        public static int IDhover = -1;
+
         #region INotifyPropertyChanged members
         public event PropertyChangedEventHandler PropertyChanged;
         private void OnPropertyChanged(string propertyName)
@@ -94,6 +96,16 @@ namespace MecaSim.UserControls
                 Ypixel = MapPixelHeight - ((value * MapPixelHeight / 3000) + (int)this.Width / 2);
                 OnPropertyChanged("Ymm");
             }
+        }
+
+        private void myVertex_MouseEnter(object sender, MouseEventArgs e)
+        {
+            ucVertex.IDhover = id;
+        }
+
+        private void myVertex_MouseLeave(object sender, MouseEventArgs e)
+        {
+            ucVertex.IDhover = -1;
         }
     }
 }
