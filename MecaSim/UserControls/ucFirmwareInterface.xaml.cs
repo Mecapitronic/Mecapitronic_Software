@@ -48,6 +48,10 @@ namespace MecaSim.UserControls
                 FirmwareRobot.GetLCDText(3, text);
                 if (text.Length > 0)
                     Ligne_4.Content = text.ToString(0, 20);
+
+                int time = FirmwareRobot.CurrentTime();
+
+                lblCurrentTime.Content = string.Format("Current Time : {0} {1} ms", (int)(time / 1000), (time - ((int)(time / 1000)) * 1000));
             }
         }
 

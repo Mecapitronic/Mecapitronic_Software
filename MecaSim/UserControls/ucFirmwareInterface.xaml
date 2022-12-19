@@ -25,5 +25,6 @@
             <RadioButton x:Name="TeamColorA" Content="Equipe Verte" Style="{StaticResource RadioButtonStyle}" Checked="TeamColorA_Checked"/>
             <RadioButton x:Name="TeamColorB" Content="Equipe Bleue" Style="{StaticResource RadioButtonStyle}" Checked="TeamColorB_Checked"/>
         </StackPanel>
+        <Label x:Name="lblCurrentTime" Content="Current Time : 0 ms"/>
     </StackPanel>
 </UserControl>
