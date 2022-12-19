@@ -1,0 +1,13 @@
+﻿<UserControl x:Name="myVertex" x:Class="MecaSim.UserControls.ucVertex"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MecaSim.UserControls"
+             mc:Ignorable="d" Width="15" Height="15">
+    <Grid>
+        <Rectangle x:Name="rect" Fill="Black" Opacity="0.3"
+                   RadiusX="2" RadiusY="2" Margin="0" StrokeThickness="2" Stroke="Black"/>
+        <TextBlock x:Name="text" Text="0" FontSize="15" VerticalAlignment="Center" HorizontalAlignment="Center" />
+    </Grid>
+</UserControl>

@@ -47,6 +47,9 @@
                                         TxtApres="mm" TxtAvant="Lidar 270°" TxtAvantTop="True"/>
                             <Slider x:Name="slider270" Width="120" Minimum="0" Maximum="500" Interval="1"
                                     Value="{Binding Lidar270, ElementName=Robot}"/>
+                            <ToggleButton x:Name="VisiGraph" Content="VisiGraph" IsChecked="False"
+                                Checked="VisiGraph_Checked" Unchecked="VisiGraph_Unchecked"
+                                Style="{StaticResource ToggleButtonStyle}"/>
                         </StackPanel>
                         <Canvas x:Name="Map" Width="600" Height="900" MouseMove="Map_MouseMove">
                             <Canvas.Background>

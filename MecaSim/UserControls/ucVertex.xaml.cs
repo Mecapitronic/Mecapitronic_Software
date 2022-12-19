@@ -1,0 +1,99 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+
+namespace MecaSim.UserControls
+{
+    /// <summary>
+    /// Logique d'interaction pour ucVertex.xaml
+    /// </summary>
+    public partial class ucVertex : UserControl, INotifyPropertyChanged
+    {
+        #region INotifyPropertyChanged members
+        public event PropertyChangedEventHandler PropertyChanged;
+        private void OnPropertyChanged(string propertyName)
+        {
+            if (PropertyChanged != null)
+                PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+        }
+        #endregion
+
+        public ucVertex()
+        {
+            InitializeComponent();
+            myVertex.DataContext = this;
+        }
+
+        //Déclaration variables pour databinding
+        public int MapPixelHeight
+        {
+            get { return (int)GetValue(MapPixelHeightProperty); }
+            set { SetValue(MapPixelHeightProperty, value); }
+        }
+        public static readonly DependencyProperty MapPixelHeightProperty =
+            DependencyProperty.Register("MapPixelHeight", typeof(int), typeof(ucVertex));
+
+        private int id = 0;
+        public int ID
+        {
+            get { return id; }
+            set { id = value; text.Text = value.ToString(); OnPropertyChanged("ID"); }
+        }
+
+        private int _x = 0;
+        public int Xpixel
+        {
+            get { return _x; }
+            set
+            {
+                _x = value;
+                Canvas.SetLeft(this, Xpixel);
+                OnPropertyChanged("Xpixel");
+                OnPropertyChanged("Xmm");
+            }
+        }
+        public int Xmm
+        {
+            get { return (Xpixel + (int)this.Width / 2) * 3000 / MapPixelHeight; }
+            set
+            {
+                Xpixel = value * MapPixelHeight / 3000 - (int)this.Width / 2;
+                OnPropertyChanged("Xmm");
+            }
+        }
+
+        private int _y = 0;
+        public int Ypixel
+        {
+            get { return _y; }
+            set
+            {
+                _y = value;
+                Canvas.SetTop(this, Ypixel);
+                OnPropertyChanged("Ypixel");
+                OnPropertyChanged("Ymm");
+            }
+        }
+        public int Ymm
+        {
+            get { return (MapPixelHeight - Ypixel - (int)this.Width / 2) * 3000 / MapPixelHeight; }
+            set
+            {
+                Ypixel = MapPixelHeight - ((value * MapPixelHeight / 3000) + (int)this.Width / 2);
+                OnPropertyChanged("Ymm");
+            }
+        }
+    }
+}

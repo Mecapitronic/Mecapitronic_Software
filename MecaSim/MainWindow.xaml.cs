@@ -35,6 +35,15 @@ namespace MecaSim
             timerUARTSimulation.Interval = TimeSpan.FromMilliseconds(40); //40ms = 25fps
             timerUARTSimulation.Tick += timerUARTSimulation_Tick;
             timerUARTSimulation.Start();
+
+            for (int i = 0; i < vertexList.Length; i++)
+            {
+                vertexList[i] = new ucVertex();
+                vertexList[i].ID = i;
+                Map.Children.Add(vertexList[i]);
+                vertexList[i].MapPixelHeight = (int)Map.Height;
+                vertexList[i].Visibility = Visibility.Collapsed;
+        }
         }
 
         private void Map_MouseMove(object sender, MouseEventArgs e)
@@ -131,5 +140,37 @@ namespace MecaSim
         {
             FwInterface.StopFirmwareRobot();
         }
+
+
+        ucVertex[] vertexList = new ucVertex[32];
+        private void VisiGraph_Checked(object sender, RoutedEventArgs e)
+        {
+            FirmwareRobot.InitMap();
+
+            int i = 0;
+            foreach (var vertex in vertexList)
+            {
+                vertex.Xmm = FirmwareRobot.GetVertex(i).point.x;
+                vertex.Ymm = FirmwareRobot.GetVertex(i).point.y;
+                i++;
+                if (vertex.Xmm > 0 && vertex.Ymm > 0)
+                {
+                    vertex.Visibility = Visibility.Visible;
+                }
+                else
+                {
+                    vertex.Visibility = Visibility.Collapsed;
+                }
+            }
+        }
+
+        private void VisiGraph_Unchecked(object sender, RoutedEventArgs e)
+        {
+            foreach (var vertex in vertexList)
+            {
+                vertex.Visibility = Visibility.Collapsed;
+            }
+        }
+
     }
 }
