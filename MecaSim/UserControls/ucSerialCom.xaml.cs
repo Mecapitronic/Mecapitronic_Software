@@ -64,7 +64,7 @@ namespace MecaSim.UserControls
                 SerialData.Clear();
                 try
                 {
-                    portSerie.PortName = cbSerialPort.SelectedValue.ToString();
+                    portSerie.PortName = (string)cbSerialPort.SelectedValue;
                     portSerie.BaudRate = (int)cbSerialBaudRate.SelectedValue;
                     portSerie.Parity = (Parity)cbSerialParity.SelectedValue;
                     portSerie.DataBits = (int)cbSerialDataSize.SelectedValue;

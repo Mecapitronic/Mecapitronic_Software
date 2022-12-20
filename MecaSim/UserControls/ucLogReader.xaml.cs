@@ -56,7 +56,7 @@ namespace MecaSim.UserControls
                 oStreamReader.Close();
                 oFileStream.Close();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //Initialisation du contenu
                 Logs.Clear();
@@ -68,7 +68,7 @@ namespace MecaSim.UserControls
                     oFileStream.SetLength(0);
                     oFileStream.Close();
                 }
-                catch (Exception ex2)
+                catch (Exception)
                 {
                     sBufferTmp = string.Empty;
                 }
@@ -107,8 +107,8 @@ namespace MecaSim.UserControls
                         double dSeconds = Convert.ToDouble(oXmlTextReader.GetAttribute("timestamp"));
                         logentry.TimeStamp = dt.AddMilliseconds(dSeconds).ToLocalTime();
                         logentry.Time = string.Format("{0} {1}", logentry.TimeStamp.ToShortDateString(), logentry.TimeStamp.ToString("hh:mm:ss.fff tt"));
-                        logentry.Thread = oXmlTextReader.GetAttribute("thread");
-                        logentry.Level = oXmlTextReader.GetAttribute("level");
+                        logentry.Thread = oXmlTextReader.GetAttribute("thread")!;
+                        logentry.Level = oXmlTextReader.GetAttribute("level")!;
 
                         //Lecture du fichier XML
                         #region read xml
@@ -132,22 +132,22 @@ namespace MecaSim.UserControls
                                             {
                                                 case ("log4jmachinename"):
                                                     {
-                                                        logentry.MachineName = oXmlTextReader.GetAttribute("value");
+                                                        logentry.MachineName = oXmlTextReader.GetAttribute("value")!;
                                                         break;
                                                     }
                                                 case ("log4net:HostName"):
                                                     {
-                                                        logentry.HostName = oXmlTextReader.GetAttribute("value");
+                                                        logentry.HostName = oXmlTextReader.GetAttribute("value")!;
                                                         break;
                                                     }
                                                 case ("log4net:UserName"):
                                                     {
-                                                        logentry.UserName = oXmlTextReader.GetAttribute("value");
+                                                        logentry.UserName = oXmlTextReader.GetAttribute("value")!;
                                                         break;
                                                     }
                                                 case ("log4japp"):
                                                     {
-                                                        logentry.App = oXmlTextReader.GetAttribute("value");
+                                                        logentry.App = oXmlTextReader.GetAttribute("value")!;
                                                         break;
                                                     }
                                             }
@@ -160,10 +160,10 @@ namespace MecaSim.UserControls
                                         }
                                     case ("log4j:locationInfo"):
                                         {
-                                            logentry.Class = oXmlTextReader.GetAttribute("class");
-                                            logentry.Method = oXmlTextReader.GetAttribute("method");
-                                            logentry.File = oXmlTextReader.GetAttribute("file");
-                                            logentry.Line = oXmlTextReader.GetAttribute("line");
+                                            logentry.Class = oXmlTextReader.GetAttribute("class")!;
+                                            logentry.Method = oXmlTextReader.GetAttribute("method")!;
+                                            logentry.File = oXmlTextReader.GetAttribute("file")!;
+                                            logentry.Line = oXmlTextReader.GetAttribute("line")!;
                                             break;
                                         }
                                 }
@@ -246,7 +246,7 @@ namespace MecaSim.UserControls
                 }
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //Initialisation du contenu
                 Logs.Clear();
@@ -260,7 +260,7 @@ namespace MecaSim.UserControls
         /// <param name="e"></param>
         private void Level_Filter(object sender, FilterEventArgs e)
         {
-            Classes.clLogEntry item = e.Item as Classes.clLogEntry;
+            Classes.clLogEntry? item = e.Item as Classes.clLogEntry;
             // Set e.Accepted to false to remove the item in the list
             foreach (var itemLevel in lsLevels)
             {
@@ -278,7 +278,7 @@ namespace MecaSim.UserControls
         /// <param name="e"></param>
         private void Thread_Filter(object sender, FilterEventArgs e)
         {
-            Classes.clLogEntry item = e.Item as Classes.clLogEntry;
+            Classes.clLogEntry? item = e.Item as Classes.clLogEntry;
             // Set e.Accepted to false to remove the item in the list
             foreach (var itemThread in lsThreads)
             {
@@ -298,23 +298,24 @@ namespace MecaSim.UserControls
         {
             CheckBox cbTemp = new CheckBox();
             cbTemp = (CheckBox)sender;
-
-
-            if (cbTemp.IsChecked.Value)
+            if (cbTemp.IsChecked != null && cbTemp.Content != null)
             {
-                //Si chekbox cochée, retrait du filtre correspondant
-                if (lsThreads.Count > 0)
+                if (cbTemp.IsChecked.Value)
                 {
-                    //Retrait du numéro de thread a filtrer
-                    lsThreads.Remove(cbTemp.Content.ToString());
+                    //Si chekbox cochée, retrait du filtre correspondant
+                    if (lsThreads.Count > 0)
+                    {
+                        //Retrait du numéro de thread a filtrer
+                        lsThreads.Remove((string)cbTemp.Content);
+                    }
+                    cvs.Filter -= new FilterEventHandler(Thread_Filter);
                 }
-                cvs.Filter -= new FilterEventHandler(Thread_Filter);
-            }
-            else
-            {
-                //Si checkBox décochée, ajout du numéro de thread pour filtre
-                lsThreads.Add(cbTemp.Content.ToString());
-                cvs.Filter += new FilterEventHandler(Thread_Filter);
+                else
+                {
+                    //Si checkBox décochée, ajout du numéro de thread pour filtre
+                    lsThreads.Add((string)cbTemp.Content);
+                    cvs.Filter += new FilterEventHandler(Thread_Filter);
+                }
             }
         }
 
@@ -327,22 +328,24 @@ namespace MecaSim.UserControls
         {
             CheckBox cbTemp = new CheckBox();
             cbTemp = (CheckBox)sender;
-
-            if (cbTemp.IsChecked.Value)
+            if (cbTemp.IsChecked != null && cbTemp.Content != null)
             {
-                //Si chekbox cochée, retrait du filtre correspondant
-                if (lsLevels.Count > 0)
+                if (cbTemp.IsChecked.Value)
                 {
-                    //Retrait du numéro de thread a filtrer
-                    lsLevels.Remove(cbTemp.Content.ToString());
+                    //Si chekbox cochée, retrait du filtre correspondant
+                    if (lsLevels.Count > 0)
+                    {
+                        //Retrait du numéro de thread a filtrer
+                        lsLevels.Remove((string)cbTemp.Content);
+                    }
+                    cvs.Filter -= new FilterEventHandler(Level_Filter);
                 }
-                cvs.Filter -= new FilterEventHandler(Level_Filter);
-            }
-            else
-            {
-                //Si checkBox décochée, ajout du numéro de thread pour filtre
-                lsLevels.Add(cbTemp.Content.ToString());
-                cvs.Filter += new FilterEventHandler(Level_Filter);
+                else
+                {
+                    //Si checkBox décochée, ajout du numéro de thread pour filtre
+                    lsLevels.Add((string)cbTemp.Content);
+                    cvs.Filter += new FilterEventHandler(Level_Filter);
+                }
             }
         }
 

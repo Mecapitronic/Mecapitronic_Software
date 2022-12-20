@@ -200,19 +200,22 @@ namespace MecaSim.UserControls
         private void myRobot_MouseDown(object sender, MouseButtonEventArgs e)
         {
             var draggableControl = sender as ucRobot;
-            originX = Xpixel;
-            originY = Ypixel;
-            originA = Angle;
-            if (e.LeftButton == MouseButtonState.Pressed)
+            if (draggableControl != null)
             {
-                isDragging = true;
+                originX = Xpixel;
+                originY = Ypixel;
+                originA = Angle;
+                if (e.LeftButton == MouseButtonState.Pressed)
+                {
+                    isDragging = true;
+                }
+                else if (e.RightButton == MouseButtonState.Pressed)
+                {
+                    isRotating = true;
+                }
+                clickPosition = e.GetPosition(this.Parent as UIElement);
+                draggableControl.CaptureMouse();
             }
-            else if (e.RightButton == MouseButtonState.Pressed)
-            {
-                isRotating = true;
-            }
-            clickPosition = e.GetPosition(this.Parent as UIElement);
-            draggableControl.CaptureMouse();
         }
 
         private void myRobot_MouseUp(object sender, MouseButtonEventArgs e)
@@ -220,7 +223,10 @@ namespace MecaSim.UserControls
             isDragging = false;
             isRotating = false;
             var draggable = sender as ucRobot;
-            draggable.ReleaseMouseCapture();
+            if (draggable != null)
+            {
+                draggable.ReleaseMouseCapture();
+            }
         }
 
         private void myRobot_MouseMove(object sender, MouseEventArgs e)

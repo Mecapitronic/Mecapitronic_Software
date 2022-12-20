@@ -67,8 +67,8 @@ namespace MecaSim
 
         private void SerialCom_SerialDataReceivedEvent(object sender, System.IO.Ports.SerialDataReceivedEventArgs e)
         {
-            ucSerialCom sc = sender as ucSerialCom;
-            if (sc.SerialData.Capacity > 0)
+            ucSerialCom? sc = sender as ucSerialCom;
+            if (sc != null && sc.SerialData.Capacity > 0)
             {
                 String[] dataSplited = sc.SerialData[0].Split(';');
                 sc.SerialData.RemoveAt(0);
