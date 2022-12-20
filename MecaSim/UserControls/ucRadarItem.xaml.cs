@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 
@@ -21,10 +22,10 @@ namespace MecaSim.UserControls
         public ucRadarItem()
         {
             InitializeComponent();
-            myRadarItem.DataContext = this;
+            DataContext = this;
         }
 
-        public double Distance
+        /*public double Distance
         {
             get { return arcII.Radius; }
             set
@@ -34,6 +35,14 @@ namespace MecaSim.UserControls
                 arcII.Radius = value;
                 OnPropertyChanged("Distance");
             }
+        }*/
+
+        public static readonly DependencyProperty DistanceProperty =
+            DependencyProperty.Register("Distance", typeof(double), typeof(ucRadarItem));
+        public double Distance
+        {
+            get { return (double)GetValue(DistanceProperty); }
+            set { SetValue(DistanceProperty, value); }
         }
 
         public double Angle

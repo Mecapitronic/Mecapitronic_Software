@@ -19,7 +19,7 @@
         <local:ArcII x:Name="arcII" Center="50,50"
                  StartAngle="-22.5"
                  SweepAngle="45"
-                 Radius="100"
+                 Radius="{Binding Radius,FallbackValue=50}"
                  Stroke="Red"
                  StrokeThickness="2"
                  />
