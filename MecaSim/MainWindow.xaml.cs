@@ -45,6 +45,15 @@ namespace MecaSim
                 vertexList[i].Visibility = Visibility.Collapsed;
                 vertexList[i].MouseEnter += new MouseEventHandler(OnMouseEnterVertex);
             }
+            for (int i = 0; i < circleList.Length; i++)
+            {
+                circleList[i] = new ucCircle();
+                circleList[i].ID = i;
+                Map.Children.Add(circleList[i]);
+                circleList[i].MapPixelHeight = (int)Map.Height;
+                circleList[i].Visibility = Visibility.Collapsed;
+                circleList[i].MouseEnter += new MouseEventHandler(OnMouseEnterVertex);
+            }
         }
 
         private void Map_MouseMove(object sender, MouseEventArgs e)
@@ -144,6 +153,7 @@ namespace MecaSim
 
 
         ucVertex[] vertexList = new ucVertex[32];
+        ucCircle[] circleList = new ucCircle[24];
         private void VisiGraph_Checked(object sender, RoutedEventArgs e)
         {
             FirmwareRobot.InitMap();
@@ -163,6 +173,22 @@ namespace MecaSim
                     vertex.Visibility = Visibility.Collapsed;
                 }
             }
+            i = 0;
+            foreach (var circle in circleList)
+            {
+                circle.Xmm = FirmwareRobot.GetCircle(i).p.x;
+                circle.Ymm = FirmwareRobot.GetCircle(i).p.y;
+                circle.Radius = FirmwareRobot.GetCircle(i).r;
+                i++;
+                if (circle.Xmm > 0 && circle.Ymm > 0 && circle.Radius > 0)
+                {
+                    circle.Visibility = Visibility.Visible;
+                }
+                else
+                {
+                    circle.Visibility = Visibility.Collapsed;
+                }
+            }
         }
 
         private void VisiGraph_Unchecked(object sender, RoutedEventArgs e)
@@ -171,12 +197,24 @@ namespace MecaSim
             {
                 vertex.Visibility = Visibility.Collapsed;
             }
+            foreach (var circle in circleList)
+            {
+                circle.Visibility = Visibility.Collapsed;
+            }
         }
 
         private void OnMouseEnterVertex(object sender, MouseEventArgs e)
         {
-            ucVertex vertex = (ucVertex)sender;
-            if (vertex != null) { test.Content = vertex.ID.ToString(); }
+            if (sender.GetType() == typeof(ucVertex))
+            {
+                ucVertex vertex = (ucVertex)sender;
+                if (vertex != null) { test.Content = "Vertex : " + vertex.ID.ToString(); }
+            }
+            if (sender.GetType() == typeof(ucCircle))
+            {
+                ucCircle circle = (ucCircle)sender;
+                if (circle != null) { test.Content = "Circle : " + circle.ID.ToString(); }
+            }
         }
 
     }
