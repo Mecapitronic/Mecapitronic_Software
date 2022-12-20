@@ -43,7 +43,7 @@
                                         TxtApres="mm" TxtAvant="Lidar 45°" TxtAvantTop="False"/>
                             <Slider Width="120" Minimum="0" Maximum="500" Interval="1"
                                     Value="{Binding Lidar1, ElementName=Robot}"/>
-                            
+
                             <ToggleButton x:Name="VisiGraph" Content="VisiGraph" IsChecked="False"
                                 Checked="VisiGraph_Checked" Unchecked="VisiGraph_Unchecked"
                                 Style="{StaticResource ToggleButtonStyle}"/>
@@ -56,6 +56,8 @@
                             <my:ucRobot x:Name="Robot"
                                         MapPixelHeight="{Binding ElementName=Map, Path=Height}" Height="135" Width="135">
                             </my:ucRobot>
+                            <my:ucSegment X1="0"/>
+                            <Line X1="00" Y1="0" X2="200" Y2="200" Stroke="Red" StrokeThickness="2" HorizontalAlignment="Left" Height="241" VerticalAlignment="Center" Width="335"/>
                         </Canvas>
                         <my:ucFirmwareInterface x:Name="FwInterface" VerticalAlignment="Top" Width="auto" />
                     </StackPanel>
