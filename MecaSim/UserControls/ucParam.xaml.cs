@@ -23,10 +23,10 @@ namespace MecaSim.UserControls
 
         #region Public Properties
         public static readonly DependencyProperty ValeurProperty =
-              DependencyProperty.Register("Valeur", typeof(int), typeof(ucParam));
-        public int Valeur
+              DependencyProperty.Register("Valeur", typeof(Double), typeof(ucParam));
+        public Double Valeur
         {
-            get { return (int)GetValue(ValeurProperty); }
+            get { return (Double)GetValue(ValeurProperty); }
             set { SetValue(ValeurProperty, value); }
         }
 
