@@ -217,5 +217,31 @@ namespace MecaSim
             }
         }
 
+        #region ToolBar
+        private void btOpenLog_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btDeleteLog_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btRecordLog_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btStartLog_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btStopLog_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+        #endregion
     }
 }

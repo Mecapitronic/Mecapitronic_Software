@@ -7,13 +7,48 @@
         xmlns:dt="clr-namespace:MecaSim.Classes"
         xmlns:my="clr-namespace:MecaSim.UserControls"             
         mc:Ignorable="d"
-        Title="MainWindow" Width="1050" Height="1000" Closing="Window_Closing" >
+        Title="MainWindow" Width="1100" Height="1000" Closing="Window_Closing" >
     <StackPanel>
 
         <!--Bande suppérieure de la page-->
-        <StackPanel VerticalAlignment="Top" Background="AliceBlue">
+        <Grid VerticalAlignment="Top" Background="AliceBlue">
             <Label Name="LblNumVersion" Content="V 1.0" HorizontalAlignment="Right"/>
-        </StackPanel>
+            <ToolBarTray HorizontalAlignment="Center">
+                <ToolBar>
+                    <Button x:Name="btOpenLog" Click="btOpenLog_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="{StaticResource Folder}"/>
+                            <Label Padding="0">Open Log</Label>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="btDeleteLog" Click="btDeleteLog_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="{StaticResource Trashbin}"/>
+                            <Label Padding="0">Delete All Files</Label>
+                        </StackPanel>
+                    </Button>
+                    <Separator/>
+                    <Button x:Name="btRecordLog" Click="btRecordLog_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="{StaticResource Record}"/>
+                            <Label Padding="0">Record</Label>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="btStartLog" Click="btStartLog_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="{StaticResource Start}"/>
+                            <Label Padding="0">Start</Label>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="btStopLog" Click="btStopLog_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="{StaticResource Stop}"/>
+                            <Label Padding="0">Stop</Label>
+                        </StackPanel>
+                    </Button>
+                </ToolBar>
+            </ToolBarTray>
+        </Grid>
 
         <!--Bande du milieu de la page-->
         <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top">
