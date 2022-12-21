@@ -7,7 +7,7 @@
         xmlns:dt="clr-namespace:MecaSim.Classes"
         xmlns:my="clr-namespace:MecaSim.UserControls"             
         mc:Ignorable="d"
-        Title="MainWindow" Width="1100" Height="1000" Closing="Window_Closing" >
+        Title="MainWindow" Width="1100" Height="1050" Closing="Window_Closing" >
     <StackPanel>
 
         <!--Bande suppérieure de la page-->
@@ -115,6 +115,10 @@
         </StackPanel>
 
         <!--Fin de la page-->
+        <StackPanel Background="AliceBlue" VerticalAlignment="Top">
+            <Label x:Name="textLog" Content="Log : "/>
+            <Slider x:Name="sliderLog" Width="500" Minimum="0" Maximum="500" Interval="1" ValueChanged="sliderLog_ValueChanged" HorizontalAlignment="Left"/>
 
+        </StackPanel>
     </StackPanel>
 </Window>

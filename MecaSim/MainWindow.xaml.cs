@@ -243,5 +243,10 @@ namespace MecaSim
 
         }
         #endregion
+
+        private void sliderLog_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+        {
+            textLog.Content = "Log : " + sliderLog.Value.ToString();
+        }
     }
 }
