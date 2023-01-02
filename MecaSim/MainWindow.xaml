@@ -98,10 +98,7 @@
                         <Canvas.Background>
                             <ImageBrush ImageSource="{StaticResource MapImg}" Stretch="Uniform"/>
                         </Canvas.Background>
-                        <my:ucRobot x:Name="Robot" MapPixelHeight="{Binding ElementName=Map, Path=Height}" Height="135" Width="135">
-                        </my:ucRobot>
-                        <my:ucSegment X1="0"/>
-                        <Line X1="00" Y1="0" X2="200" Y2="200" Stroke="Red" StrokeThickness="2" HorizontalAlignment="Left" Height="241" VerticalAlignment="Center" Width="335"/>
+                        <my:ucRobot x:Name="Robot" MapPixelHeight="{Binding ElementName=Map, Path=Height}" Height="135" Width="135" />
                     </Canvas>
                     <my:ucFirmwareInterface x:Name="FwInterface" Margin="3,0,3,0"/>
                 </StackPanel>

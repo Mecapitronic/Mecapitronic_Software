@@ -71,6 +71,7 @@ namespace MecaSim
                 Map.Children.Add(segmentList[i]);
                 segmentList[i].MapPixelHeight = (int)Map.Height;
                 segmentList[i].MapPixelWidth = (int)Map.Width;
+                segmentList[i].X1mm = segmentList[i].Y1mm = segmentList[i].X2mm = segmentList[i].Y2mm = 0;
                 segmentList[i].Visibility = Visibility.Collapsed;
                 segmentList[i].MouseEnter += new MouseEventHandler(OnMouseEnterVertex);
             }
@@ -174,7 +175,7 @@ namespace MecaSim
 
         ucVertex[] vertexList = new ucVertex[32];
         ucCircle[] circleList = new ucCircle[24];
-        ucSegment[] segmentList = new ucSegment[3];
+        ucSegment[] segmentList = new ucSegment[4];
         private void VisiGraph_Checked(object sender, RoutedEventArgs e)
         {
             FirmwareRobot.InitMap();
@@ -213,12 +214,12 @@ namespace MecaSim
             i = 0;
             foreach (var segment in segmentList)
             {
-                segment.X1 = FirmwareRobot.GetSegment(i).p1.x;
-                segment.Y1 = FirmwareRobot.GetSegment(i).p1.y;
-                segment.X2 = FirmwareRobot.GetSegment(i).p2.x;
-                segment.Y2 = FirmwareRobot.GetSegment(i).p2.y;
+                segment.X1mm = FirmwareRobot.GetSegment(i).p1.x;
+                segment.Y1mm = FirmwareRobot.GetSegment(i).p1.y;
+                segment.X2mm = FirmwareRobot.GetSegment(i).p2.x;
+                segment.Y2mm = FirmwareRobot.GetSegment(i).p2.y;
                 i++;
-                if (segment.X1 > 0 && segment.Y1 > 0 && segment.X2 > 0 && segment.Y2 > 0)
+                if (segment.X1mm >= 0 && segment.Y1mm >= 0 && segment.X2mm >= 0 && segment.Y2mm >= 0)
                 {
                     segment.Visibility = Visibility.Visible;
                 }

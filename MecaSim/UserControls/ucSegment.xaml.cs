@@ -42,10 +42,18 @@ namespace MecaSim.UserControls
         public int MapPixelHeight
         {
             get { return (int)GetValue(MapPixelHeightProperty); }
-            set { SetValue(MapPixelHeightProperty, value); }
+            set { SetValue(MapPixelHeightProperty, value); Height = value; }
         }
         public static readonly DependencyProperty MapPixelHeightProperty =
             DependencyProperty.Register("MapPixelHeight", typeof(int), typeof(ucSegment));
+
+        public int MapPixelWidth
+        {
+            get { return (int)GetValue(MapPixelWidthProperty); }
+            set { SetValue(MapPixelWidthProperty, value); Width = value; }
+        }
+        public static readonly DependencyProperty MapPixelWidthProperty =
+            DependencyProperty.Register("MapPixelWidth", typeof(int), typeof(ucSegment));
 
         private int id = 0;
         public int ID
@@ -54,40 +62,88 @@ namespace MecaSim.UserControls
             set { id = value; text.Text = value.ToString(); OnPropertyChanged("ID"); }
         }
 
-        public double X1
+        private double _x1 = 0;
+        public double X1pixel
         {
-            get { return segment.X1 * 3000 / MapPixelHeight; }
+            get { return _x1; }
             set
             {
-                segment.X1 = value * MapPixelHeight / 3000;
-                OnPropertyChanged("X1");
+                _x1 = value;
+                segment.X1 = value;
+                OnPropertyChanged("X1pixel");
+                OnPropertyChanged("X1mm");
             }
         }
-        public double Y1
+        public double X1mm
         {
-            get { return segment.Y1 * 3000 / MapPixelHeight; }
+            get { return (X1pixel) * 3000 / MapPixelHeight; }
             set
             {
-                segment.Y1 = value * MapPixelHeight / 3000;
-                OnPropertyChanged("Y1");
+                X1pixel = value * MapPixelHeight / 3000;
+                OnPropertyChanged("X1mm");
             }
         }
-        public double X2
+        private double _y1 = 0;
+        public double Y1pixel
         {
-            get { return segment.X2 * 3000 / MapPixelHeight; }
+            get { return _y1; }
             set
             {
-                segment.X2 = value * MapPixelHeight / 3000;
-                OnPropertyChanged("X2");
+                _y1 = value;
+                segment.Y1 = value;
+                OnPropertyChanged("Y1pixel");
+                OnPropertyChanged("Y1mm");
             }
         }
-        public double Y2
+        public double Y1mm
         {
-            get { return (MapPixelHeight - segment.Y2) * 3000 / MapPixelHeight; }
+            get { return (MapPixelHeight - Y1pixel) * 3000 / MapPixelHeight; }
             set
             {
-                segment.Y2 = MapPixelHeight - value * MapPixelHeight / 3000;
-                OnPropertyChanged("Y2");
+                Y1pixel = MapPixelHeight - value * MapPixelHeight / 3000;
+                OnPropertyChanged("Y1mm");
+            }
+        }
+        private double _x2 = 0;
+        public double X2pixel
+        {
+            get { return _x2; }
+            set
+            {
+                _x2 = value;
+                segment.X2 = value;
+                OnPropertyChanged("X2pixel");
+                OnPropertyChanged("X2mm");
+            }
+        }
+        public double X2mm
+        {
+            get { return (X2pixel) * 3000 / MapPixelHeight; }
+            set
+            {
+                X2pixel = value * MapPixelHeight / 3000;
+                OnPropertyChanged("X2mm");
+            }
+        }
+        private double _y2 = 0;
+        public double Y2pixel
+        {
+            get { return _y2; }
+            set
+            {
+                _y2 = value;
+                segment.Y2 = value;
+                OnPropertyChanged("Y2pixel");
+                OnPropertyChanged("Y2mm");
+            }
+        }
+        public double Y2mm
+        {
+            get { return (MapPixelHeight - Y2pixel) * 3000 / MapPixelHeight; }
+            set
+            {
+                Y2pixel = MapPixelHeight - value * MapPixelHeight / 3000;
+                OnPropertyChanged("Y2mm");
             }
         }
 

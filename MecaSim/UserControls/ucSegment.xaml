@@ -6,12 +6,7 @@
              xmlns:local="clr-namespace:MecaSim.UserControls"
              mc:Ignorable="d" Width="15" Height="15" MouseEnter="mySegment_MouseEnter" MouseLeave="mySegment_MouseLeave">
     <Grid>
-        <Line x:Name="segment" Fill="Red" Opacity="0.3" Margin="0" Stroke="Red"  StrokeThickness="1"
-              X1="{Binding X1, ElementName=mySegment, FallbackValue=0}"
-              Y1="{Binding Y1, ElementName=mySegment, FallbackValue=5}"
-              X2="{Binding X2, ElementName=mySegment, FallbackValue=8}"
-              Y2="{Binding Y2, ElementName=mySegment, FallbackValue=15}"
-              />
         <TextBlock x:Name="text" Text="0" FontSize="15" VerticalAlignment="Center" HorizontalAlignment="Center" />
+        <Line x:Name="segment" Fill="Red" Opacity="0.5" Margin="0" Stroke="Red"  StrokeThickness="5" />
     </Grid>
 </UserControl>
