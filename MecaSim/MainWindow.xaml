@@ -37,7 +37,7 @@
                         <my:ucParam x:Name="X_Robot" Valeur="{Binding Xmm, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Robot" TxtAvantTop="False"/>
                         <my:ucParam x:Name="Y_Robot" Valeur="{Binding Ymm, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot" TxtAvantTop="False"/>
                         <my:ucParam x:Name="A_Robot" Valeur="{Binding Angle, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  TxtApres="deg" TxtAvant="Angle" TxtAvantTop="False"/>
-                        <TextBox x:Name="textBox_Mouse" Text="Map Mouse X Y" MinLines="3"/>
+                        <TextBox x:Name="textBox_Mouse" Text="Map Mouse&#x0a;X:&#x0a;Y:" MinLines="3" MaxLines="3"/>
 
                         <Separator Margin="25"/>
 
