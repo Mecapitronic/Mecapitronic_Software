@@ -59,7 +59,7 @@ namespace MecaSim.UserControls
         public int ID
         {
             get { return id; }
-            set { id = value; text.Text = value.ToString(); OnPropertyChanged("ID"); }
+            set { id = value; OnPropertyChanged("ID"); }
         }
 
         private double _x1 = 0;
