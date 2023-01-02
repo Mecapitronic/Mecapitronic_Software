@@ -20,8 +20,8 @@ namespace MecaSim
         /// Déclaration du LogManager
         /// </summary>
         private static readonly log4net.ILog log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
-        private Log logSimulation;
-        private DispatcherTimer timerLogSimulation;
+        //private Log LogRecorder;
+        private DispatcherTimer timerLogRecorder;
         private DispatcherTimer timerUARTSimulation;
 
         public MainWindow()
@@ -36,11 +36,10 @@ namespace MecaSim
             Robot.DataContext = this;
             SerialCom.DataContext = this;
 
-            logSimulation = new Log();
-            SerialCom.log = logSimulation;
-            timerLogSimulation = new DispatcherTimer();
-            timerLogSimulation.Interval = TimeSpan.FromMilliseconds(100); //40ms = 25fps
-            timerLogSimulation.Tick += TimerLogSimulation_Tick;
+            LogRecorder.Initialisation();
+            timerLogRecorder = new DispatcherTimer();
+            timerLogRecorder.Interval = TimeSpan.FromMilliseconds(100); //40ms = 25fps
+            timerLogRecorder.Tick += TimerLogRecorder_Tick;
 
             timerUARTSimulation = new DispatcherTimer();
             timerUARTSimulation.Interval = TimeSpan.FromMilliseconds(40); //40ms = 25fps
@@ -295,8 +294,8 @@ namespace MecaSim
             // Process input if the user clicked OK.
             if (userClicked == true)
             {
-                logSimulation.SetFileToRead = openFileDialog1.FileName;
-                logSimulation.Read();
+                LogRecorder.SetFileToRead = openFileDialog1.FileName;
+                LogRecorder.Read();
                 update_trackbar();
                 btStartLog.IsEnabled = true;
                 sliderLog.IsEnabled = true;
@@ -308,7 +307,7 @@ namespace MecaSim
             MessageBoxResult userClicked = MessageBox.Show("Delete ALL Log Files ?", "Delete Log Files", MessageBoxButton.YesNo);
             if (userClicked == MessageBoxResult.Yes)
             {
-                logSimulation.DeleteLogFiles();
+                LogRecorder.DeleteLogFiles();
                 btStartLog.IsEnabled = false;
                 btStopLog.IsEnabled = false;
             }
@@ -316,18 +315,18 @@ namespace MecaSim
 
         private void btRecordLog_Click(object sender, RoutedEventArgs e)
         {
-            if (!logSimulation.Record)
+            if (!LogRecorder.Record)
             {
                 btStartLog.IsEnabled = false;
                 btStopLog.IsEnabled = false;
                 btOpenLog.IsEnabled = false;
                 btDeleteLog.IsEnabled = false;
-                logSimulation.StartLog();
+                LogRecorder.StartLog();
                 btRecordLog.Content = "Stop Recording";
             }
             else
             {
-                logSimulation.StopLog();
+                LogRecorder.StopLog();
                 btRecordLog.Content = "Record";
                 btStartLog.IsEnabled = true;
                 btStopLog.IsEnabled = false;
@@ -339,7 +338,7 @@ namespace MecaSim
 
         private void btStartLog_Click(object sender, RoutedEventArgs e)
         {
-            if (logSimulation.Read())
+            if (LogRecorder.Read())
             {
                 //label_erreurData.Text = "";
                 //label_erreurData.Visible = false;
@@ -349,9 +348,9 @@ namespace MecaSim
                 btOpenLog.IsEnabled = false;
                 sliderLog.IsEnabled = false;
                 update_trackbar();
-                logSimulation.StartSimul();
-                timerLogSimulation.Interval = TimeSpan.FromMilliseconds(50);
-                timerLogSimulation.Start();
+                LogRecorder.StartSimul();
+                timerLogRecorder.Interval = TimeSpan.FromMilliseconds(50);
+                timerLogRecorder.Start();
             }
             else
             {
@@ -362,13 +361,13 @@ namespace MecaSim
 
         private void btStopLog_Click(object sender, RoutedEventArgs e)
         {
-            logSimulation.StopSimul();
+            LogRecorder.StopSimul();
             btRecordLog.IsEnabled = true;
             btStartLog.IsEnabled = true;
             btStopLog.IsEnabled = false;
             btOpenLog.IsEnabled = true;
             sliderLog.IsEnabled = true;
-            timerLogSimulation.Stop();
+            timerLogRecorder.Stop();
         }
 
         private void update_trackbar()
@@ -376,7 +375,7 @@ namespace MecaSim
             //label_trackBar_Start.Text = _log.GetTime(0);
             //label_trackBar_End.Text = _log.GetTime(_log.Count - 1);
             //label_trackBar_Max.Text = _log.Count.ToString();
-            sliderLog.Maximum = logSimulation.Count - 1;
+            sliderLog.Maximum = LogRecorder.Count - 1;
             sliderLog.Minimum = 0;
             sliderLog.Value = 0;
         }
@@ -387,13 +386,13 @@ namespace MecaSim
             textLog.Content = "Log : " + sliderLog.Value.ToString();
             //label_trackBar_Data.Text = _log.GetData(sliderLog.Value);
             //data_receive = _log.GetData(sliderLog.Value);
-            SerialCom.AnalyseSerialData(logSimulation.GetData((int)sliderLog.Value));
+            SerialCom.AnalyseSerialData(LogRecorder.GetData((int)sliderLog.Value));
 
-            if (logSimulation.Simulation)
+            if (LogRecorder.Simulation)
             {
                 int time_start, time_start2, time_start3, time_end, time_end2, time_end3;
                 char[] separator = new char[] { '\'', ':' };
-                string[] time_str = logSimulation.GetTime((int)sliderLog.Value).Split(separator);
+                string[] time_str = LogRecorder.GetTime((int)sliderLog.Value).Split(separator);
                 if (time_str[0] != "")
                 {
                     if (time_str[2] != "" && time_str[3] != "")
@@ -403,7 +402,7 @@ namespace MecaSim
                         if (!Int32.TryParse(time_str[3], out time_start3))
                             time_start3 = 0;
 
-                        time_str = logSimulation.GetTime((int)sliderLog.Value + 1).Split(separator);
+                        time_str = LogRecorder.GetTime((int)sliderLog.Value + 1).Split(separator);
                         if (time_str[0] != "")
                         {
                             if (time_str[2] != "" && time_str[3] != "")
@@ -419,7 +418,7 @@ namespace MecaSim
                                 if (time_start > time_end)
                                     time_start = time_start - 60000;
 
-                                timerLogSimulation.Interval = TimeSpan.FromMilliseconds(time_end - time_start);
+                                timerLogRecorder.Interval = TimeSpan.FromMilliseconds(time_end - time_start);
                             }
                         }
                     }
@@ -430,9 +429,9 @@ namespace MecaSim
         }
 
         private Stopwatch watch1;
-        private void TimerLogSimulation_Tick(object? sender, EventArgs e)
+        private void TimerLogRecorder_Tick(object? sender, EventArgs e)
         {
-            if (logSimulation.Simulation)
+            if (LogRecorder.Simulation)
             {
                 this.Dispatcher.Invoke(DispatcherPriority.Normal, (Action)(() =>
                 {

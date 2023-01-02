@@ -152,8 +152,8 @@ namespace MecaSim.UserControls
                     serialdata = serialdata.Substring(lineSplited[0].Length + 1);
                     if (lineSplited[0] != string.Empty)
                     {
-                        if (log.Record)
-                            log.Write(lineSplited[0]);
+                        if (LogRecorder.Record)
+                            LogRecorder.Write(lineSplited[0]);
 
                         String[] dataSplited = lineSplited[0].Split(separator_data);
 
@@ -200,7 +200,7 @@ namespace MecaSim.UserControls
                 }
             }
         }
-        public Log log;
+
         public List<string> SerialData = new List<string>();
 
         private void btSerialClose_Click(object sender, RoutedEventArgs e)

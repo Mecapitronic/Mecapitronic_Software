@@ -3,46 +3,35 @@ using System.IO;
 
 namespace MecaSim.Classes
 {
-    public class Log
+    public static class LogRecorder
     {
         #region----------------------------------------- Attributs
-        private string _fileToWrite;
-        private string _fileToRead;
-        private Boolean _enable;
-        private Boolean _simulation;
-        private string[][] _lines;
-        #endregion
-
-        #region ----------------------------------------- Constructeur
-        public Log()
-        {
-            _enable = false;
-            _simulation = false;
-            _fileToWrite = "log.txt";
-            _fileToRead = "log.txt";
-            CheckFile(false);
-        }
+        private static string _fileToWrite;
+        private static string _fileToRead;
+        private static Boolean _enable;
+        private static Boolean _simulation;
+        private static string[][] _lines;
         #endregion
 
         #region ----------------------------------------- Accesseurs
-        public Boolean Record
+        public static Boolean Record
         {
             get { return _enable; }
             private set { }
         }
 
-        public Boolean Simulation
+        public static Boolean Simulation
         {
             get { return _simulation; }
             private set { }
         }
 
-        public int Count
+        public static int Count
         {
             get { if (_lines != null) return _lines.Length; else return 0; }
         }
 
-        public string SetFileToRead
+        public static string SetFileToRead
         {
             set { _fileToRead = value; }
         }
@@ -50,7 +39,7 @@ namespace MecaSim.Classes
 
 
         #region ----------------------------------------- Private Méthodes
-        private void CheckFile(Boolean forced)
+        private static void CheckFile(Boolean forced)
         {
             try
             {
@@ -71,14 +60,23 @@ namespace MecaSim.Classes
         #endregion
 
         #region ----------------------------------------- Public Méthodes
-        public void StartLog()
+        public static void Initialisation()
+        {
+            _enable = false;
+            _simulation = false;
+            _fileToWrite = "log.txt";
+            _fileToRead = "log.txt";
+            CheckFile(false);
+        }
+
+        public static void StartLog()
         {
             CheckFile(true);
             Write("START LOG;");
             _enable = true;
         }
 
-        public void StopLog()
+        public static void StopLog()
         {
             _enable = false;
             Write("STOP LOG;");
@@ -86,17 +84,17 @@ namespace MecaSim.Classes
             Read();
         }
 
-        public void StartSimul()
+        public static void StartSimul()
         {
             _simulation = true;
         }
 
-        public void StopSimul()
+        public static void StopSimul()
         {
             _simulation = false;
         }
 
-        public string GetTime(int index)
+        public static string GetTime(int index)
         {
             if (_lines != null && index < _lines.Length)
                 return _lines[index][1];
@@ -104,7 +102,7 @@ namespace MecaSim.Classes
                 return "";
         }
 
-        public string GetData(int index)
+        public static string GetData(int index)
         {
             if (_lines != null)
                 return _lines[index][2].Replace('\r', '\n');
@@ -112,7 +110,7 @@ namespace MecaSim.Classes
                 return "";
         }
 
-        public void Write(string logMessage)
+        public static void Write(string logMessage)
         {
             long milliseconds = DateTime.Now.Ticks / TimeSpan.TicksPerMillisecond;
             logMessage = DateTime.Now.ToLongDateString() + "|"
@@ -125,10 +123,10 @@ namespace MecaSim.Classes
             CheckFile(false);
         }
 
-        private char[] separator_lines = new char[] { '\n' };
-        private char[] separator_line = new char[] { '|' };
+        private static char[] separator_lines = new char[] { '\n' };
+        private static char[] separator_line = new char[] { '|' };
 
-        public Boolean Read()
+        public static Boolean Read()
         {
             if (File.Exists(_fileToRead))
             {
@@ -153,7 +151,7 @@ namespace MecaSim.Classes
                 return false;
         }
 
-        public void DeleteLogFiles()
+        public static void DeleteLogFiles()
         {
             string[] dir = Directory.GetFiles(@".\", "log*");
             foreach (var item in dir)
