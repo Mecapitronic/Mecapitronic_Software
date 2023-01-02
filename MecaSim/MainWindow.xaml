@@ -7,133 +7,122 @@
         xmlns:dt="clr-namespace:MecaSim.Classes"
         xmlns:my="clr-namespace:MecaSim.UserControls"             
         mc:Ignorable="d"
-        Title="MecaSim" Width="1250" Height="1050" Closing="Window_Closing" WindowStartupLocation="CenterScreen" >
-    <StackPanel>
+        Title="MecaSim" Width="1150" Height="1000" Closing="Window_Closing" WindowStartupLocation="CenterScreen">
 
-        <!--Bande suppérieure de la page-->
-        <Grid VerticalAlignment="Top" Background="AliceBlue">
-            <Label Name="LblNumVersion" Content="V 1.0" HorizontalAlignment="Right"/>
-            <ToolBarTray HorizontalAlignment="Center">
-                <ToolBar>
-                    <Button x:Name="btOpenLog" Click="btOpenLog_Click">
-                        <StackPanel Orientation="Horizontal">
-                            <Image Source="{StaticResource Folder}"/>
-                            <Label Padding="0">Open Log</Label>
-                        </StackPanel>
-                    </Button>
-                    <Button x:Name="btDeleteLog" Click="btDeleteLog_Click">
-                        <StackPanel Orientation="Horizontal">
-                            <Image Source="{StaticResource Trashbin}"/>
-                            <Label Padding="0">Delete All Files</Label>
-                        </StackPanel>
-                    </Button>
-                    <Separator/>
-                    <Button x:Name="btRecordLog" Click="btRecordLog_Click">
-                        <StackPanel Orientation="Horizontal">
-                            <Image Source="{StaticResource Record}"/>
-                            <Label Padding="0">Record</Label>
-                        </StackPanel>
-                    </Button>
-                    <Button x:Name="btStartLog" Click="btStartLog_Click">
-                        <StackPanel Orientation="Horizontal">
-                            <Image Source="{StaticResource Start}"/>
-                            <Label Padding="0">Start</Label>
-                        </StackPanel>
-                    </Button>
-                    <Button x:Name="btStopLog" Click="btStopLog_Click">
-                        <StackPanel Orientation="Horizontal">
-                            <Image Source="{StaticResource Stop}"/>
-                            <Label Padding="0">Stop</Label>
-                        </StackPanel>
-                    </Button>
-                </ToolBar>
-            </ToolBarTray>
-        </Grid>
+    <TabControl TabStripPlacement="Left">
+        <TabControl.Resources>
+            <Style TargetType="{x:Type TabItem}">
+                <Setter Property="HeaderTemplate">
+                    <Setter.Value>
+                        <DataTemplate>
+                            <ContentPresenter Content="{TemplateBinding Content}">
+                                <ContentPresenter.LayoutTransform>
+                                    <RotateTransform Angle="-90" />
+                                </ContentPresenter.LayoutTransform>
+                            </ContentPresenter>
+                        </DataTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Padding" Value="3,15,3,15" />
+            </Style>
+        </TabControl.Resources>
+        <TabItem Name="Vue" HorizontalContentAlignment="Left" VerticalContentAlignment="Top">
+            <TabItem.Header>
+                <TextBlock Text="Vue principale" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </TabItem.Header>
+            <StackPanel Orientation="Vertical">
+                <StackPanel Orientation="Horizontal">
+                    <my:ucSerialCom x:Name="SerialCom" SerialDataReceivedEvent="SerialCom_SerialDataReceivedEvent" Margin="3,0,3,0"/>
+                    <StackPanel x:Name="DataRobot" Orientation="Vertical" Margin="3,0,3,0">
+                        <my:ucParam x:Name="X_Robot" Valeur="{Binding Xmm, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Robot" TxtAvantTop="False"/>
+                        <my:ucParam x:Name="Y_Robot" Valeur="{Binding Ymm, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot" TxtAvantTop="False"/>
+                        <my:ucParam x:Name="A_Robot" Valeur="{Binding Angle, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  TxtApres="deg" TxtAvant="Angle" TxtAvantTop="False"/>
+                        <TextBox x:Name="textBox_Mouse" Text="Map Mouse X Y" MinLines="3"/>
 
-        <!--Bande du milieu de la page-->
-        <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top">
-            <TabControl TabStripPlacement="Left">
-                <TabControl.Resources>
-                    <Style TargetType="{x:Type TabItem}">
-                        <Setter Property="HeaderTemplate">
-                            <Setter.Value>
-                                <DataTemplate>
-                                    <ContentPresenter Content="{TemplateBinding Content}">
-                                        <ContentPresenter.LayoutTransform>
-                                            <RotateTransform Angle="-90" />
-                                        </ContentPresenter.LayoutTransform>
-                                    </ContentPresenter>
-                                </DataTemplate>
-                            </Setter.Value>
-                        </Setter>
-                        <Setter Property="Padding" Value="3,15,3,15" />
-                    </Style>
-                </TabControl.Resources>
-                <TabItem Name="Vue" HorizontalContentAlignment="Left" VerticalContentAlignment="Top">
-                    <TabItem.Header>
-                        <TextBlock Text="Vue principale" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    </TabItem.Header>
-                    <StackPanel Orientation="Horizontal">
-                        <my:ucSerialCom x:Name="SerialCom" SerialDataReceivedEvent="SerialCom_SerialDataReceivedEvent" />
-                        <StackPanel x:Name="DataRobot" Orientation="Vertical" MinWidth="10">
-                            <my:ucParam x:Name="X_Robot" Valeur="{Binding Xmm, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Robot" TxtAvantTop="True"/>
-                            <my:ucParam x:Name="Y_Robot" Valeur="{Binding Ymm, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot" TxtAvantTop="True"/>
-                            <my:ucParam x:Name="A_Robot" Valeur="{Binding Angle, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  TxtApres="deg" TxtAvant="Angle" TxtAvantTop="True"/>
-                            <TextBox x:Name="textBox_Mouse" Text="X Y" MinLines="2"/>
-                            <Separator></Separator>
-                            <my:ucParam Valeur="{Binding Lidar7, ElementName=Robot}"
+                        <Separator Margin="25"/>
+
+                        <my:ucParam Valeur="{Binding Lidar7, ElementName=Robot}"
                                         TxtApres="mm" TxtAvant="Lidar -45°" TxtAvantTop="False"/>
-                            <Slider Width="120" Minimum="0" Maximum="500" Interval="1"
+                        <Slider Width="120" Minimum="0" Maximum="500" Interval="1"
                                     Value="{Binding Lidar7, ElementName=Robot}"/>
-                            <my:ucParam Valeur="{Binding Lidar0, ElementName=Robot}"
+                        <my:ucParam Valeur="{Binding Lidar0, ElementName=Robot}"
                                         TxtApres="mm" TxtAvant="Lidar 0°" TxtAvantTop="False"/>
-                            <Slider Width="120" Minimum="0" Maximum="500" Interval="1"
+                        <Slider Width="120" Minimum="0" Maximum="500" Interval="1"
                                     Value="{Binding Lidar0, ElementName=Robot}"/>
-                            <my:ucParam Valeur="{Binding Lidar1, ElementName=Robot}"
+                        <my:ucParam Valeur="{Binding Lidar1, ElementName=Robot}"
                                         TxtApres="mm" TxtAvant="Lidar 45°" TxtAvantTop="False"/>
-                            <Slider Width="120" Minimum="0" Maximum="500" Interval="1"
+                        <Slider Width="120" Minimum="0" Maximum="500" Interval="1"
                                     Value="{Binding Lidar1, ElementName=Robot}"/>
 
-                            <ToggleButton x:Name="VisiGraph" Content="VisiGraph" IsChecked="False"
+                        <ToggleButton x:Name="VisiGraph" Content="VisiGraph" IsChecked="False"
                                 Checked="VisiGraph_Checked" Unchecked="VisiGraph_Unchecked"
                                 Style="{StaticResource ToggleButtonStyle}"/>
-                            <Label x:Name="test" Content="Label"/>
-                        </StackPanel>
-                        <Canvas x:Name="Map" Width="600" Height="900" MouseMove="Map_MouseMove">
-                            <Canvas.Background>
-                                <ImageBrush ImageSource="{StaticResource MapImg}" Stretch="Uniform"/>
-                            </Canvas.Background>
-                            <my:ucRobot x:Name="Robot"
-                                        MapPixelHeight="{Binding ElementName=Map, Path=Height}" Height="135" Width="135">
-                            </my:ucRobot>
-                            <my:ucSegment X1="0"/>
-                            <Line X1="00" Y1="0" X2="200" Y2="200" Stroke="Red" StrokeThickness="2" HorizontalAlignment="Left" Height="241" VerticalAlignment="Center" Width="335"/>
-                        </Canvas>
-                        <my:ucFirmwareInterface x:Name="FwInterface" VerticalAlignment="Top" Width="auto" />
+                        <Label x:Name="test" Content="Label"/>
+
+                        <Separator Margin="25"/>
+
+                        <Button x:Name="btOpenLog" Click="btOpenLog_Click" Margin="0,3,0,0">
+                            <StackPanel Orientation="Horizontal" >
+                                <Image Source="{StaticResource Folder}" Width="20" Height="20" Stretch="Uniform"/>
+                                <Label Content="Open File"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="btDeleteLog" Click="btDeleteLog_Click" Margin="0,3,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="{StaticResource Trashbin}" Width="20" Height="20" Stretch="Uniform"/>
+                                <Label Content="Delete All Files"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="btRecordLog" Click="btRecordLog_Click" Margin="0,3,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="{StaticResource Record}" Width="20" Height="20" Stretch="Uniform"/>
+                                <Label Content="Record"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="btStartLog" Click="btStartLog_Click" Margin="0,3,0,0" IsEnabled="False">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="{StaticResource Start}" Width="20" Height="20" Stretch="Uniform"/>
+                                <Label Content="Start"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="btStopLog" Click="btStopLog_Click" Margin="0,3,0,0" IsEnabled="False">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="{StaticResource Stop}" Width="20" Height="20" Stretch="Uniform"/>
+                                <Label Content="Stop"/>
+                            </StackPanel>
+                        </Button>
+
                     </StackPanel>
-                </TabItem>
 
-                <TabItem Name="Config">
-                    <TabItem.Header>
-                        <TextBlock Text="Config" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    </TabItem.Header>
-                </TabItem>
+                    <Canvas x:Name="Map" Width="600" Height="900" MouseMove="Map_MouseMove" Margin="3,0,3,0">
+                        <Canvas.Background>
+                            <ImageBrush ImageSource="{StaticResource MapImg}" Stretch="Uniform"/>
+                        </Canvas.Background>
+                        <my:ucRobot x:Name="Robot" MapPixelHeight="{Binding ElementName=Map, Path=Height}" Height="135" Width="135">
+                        </my:ucRobot>
+                        <my:ucSegment X1="0"/>
+                        <Line X1="00" Y1="0" X2="200" Y2="200" Stroke="Red" StrokeThickness="2" HorizontalAlignment="Left" Height="241" VerticalAlignment="Center" Width="335"/>
+                    </Canvas>
+                    <my:ucFirmwareInterface x:Name="FwInterface" Margin="3,0,3,0"/>
+                </StackPanel>
+                <Label x:Name="textLog" Content="Log : "/>
+                <Slider x:Name="sliderLog" Minimum="0" Maximum="500" Interval="1" ValueChanged="sliderLog_ValueChanged" IsEnabled="False"/>
+            </StackPanel>
+        </TabItem>
 
-                <TabItem Name="Log">
-                    <TabItem.Header>
-                        <TextBlock Text="Log" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    </TabItem.Header>
-                    <my:ucLogReader HorizontalAlignment="Left" VerticalAlignment="Top" />
-                </TabItem>
+        <TabItem Name="Config">
+            <TabItem.Header>
+                <TextBlock Text="Config" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </TabItem.Header>
+        </TabItem>
 
-            </TabControl>
-        </StackPanel>
+        <TabItem Name="Log">
+            <TabItem.Header>
+                <TextBlock Text="Log" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </TabItem.Header>
+            <my:ucLogReader HorizontalAlignment="Left" VerticalAlignment="Top" />
+        </TabItem>
 
-        <!--Fin de la page-->
-        <StackPanel Background="AliceBlue" VerticalAlignment="Top">
-            <Label x:Name="textLog" Content="Log : "/>
-            <Slider x:Name="sliderLog" Width="500" Minimum="0" Maximum="500" Interval="1" ValueChanged="sliderLog_ValueChanged" HorizontalAlignment="Left"/>
+    </TabControl>
 
-        </StackPanel>
-    </StackPanel>
 </Window>

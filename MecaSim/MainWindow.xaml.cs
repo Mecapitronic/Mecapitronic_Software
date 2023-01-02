@@ -1,6 +1,8 @@
 ﻿using MecaSim.Classes;
 using MecaSim.UserControls;
+using Microsoft.Win32;
 using System;
+using System.Diagnostics;
 using System.Text;
 using System.Windows;
 using System.Windows.Input;
@@ -18,6 +20,9 @@ namespace MecaSim
         /// Déclaration du LogManager
         /// </summary>
         private static readonly log4net.ILog log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+        private Log logSimulation;
+        private DispatcherTimer timerLogSimulation;
+        private DispatcherTimer timerUARTSimulation;
 
         public MainWindow()
         {
@@ -31,9 +36,15 @@ namespace MecaSim
             Robot.DataContext = this;
             SerialCom.DataContext = this;
 
-            DispatcherTimer timerUARTSimulation = new DispatcherTimer();
+            logSimulation = new Log();
+            SerialCom.log = logSimulation;
+            timerLogSimulation = new DispatcherTimer();
+            timerLogSimulation.Interval = TimeSpan.FromMilliseconds(100); //40ms = 25fps
+            timerLogSimulation.Tick += TimerLogSimulation_Tick;
+
+            timerUARTSimulation = new DispatcherTimer();
             timerUARTSimulation.Interval = TimeSpan.FromMilliseconds(40); //40ms = 25fps
-            timerUARTSimulation.Tick += timerUARTSimulation_Tick;
+            timerUARTSimulation.Tick += TimerUARTSimulation_Tick;
             timerUARTSimulation.Start();
 
             for (int i = 0; i < vertexList.Length; i++)
@@ -54,11 +65,21 @@ namespace MecaSim
                 circleList[i].Visibility = Visibility.Collapsed;
                 circleList[i].MouseEnter += new MouseEventHandler(OnMouseEnterVertex);
             }
+            for (int i = 0; i < segmentList.Length; i++)
+            {
+                segmentList[i] = new ucSegment();
+                segmentList[i].ID = i;
+                Map.Children.Add(segmentList[i]);
+                segmentList[i].MapPixelHeight = (int)Map.Height;
+                segmentList[i].MapPixelWidth = (int)Map.Width;
+                segmentList[i].Visibility = Visibility.Collapsed;
+                segmentList[i].MouseEnter += new MouseEventHandler(OnMouseEnterVertex);
+            }
         }
 
         private void Map_MouseMove(object sender, MouseEventArgs e)
         {
-            textBox_Mouse.Text = String.Format("X: {0}" + System.Environment.NewLine + "Y: {1}", pixel2mm((int)e.GetPosition(Map).X), pixel2mm((int)(Map.Height - e.GetPosition(Map).Y)));
+            textBox_Mouse.Text = String.Format("Map Mouse : " + System.Environment.NewLine + "X: {0}" + System.Environment.NewLine + "Y: {1}", pixel2mm((int)e.GetPosition(Map).X), pixel2mm((int)(Map.Height - e.GetPosition(Map).Y)));
         }
 
         public int pixel2mm(int pixel)
@@ -127,7 +148,7 @@ namespace MecaSim
 
         string[] messageUart = new string[100];
         int indexLecture = 0;
-        private void timerUARTSimulation_Tick(object sender, EventArgs e)
+        private void TimerUARTSimulation_Tick(object? sender, EventArgs e)
         {
             if (FwInterface.threadIsRunning)
             {
@@ -154,6 +175,7 @@ namespace MecaSim
 
         ucVertex[] vertexList = new ucVertex[32];
         ucCircle[] circleList = new ucCircle[24];
+        ucSegment[] segmentList = new ucSegment[3];
         private void VisiGraph_Checked(object sender, RoutedEventArgs e)
         {
             FirmwareRobot.InitMap();
@@ -189,6 +211,23 @@ namespace MecaSim
                     circle.Visibility = Visibility.Collapsed;
                 }
             }
+            i = 0;
+            foreach (var segment in segmentList)
+            {
+                segment.X1 = FirmwareRobot.GetSegment(i).p1.x;
+                segment.Y1 = FirmwareRobot.GetSegment(i).p1.y;
+                segment.X2 = FirmwareRobot.GetSegment(i).p2.x;
+                segment.Y2 = FirmwareRobot.GetSegment(i).p2.y;
+                i++;
+                if (segment.X1 > 0 && segment.Y1 > 0 && segment.X2 > 0 && segment.Y2 > 0)
+                {
+                    segment.Visibility = Visibility.Visible;
+                }
+                else
+                {
+                    segment.Visibility = Visibility.Collapsed;
+                }
+            }
         }
 
         private void VisiGraph_Unchecked(object sender, RoutedEventArgs e)
@@ -200,6 +239,10 @@ namespace MecaSim
             foreach (var circle in circleList)
             {
                 circle.Visibility = Visibility.Collapsed;
+            }
+            foreach (var segment in segmentList)
+            {
+                segment.Visibility = Visibility.Collapsed;
             }
         }
 
@@ -215,38 +258,194 @@ namespace MecaSim
                 ucCircle circle = (ucCircle)sender;
                 if (circle != null) { test.Content = "Circle : " + circle.ID.ToString(); }
             }
+            if (sender.GetType() == typeof(ucSegment))
+            {
+                ucSegment segment = (ucSegment)sender;
+                if (segment != null) { test.Content = "Segment : " + segment.ID.ToString(); }
+            }
         }
 
         #region ToolBar
         private void btOpenLog_Click(object sender, RoutedEventArgs e)
         {
+            // Create an instance of the open file dialog box.
+            OpenFileDialog openFileDialog1 = new OpenFileDialog();
 
+            openFileDialog1.InitialDirectory = System.AppDomain.CurrentDomain.BaseDirectory;
+            openFileDialog1.Title = "Browse Log Files";
+
+            openFileDialog1.CheckFileExists = true;
+            openFileDialog1.CheckPathExists = true;
+
+            openFileDialog1.DefaultExt = "log";
+
+            // Set filter options and filter index.
+            openFileDialog1.Filter = "Log Files (log*.txt)|log*.txt";
+            openFileDialog1.FilterIndex = 1;
+            openFileDialog1.RestoreDirectory = true;
+
+            openFileDialog1.ReadOnlyChecked = false;
+            openFileDialog1.ShowReadOnly = false;
+
+            openFileDialog1.Multiselect = false;
+
+            // Call the ShowDialog method to show the dialog box.
+            bool? userClicked = openFileDialog1.ShowDialog();
+
+            // Process input if the user clicked OK.
+            if (userClicked == true)
+            {
+                logSimulation.SetFileToRead = openFileDialog1.FileName;
+                logSimulation.Read();
+                update_trackbar();
+                btStartLog.IsEnabled = true;
+                sliderLog.IsEnabled = true;
+            }
         }
 
         private void btDeleteLog_Click(object sender, RoutedEventArgs e)
         {
-
+            MessageBoxResult userClicked = MessageBox.Show("Delete ALL Log Files ?", "Delete Log Files", MessageBoxButton.YesNo);
+            if (userClicked == MessageBoxResult.Yes)
+            {
+                logSimulation.DeleteLogFiles();
+                btStartLog.IsEnabled = false;
+                btStopLog.IsEnabled = false;
+            }
         }
 
         private void btRecordLog_Click(object sender, RoutedEventArgs e)
         {
-
+            if (!logSimulation.Record)
+            {
+                btStartLog.IsEnabled = false;
+                btStopLog.IsEnabled = false;
+                btOpenLog.IsEnabled = false;
+                btDeleteLog.IsEnabled = false;
+                logSimulation.StartLog();
+                btRecordLog.Content = "Stop Recording";
+            }
+            else
+            {
+                logSimulation.StopLog();
+                btRecordLog.Content = "Record";
+                btStartLog.IsEnabled = true;
+                btStopLog.IsEnabled = false;
+                btOpenLog.IsEnabled = true;
+                btDeleteLog.IsEnabled = true;
+                update_trackbar();
+            }
         }
 
         private void btStartLog_Click(object sender, RoutedEventArgs e)
         {
-
+            if (logSimulation.Read())
+            {
+                //label_erreurData.Text = "";
+                //label_erreurData.Visible = false;
+                btRecordLog.IsEnabled = false;
+                btStartLog.IsEnabled = false;
+                btStopLog.IsEnabled = true;
+                btOpenLog.IsEnabled = false;
+                sliderLog.IsEnabled = false;
+                update_trackbar();
+                logSimulation.StartSimul();
+                timerLogSimulation.Interval = TimeSpan.FromMilliseconds(50);
+                timerLogSimulation.Start();
+            }
+            else
+            {
+                //label_erreurData.Text = "No File To Read !";
+                //label_erreurData.Visible = true;
+            }
         }
 
         private void btStopLog_Click(object sender, RoutedEventArgs e)
         {
+            logSimulation.StopSimul();
+            btRecordLog.IsEnabled = true;
+            btStartLog.IsEnabled = true;
+            btStopLog.IsEnabled = false;
+            btOpenLog.IsEnabled = true;
+            sliderLog.IsEnabled = true;
+            timerLogSimulation.Stop();
+        }
 
+        private void update_trackbar()
+        {
+            //label_trackBar_Start.Text = _log.GetTime(0);
+            //label_trackBar_End.Text = _log.GetTime(_log.Count - 1);
+            //label_trackBar_Max.Text = _log.Count.ToString();
+            sliderLog.Maximum = logSimulation.Count - 1;
+            sliderLog.Minimum = 0;
+            sliderLog.Value = 0;
         }
         #endregion
 
         private void sliderLog_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
         {
             textLog.Content = "Log : " + sliderLog.Value.ToString();
+            //label_trackBar_Data.Text = _log.GetData(sliderLog.Value);
+            //data_receive = _log.GetData(sliderLog.Value);
+            SerialCom.AnalyseSerialData(logSimulation.GetData((int)sliderLog.Value));
+
+            if (logSimulation.Simulation)
+            {
+                int time_start, time_start2, time_start3, time_end, time_end2, time_end3;
+                char[] separator = new char[] { '\'', ':' };
+                string[] time_str = logSimulation.GetTime((int)sliderLog.Value).Split(separator);
+                if (time_str[0] != "")
+                {
+                    if (time_str[2] != "" && time_str[3] != "")
+                    {
+                        if (!Int32.TryParse(time_str[2], out time_start2))
+                            time_start2 = 0;
+                        if (!Int32.TryParse(time_str[3], out time_start3))
+                            time_start3 = 0;
+
+                        time_str = logSimulation.GetTime((int)sliderLog.Value + 1).Split(separator);
+                        if (time_str[0] != "")
+                        {
+                            if (time_str[2] != "" && time_str[3] != "")
+                            {
+                                if (!Int32.TryParse(time_str[2], out time_end2))
+                                    time_end2 = 0;
+                                if (!Int32.TryParse(time_str[3], out time_end3))
+                                    time_end3 = 0;
+
+                                time_start = time_start2 * 1000 + time_start3;
+                                time_end = time_end2 * 1000 + time_end3;
+
+                                if (time_start > time_end)
+                                    time_start = time_start - 60000;
+
+                                timerLogSimulation.Interval = TimeSpan.FromMilliseconds(time_end - time_start);
+                            }
+                        }
+                    }
+                }
+                if (sliderLog.Value >= sliderLog.Maximum)
+                    btStopLog_Click(null, null);
+            }
+        }
+
+        private Stopwatch watch1;
+        private void TimerLogSimulation_Tick(object? sender, EventArgs e)
+        {
+            if (logSimulation.Simulation)
+            {
+                this.Dispatcher.Invoke(DispatcherPriority.Normal, (Action)(() =>
+                {
+                    if (watch1 == null)
+                        watch1 = Stopwatch.StartNew();
+                    watch1.Stop();
+                    var elapsedms = watch1.ElapsedMilliseconds;
+                    
+                    if (sliderLog.Value < sliderLog.Maximum)
+                        sliderLog.Value++;
+                    watch1 = Stopwatch.StartNew();
+                }));
+            }
         }
     }
 }

@@ -7,6 +7,7 @@ using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using MecaSim.Classes;
 
 namespace MecaSim.UserControls
 {
@@ -151,6 +152,9 @@ namespace MecaSim.UserControls
                     serialdata = serialdata.Substring(lineSplited[0].Length + 1);
                     if (lineSplited[0] != string.Empty)
                     {
+                        if (log.Record)
+                            log.Write(lineSplited[0]);
+
                         String[] dataSplited = lineSplited[0].Split(separator_data);
 
                         if (dataSplited.Length > 0)
@@ -196,7 +200,7 @@ namespace MecaSim.UserControls
                 }
             }
         }
-
+        public Log log;
         public List<string> SerialData = new List<string>();
 
         private void btSerialClose_Click(object sender, RoutedEventArgs e)
