@@ -1,4 +1,4 @@
-﻿<Window x:Class="MecaSim.MainWindow"
+﻿<Window x:Name="MyWindow" x:Class="MecaSim.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -7,7 +7,7 @@
         xmlns:dt="clr-namespace:MecaSim.Classes"
         xmlns:my="clr-namespace:MecaSim.UserControls"             
         mc:Ignorable="d"
-        Title="MainWindow" Width="1100" Height="1050" Closing="Window_Closing" >
+        Title="MecaSim" Width="1250" Height="1050" Closing="Window_Closing" WindowStartupLocation="CenterScreen" >
     <StackPanel>
 
         <!--Bande suppérieure de la page-->
@@ -52,8 +52,23 @@
 
         <!--Bande du milieu de la page-->
         <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top">
-            <TabControl TabStripPlacement="Top">
-
+            <TabControl TabStripPlacement="Left">
+                <TabControl.Resources>
+                    <Style TargetType="{x:Type TabItem}">
+                        <Setter Property="HeaderTemplate">
+                            <Setter.Value>
+                                <DataTemplate>
+                                    <ContentPresenter Content="{TemplateBinding Content}">
+                                        <ContentPresenter.LayoutTransform>
+                                            <RotateTransform Angle="-90" />
+                                        </ContentPresenter.LayoutTransform>
+                                    </ContentPresenter>
+                                </DataTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Setter Property="Padding" Value="3,15,3,15" />
+                    </Style>
+                </TabControl.Resources>
                 <TabItem Name="Vue" HorizontalContentAlignment="Left" VerticalContentAlignment="Top">
                     <TabItem.Header>
                         <TextBlock Text="Vue principale" HorizontalAlignment="Center" VerticalAlignment="Center" />
