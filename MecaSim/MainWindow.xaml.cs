@@ -97,7 +97,7 @@ namespace MecaSim
 
         private void SerialCom_SerialDataReceivedEvent(object sender, System.IO.Ports.SerialDataReceivedEventArgs e)
         {
-            ucSerialCom? sc = sender as ucSerialCom;
+            ucSerialCom sc = sender as ucSerialCom;
             if (sc != null && sc.SerialData.Capacity > 0)
             {
                 String[] dataSplited = sc.SerialData[0].Split(';');
@@ -148,7 +148,7 @@ namespace MecaSim
 
         string[] messageUart = new string[100];
         int indexLecture = 0;
-        private void TimerUARTSimulation_Tick(object? sender, EventArgs e)
+        private void TimerUARTSimulation_Tick(object sender, EventArgs e)
         {
             if (FwInterface.threadIsRunning)
             {
@@ -430,7 +430,7 @@ namespace MecaSim
         }
 
         private Stopwatch watch1;
-        private void TimerLogRecorder_Tick(object? sender, EventArgs e)
+        private void TimerLogRecorder_Tick(object sender, EventArgs e)
         {
             if (LogRecorder.Simulation)
             {

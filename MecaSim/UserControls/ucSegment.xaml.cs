@@ -21,8 +21,7 @@ namespace MecaSim.UserControls
     /// </summary>
     public partial class ucSegment : UserControl, INotifyPropertyChanged
     {
-        public static int IDhover = -1;
-
+        
         #region INotifyPropertyChanged members
         public event PropertyChangedEventHandler PropertyChanged;
         private void OnPropertyChanged(string propertyName)
@@ -61,7 +60,11 @@ namespace MecaSim.UserControls
             get { return id; }
             set { id = value; OnPropertyChanged("ID"); }
         }
-
+        private static int idHover = -1;
+        public static int IDHover
+        {
+            get { return idHover; }
+        }
         private double _x1 = 0;
         public double X1pixel
         {
@@ -149,12 +152,12 @@ namespace MecaSim.UserControls
 
         private void mySegment_MouseEnter(object sender, MouseEventArgs e)
         {
-            IDhover = id;
+            idHover = id;
         }
 
         private void mySegment_MouseLeave(object sender, MouseEventArgs e)
         {
-            IDhover = -1;
+            idHover = -1;
         }
     }
 }

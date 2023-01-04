@@ -260,7 +260,7 @@ namespace MecaSim.UserControls
         /// <param name="e"></param>
         private void Level_Filter(object sender, FilterEventArgs e)
         {
-            Classes.clLogEntry? item = e.Item as Classes.clLogEntry;
+            Classes.clLogEntry item = e.Item as Classes.clLogEntry;
             // Set e.Accepted to false to remove the item in the list
             foreach (var itemLevel in lsLevels)
             {
@@ -278,7 +278,7 @@ namespace MecaSim.UserControls
         /// <param name="e"></param>
         private void Thread_Filter(object sender, FilterEventArgs e)
         {
-            Classes.clLogEntry? item = e.Item as Classes.clLogEntry;
+            Classes.clLogEntry item = e.Item as Classes.clLogEntry;
             // Set e.Accepted to false to remove the item in the list
             foreach (var itemThread in lsThreads)
             {
