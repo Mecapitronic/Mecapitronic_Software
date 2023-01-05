@@ -246,6 +246,15 @@ namespace MecaSim
             }
         }
 
+        private void LidarForcing_Checked(object sender, RoutedEventArgs e)
+        {
+            spLidarForcing.IsEnabled = true;
+        }
+        private void LidarForcing_Unchecked(object sender, RoutedEventArgs e)
+        {
+            spLidarForcing.IsEnabled = false;
+        }
+
         private void OnMouseEnterVertex(object sender, MouseEventArgs e)
         {
             if (sender.GetType() == typeof(ucVertex))
