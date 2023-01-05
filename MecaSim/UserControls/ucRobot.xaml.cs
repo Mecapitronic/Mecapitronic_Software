@@ -100,6 +100,13 @@ namespace MecaSim.UserControls
             }
         }
 
+        private Visibility isLidarVisible = Visibility.Visible;
+        public Visibility IsLidarVisible
+        {
+            get { return isLidarVisible; }
+            set { isLidarVisible = value; OnPropertyChanged("IsLidarVisible"); }
+        }
+
         public List<PolarPoint> Lidar
         {
             get;
