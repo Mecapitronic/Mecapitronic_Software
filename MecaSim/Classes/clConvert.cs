@@ -27,6 +27,28 @@ namespace MecaSim.Classes
         }
     }
 
+    public class PixelToMM : IValueConverter
+    {
+
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            if (value != null)
+            {
+                return ((double)value * 900 / 3000);
+            }
+            return 0;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            if (value != null)
+            {
+                return ((double)value * 3000 / 900);
+            }
+            return 0;
+        }
+    }
+
     public static class MathExt
     {
         public static double ToRadians(this double val)
@@ -42,8 +64,8 @@ namespace MecaSim.Classes
         {
             if (radius < 0.0)
                 throw new ArgumentException("Radius must be non-negative");
-            if ((angleDeg < 0) || (angleDeg >= 360.0))
-                throw new ArgumentException("Angle must be in range [0,360)");
+            if ((angleDeg <= -360) || (angleDeg >= 360.0))
+                throw new ArgumentException("Angle must be in range (-360,360)");
 
             Radius = radius;
             AngleDeg = angleDeg;

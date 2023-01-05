@@ -7,6 +7,7 @@
     <Application.Resources>
 
         <Classes:BoolToOrientationConverter x:Key="BoolToOrientationConverter" />
+        <Classes:PixelToMM x:Key="PixelToMM" />
 
         <ImageSource x:Key="RobotImg">/Ressources/robot.png</ImageSource>
         <ImageSource x:Key="MapImg">/Ressources/terrain_2023_Couleur.png</ImageSource>

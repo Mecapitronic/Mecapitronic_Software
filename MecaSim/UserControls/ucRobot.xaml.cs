@@ -24,8 +24,7 @@ namespace MecaSim.UserControls
 
         public ucRobot()
         {
-            Lidar = new List<PolarPoint>();
-            for (int i = 0; i < 8; i++)
+            for (int i = -3; i < 5; i++)
             {
                 Lidar.Add(new PolarPoint(50, i * 45));
             }
@@ -123,6 +122,7 @@ namespace MecaSim.UserControls
             }
         }
 
+        #region Lidar Binding
         private Visibility isLidarVisible = Visibility.Visible;
         public Visibility IsLidarVisible
         {
@@ -130,93 +130,21 @@ namespace MecaSim.UserControls
             set { isLidarVisible = value; OnPropertyChanged("IsLidarVisible"); }
         }
 
+        private List<PolarPoint> lidarList = new List<PolarPoint>();
         public List<PolarPoint> Lidar
         {
-            get;
-            set;
-        }
-
-        #region Lidar Binding
-        public double Lidar0
-        {
-            get { return Lidar[0].Radius; }
+            get { return lidarList; }
             set
             {
-                Lidar[0].Radius = value;
+                lidarList = value;
                 OnPropertyChanged("Lidar");
-                OnPropertyChanged("Lidar0");
             }
         }
-        public double Lidar1
+        public void SetLidarRadius(int index, double value)
         {
-            get { return Lidar[1].Radius; }
-            set
-            {
-                Lidar[1].Radius = value;
-                OnPropertyChanged("Lidar");
-                OnPropertyChanged("Lidar1");
-            }
-        }
-        public double Lidar2
-        {
-            get { return Lidar[2].Radius; }
-            set
-            {
-                Lidar[2].Radius = value;
-                OnPropertyChanged("Lidar");
-                OnPropertyChanged("Lidar2");
-            }
-        }
-        public double Lidar3
-        {
-            get { return Lidar[3].Radius; }
-            set
-            {
-                Lidar[3].Radius = value;
-                OnPropertyChanged("Lidar");
-                OnPropertyChanged("Lidar3");
-            }
-        }
-        public double Lidar4
-        {
-            get { return Lidar[4].Radius; }
-            set
-            {
-                Lidar[4].Radius = value;
-                OnPropertyChanged("Lidar");
-                OnPropertyChanged("Lidar4");
-            }
-        }
-        public double Lidar5
-        {
-            get { return Lidar[5].Radius; }
-            set
-            {
-                Lidar[5].Radius = value;
-                OnPropertyChanged("Lidar");
-                OnPropertyChanged("Lidar5");
-            }
-        }
-        public double Lidar6
-        {
-            get { return Lidar[6].Radius; }
-            set
-            {
-                Lidar[6].Radius = value;
-                OnPropertyChanged("Lidar");
-                OnPropertyChanged("Lidar6");
-            }
-        }
-        public double Lidar7
-        {
-            get { return Lidar[7].Radius; }
-            set
-            {
-                Lidar[7].Radius = value;
-                OnPropertyChanged("Lidar");
-                OnPropertyChanged("Lidar7");
-            }
-        }
+            lidarList[index].Radius = value;
+            OnPropertyChanged("Lidar");
+        }        
         #endregion
 
         #region MouseMove Event

@@ -35,6 +35,7 @@ namespace MecaSim
             Map.DataContext = this;
             Robot.DataContext = this;
             SerialCom.DataContext = this;
+            DataContext = this;
 
             LogRecorder.Initialisation();
             timerLogRecorder = new DispatcherTimer();
@@ -449,7 +450,7 @@ namespace MecaSim
                         watch1 = Stopwatch.StartNew();
                     watch1.Stop();
                     var elapsedms = watch1.ElapsedMilliseconds;
-                    
+
                     if (sliderLog.Value < sliderLog.Maximum)
                         sliderLog.Value++;
                     watch1 = Stopwatch.StartNew();
@@ -464,15 +465,27 @@ namespace MecaSim
                 double dist = Math.Sqrt((Robot_2.Xmm - Robot.Xmm) * (Robot_2.Xmm - Robot.Xmm) + (Robot_2.Ymm - Robot.Ymm) * (Robot_2.Ymm - Robot.Ymm));
                 Dist_Robots.Valeur = dist;
 
-                double angl;
-                angl = Math.Atan2(Robot_2.Ymm - Robot.Ymm, Robot_2.Xmm - Robot.Xmm) * 180 / Math.PI - Robot.Angle;
+                double angle;
+                angle = Math.Atan2(Robot_2.Ymm - Robot.Ymm, Robot_2.Xmm - Robot.Xmm) * 180 / Math.PI - Robot.Angle;
 
-                if (angl < -180)
-                    angl += 360;
-                else if (angl > 180)
-                    angl -= 360;
 
-                Angle_Robots.Valeur = angl;
+                while (angle > 180) angle -= 360;
+                while (angle < -180) angle += 360;
+
+
+                Angle_Robots.Valeur = angle;
+
+                double delta_angle = Math.Atan2(80 / 2, dist) * 180 / Math.PI; //rayon du mat de balise
+                if (LidarForcing.IsChecked == true)
+                {
+                    for (int i = 0; i < Robot.Lidar.Count; i++)
+                    {
+                        if ((angle - delta_angle) < Robot.Lidar[i].AngleDeg + 22.5 && (angle + delta_angle) > Robot.Lidar[i].AngleDeg - 22.5)
+                        {
+                            Robot.SetLidarRadius(i, dist);
+                        }
+                    }
+                }
             }
             else
             {

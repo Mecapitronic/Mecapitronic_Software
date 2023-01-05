@@ -47,38 +47,38 @@
                           Style="{StaticResource ToggleButtonStyle}"/>
                         <Expander Header="Lidar Forcing" IsExpanded="True">
                             <StackPanel x:Name="spLidarForcing" IsEnabled="False">
-                                <my:ucParam Valeur="{Binding Lidar0, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="Lidar   0°" TxtAvantTop="False"/>
-                                <Slider Width="120" Minimum="0" Maximum="500" Interval="1"
-                                    Value="{Binding Lidar0, ElementName=Robot}"/>
-                                <my:ucParam Valeur="{Binding Lidar1, ElementName=Robot, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
-                                        TxtApres="mm" TxtAvant="Lidar  45°" TxtAvantTop="False"/>
-                                <Slider Width="120" Minimum="0" Maximum="500" Interval="1"
-                                    Value="{Binding Lidar1, ElementName=Robot}"/>
-                                <my:ucParam Valeur="{Binding Lidar2, ElementName=Robot, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
-                                        TxtApres="mm" TxtAvant="Lidar  90°" TxtAvantTop="False"/>
-                                <Slider Width="120" Minimum="0" Maximum="500" Interval="1"
-                                    Value="{Binding Lidar2, ElementName=Robot}"/>
-                                <my:ucParam Valeur="{Binding Lidar3, ElementName=Robot, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
-                                        TxtApres="mm" TxtAvant="Lidar 135°" TxtAvantTop="False"/>
-                                <Slider Width="120" Minimum="0" Maximum="500" Interval="1"
-                                    Value="{Binding Lidar3, ElementName=Robot}"/>
-                                <my:ucParam Valeur="{Binding Lidar4, ElementName=Robot, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
+                                <my:ucParam Valeur="{Binding Lidar[0].Radius, ElementName=Robot}"
+                                        TxtApres="mm" TxtAvant="Lidar -135°" TxtAvantTop="False"/>
+                                <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
+                                    Value="{Binding Lidar[0].Radius, ElementName=Robot}"/>
+                                <my:ucParam Valeur="{Binding Lidar[1].Radius, ElementName=Robot}"
+                                        TxtApres="mm" TxtAvant="Lidar  -90°" TxtAvantTop="False"/>
+                                <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
+                                    Value="{Binding Lidar[1].Radius, ElementName=Robot}"/>
+                                <my:ucParam Valeur="{Binding Lidar[2].Radius, ElementName=Robot}"
+                                        TxtApres="mm" TxtAvant="Lidar  -45°" TxtAvantTop="False"/>
+                                <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
+                                    Value="{Binding Lidar[2].Radius, ElementName=Robot}"/>
+                                <my:ucParam Valeur="{Binding Lidar[3].Radius, ElementName=Robot}"
+                                        TxtApres="mm" TxtAvant="Lidar    0°" TxtAvantTop="False"/>
+                                <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
+                                    Value="{Binding Lidar[3].Radius, ElementName=Robot}"/>
+                                <my:ucParam Valeur="{Binding Lidar[4].Radius, ElementName=Robot}"
+                                        TxtApres="mm" TxtAvant="Lidar   45°" TxtAvantTop="False"/>
+                                <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
+                                    Value="{Binding Lidar[4].Radius, ElementName=Robot}"/>
+                                <my:ucParam Valeur="{Binding Lidar[5].Radius, ElementName=Robot}"
+                                        TxtApres="mm" TxtAvant="Lidar   90°" TxtAvantTop="False"/>
+                                <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
+                                    Value="{Binding Lidar[5].Radius, ElementName=Robot}"/>
+                                <my:ucParam Valeur="{Binding Lidar[6].Radius, ElementName=Robot}"
+                                        TxtApres="mm" TxtAvant="Lidar  135°" TxtAvantTop="False"/>
+                                <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
+                                    Value="{Binding Lidar[6].Radius, ElementName=Robot}"/>
+                                <my:ucParam Valeur="{Binding Lidar[7].Radius, ElementName=Robot}"
                                         TxtApres="mm" TxtAvant="Lidar 180°" TxtAvantTop="False"/>
-                                <Slider Width="120" Minimum="0" Maximum="500" Interval="1"
-                                    Value="{Binding Lidar4, ElementName=Robot}"/>
-                                <my:ucParam Valeur="{Binding Lidar5, ElementName=Robot, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
-                                        TxtApres="mm" TxtAvant="Lidar 225°" TxtAvantTop="False"/>
-                                <Slider Width="120" Minimum="0" Maximum="500" Interval="1"
-                                    Value="{Binding Lidar5, ElementName=Robot}"/>
-                                <my:ucParam Valeur="{Binding Lidar6, ElementName=Robot, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
-                                        TxtApres="mm" TxtAvant="Lidar 270°" TxtAvantTop="False"/>
-                                <Slider Width="120" Minimum="0" Maximum="500" Interval="1"
-                                    Value="{Binding Lidar6, ElementName=Robot}"/>
-                                <my:ucParam Valeur="{Binding Lidar7, ElementName=Robot, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
-                                        TxtApres="mm" TxtAvant="Lidar 315°" TxtAvantTop="False"/>
-                                <Slider Width="120" Minimum="0" Maximum="500" Interval="1"
-                                    Value="{Binding Lidar7, ElementName=Robot}"/>
+                                <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
+                                    Value="{Binding Lidar[7].Radius, ElementName=Robot}"/>
                             </StackPanel>
                         </Expander>
                         <ToggleButton x:Name="VisiGraph" Content="VisiGraph" IsChecked="False"
