@@ -38,6 +38,8 @@
                         <my:ucParam x:Name="Y_Robot" Valeur="{Binding Ymm, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot" TxtAvantTop="False"/>
                         <my:ucParam x:Name="A_Robot" Valeur="{Binding Angle, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  TxtApres="deg" TxtAvant="Angle" TxtAvantTop="False"/>
                         <TextBox x:Name="textBox_Mouse" Text="Map Mouse&#x0a;X:&#x0a;Y:" MinLines="3" MaxLines="3"/>
+                        <my:ucParam x:Name="Dist_Robots" Valeur="0" TxtApres="mm" TxtAvant="Dist Robots" TxtAvantTop="False"/>
+                        <my:ucParam x:Name="Angle_Robots" Valeur="0"  TxtApres="deg" TxtAvant="Angle Robots" TxtAvantTop="False"/>
 
                         <Separator Margin="25"/>
                         <ToggleButton x:Name="LidarForcing" Content="Force Lidar" IsChecked="False"
@@ -45,13 +47,13 @@
                           Style="{StaticResource ToggleButtonStyle}"/>
                         <Expander Header="Lidar Forcing" IsExpanded="True">
                             <StackPanel x:Name="spLidarForcing" IsEnabled="False">
-                        <my:ucParam Valeur="{Binding Lidar0, ElementName=Robot}"
+                                <my:ucParam Valeur="{Binding Lidar0, ElementName=Robot}"
                                         TxtApres="mm" TxtAvant="Lidar   0°" TxtAvantTop="False"/>
-                        <Slider Width="120" Minimum="0" Maximum="500" Interval="1"
+                                <Slider Width="120" Minimum="0" Maximum="500" Interval="1"
                                     Value="{Binding Lidar0, ElementName=Robot}"/>
                                 <my:ucParam Valeur="{Binding Lidar1, ElementName=Robot, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
                                         TxtApres="mm" TxtAvant="Lidar  45°" TxtAvantTop="False"/>
-                        <Slider Width="120" Minimum="0" Maximum="500" Interval="1"
+                                <Slider Width="120" Minimum="0" Maximum="500" Interval="1"
                                     Value="{Binding Lidar1, ElementName=Robot}"/>
                                 <my:ucParam Valeur="{Binding Lidar2, ElementName=Robot, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
                                         TxtApres="mm" TxtAvant="Lidar  90°" TxtAvantTop="False"/>
@@ -123,7 +125,9 @@
                         <Canvas.Background>
                             <ImageBrush ImageSource="{StaticResource MapImg}" Stretch="Uniform"/>
                         </Canvas.Background>
-                        <my:ucRobot x:Name="Robot" MapPixelHeight="{Binding ElementName=Map, Path=Height}" Height="135" Width="135" />
+                        <my:ucRobot x:Name="Robot" MapPixelHeight="{Binding ElementName=Map, Path=Height}" Height="135" Width="135" MoveEvent="Robot_MoveEvent"/>
+                        <my:ucRobot x:Name="Robot_2" MapPixelHeight="{Binding ElementName=Map, Path=Height}" Height="135" Width="135" IsLidarVisible="Collapsed" MoveEvent="Robot_MoveEvent"/>
+
                     </Canvas>
                     <my:ucFirmwareInterface x:Name="FwInterface" Margin="3,0,3,0"/>
                 </StackPanel>

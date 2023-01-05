@@ -53,6 +53,7 @@ namespace MecaSim.UserControls
                 Canvas.SetLeft(this, Xpixel);
                 OnPropertyChanged("Xpixel");
                 OnPropertyChanged("Xmm");
+                MoveEvent(this, null);
             }
         }
         public int Xmm
@@ -75,6 +76,7 @@ namespace MecaSim.UserControls
                 Canvas.SetTop(this, Ypixel);
                 OnPropertyChanged("Ypixel");
                 OnPropertyChanged("Ymm");
+                MoveEvent(this, null);
             }
         }
         public int Ymm
@@ -97,6 +99,7 @@ namespace MecaSim.UserControls
                 while (angle < -180) angle += 360;
                 rot.Angle = -angle;
                 OnPropertyChanged("Angle");
+                MoveEvent(this, null);
             }
         }
 
@@ -249,7 +252,13 @@ namespace MecaSim.UserControls
             {
                 Angle = originA + clickPosition.X - currentPosition.X + clickPosition.Y - currentPosition.Y;
             }
+            if (MoveEvent != null)
+            {
+                MoveEvent(this, null);
+            }
         }
+        public event MouseEventHandler MoveEvent;
+
         #endregion
     }
 }
