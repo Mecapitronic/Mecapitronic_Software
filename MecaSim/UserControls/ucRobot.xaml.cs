@@ -58,7 +58,17 @@ namespace MecaSim.UserControls
         }
         public int Xmm
         {
-            get { return (Xpixel + (int)this.Width / 2) * 3000 / MapPixelHeight; }
+            get
+            {
+                if (MapPixelHeight != 0)
+                {
+                    return (Xpixel + (int)this.Width / 2) * 3000 / MapPixelHeight;
+                }
+                else
+                {
+                    return 0;
+                }
+            }
             set
             {
                 Xpixel = value * MapPixelHeight / 3000 - (int)this.Width / 2;
@@ -81,7 +91,17 @@ namespace MecaSim.UserControls
         }
         public int Ymm
         {
-            get { return (MapPixelHeight - Ypixel - (int)this.Width / 2) * 3000 / MapPixelHeight; }
+            get
+            {
+                if (MapPixelHeight != 0)
+                {
+                    return (MapPixelHeight - Ypixel - (int)this.Width / 2) * 3000 / MapPixelHeight;
+                }
+                else
+                {
+                    return 0;
+                }
+            }
             set
             {
                 Ypixel = MapPixelHeight - ((value * MapPixelHeight / 3000) + (int)this.Width / 2);

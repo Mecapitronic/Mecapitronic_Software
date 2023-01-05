@@ -459,18 +459,26 @@ namespace MecaSim
 
         private void Robot_MoveEvent(object sender, MouseEventArgs e)
         {
-            double dist = Math.Sqrt((Robot_2.Xmm - Robot.Xmm) * (Robot_2.Xmm - Robot.Xmm) + (Robot_2.Ymm - Robot.Ymm) * (Robot_2.Ymm - Robot.Ymm));
-            Dist_Robots.Valeur = pixel2mm((int)dist);
+            if (Robot != null && Robot_2 != null)
+            {
+                double dist = Math.Sqrt((Robot_2.Xmm - Robot.Xmm) * (Robot_2.Xmm - Robot.Xmm) + (Robot_2.Ymm - Robot.Ymm) * (Robot_2.Ymm - Robot.Ymm));
+                Dist_Robots.Valeur = dist;
 
-            double angl;
-            angl = Math.Atan2(Robot_2.Ymm - Robot.Ymm, Robot_2.Xmm - Robot.Xmm) * 180 / Math.PI - Robot.Angle;
+                double angl;
+                angl = Math.Atan2(Robot_2.Ymm - Robot.Ymm, Robot_2.Xmm - Robot.Xmm) * 180 / Math.PI - Robot.Angle;
 
-            if (angl < -180)
-                angl += 360;
-            else if (angl > 180)
-                angl -= 360;
+                if (angl < -180)
+                    angl += 360;
+                else if (angl > 180)
+                    angl -= 360;
 
-            Angle_Robots.Valeur = angl;
+                Angle_Robots.Valeur = angl;
+            }
+            else
+            {
+                Dist_Robots.Valeur = 0;
+                Angle_Robots.Valeur = 0;
+            }
         }
     }
 }
