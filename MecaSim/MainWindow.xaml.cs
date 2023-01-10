@@ -310,6 +310,9 @@ namespace MecaSim
                 update_trackbar();
                 btStartLog.IsEnabled = true;
                 sliderLog.IsEnabled = true;
+
+                textLogStart.Content = "Start : " + LogRecorder.GetTime(0);
+                textLogStop.Content = "Stop : " + (int)sliderLog.Maximum + " = " + LogRecorder.GetTime((int)sliderLog.Maximum);
             }
         }
 
@@ -394,9 +397,11 @@ namespace MecaSim
 
         private void sliderLog_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
         {
-            textLog.Content = "Log : " + sliderLog.Value.ToString();
-            //label_trackBar_Data.Text = _log.GetData(sliderLog.Value);
-            //data_receive = _log.GetData(sliderLog.Value);
+            textLog.Content = "Log : " + LogRecorder.GetTime((int)sliderLog.Value) + " = " + LogRecorder.GetData((int)sliderLog.Value).Replace('\n',' ');
+            DateTime dt = LogRecorder.GetTimeDT((int)sliderLog.Value);
+            TimeSpan tp = dt - LogRecorder.Start;
+            textLogTest.Content = tp.ToString();// "hh:mm:ss") + "\'" + tp.ToString("fffffff");
+
             SerialCom.AnalyseSerialData(LogRecorder.GetData((int)sliderLog.Value));
 
             if (LogRecorder.Simulation)

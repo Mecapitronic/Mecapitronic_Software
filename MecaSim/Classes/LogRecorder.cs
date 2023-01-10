@@ -11,6 +11,7 @@ namespace MecaSim.Classes
         private static Boolean _enable;
         private static Boolean _simulation;
         private static string[][] _lines;
+        private static DateTime _start;
         #endregion
 
         #region ----------------------------------------- Accesseurs
@@ -35,6 +36,9 @@ namespace MecaSim.Classes
         {
             set { _fileToRead = value; }
         }
+
+        public static DateTime Start
+        { get { return _start; } }
         #endregion
 
 
@@ -66,6 +70,7 @@ namespace MecaSim.Classes
             _simulation = false;
             _fileToWrite = "log.txt";
             _fileToRead = "log.txt";
+            _start = new DateTime();
             CheckFile(false);
         }
 
@@ -101,7 +106,24 @@ namespace MecaSim.Classes
             else
                 return "";
         }
-
+        
+        public static DateTime GetTimeDT(int index)
+        {
+            DateTime dt = new DateTime();
+            if (_lines != null && index < _lines.Length)
+            {
+                string[] date = _lines[index][0].Split('/');
+                dt = dt.AddYears(Int32.Parse(date[0]));
+                dt = dt.AddMonths(Int32.Parse(date[1]));
+                dt = dt.AddDays(Int32.Parse(date[2]));
+                dt = dt.AddHours(Int32.Parse(_lines[index][1].Substring(0, 2)));
+                dt = dt.AddMinutes(Int32.Parse(_lines[index][1].Substring(3, 2)));
+                dt = dt.AddSeconds(Int32.Parse(_lines[index][1].Substring(6, 2)));
+                dt = dt.AddMilliseconds(Int32.Parse(_lines[index][1].Substring(9, 3)));
+            }
+            return dt;
+        }
+        
         public static string GetData(int index)
         {
             if (_lines != null)
@@ -113,7 +135,7 @@ namespace MecaSim.Classes
         public static void Write(string logMessage)
         {
             long milliseconds = DateTime.Now.Ticks / TimeSpan.TicksPerMillisecond;
-            logMessage = DateTime.Now.ToLongDateString() + "|"
+            logMessage = DateTime.Now.ToString("yyyy/MM/dd") + "|"
                 + DateTime.Now.ToLongTimeString() + "'"
                 + DateTime.Now.Millisecond.ToString("D3") + "|"
                 + logMessage;
@@ -142,6 +164,14 @@ namespace MecaSim.Classes
                     {
                         _lines[i] = tmp[i].Split(separator_line);
                     }
+                    string[] date = _lines[0][0].Split('/');
+                    _start = _start.AddYears(Int32.Parse(date[0]));
+                    _start = _start.AddMonths(Int32.Parse(date[1]));
+                    _start = _start.AddDays(Int32.Parse(date[2]));
+                    _start = _start.AddHours(Int32.Parse(_lines[0][1].Substring(0, 2)));
+                    _start = _start.AddMinutes(Int32.Parse(_lines[0][1].Substring(3, 2)));
+                    _start = _start.AddSeconds(Int32.Parse(_lines[0][1].Substring(6, 2)));
+                    _start = _start.AddMilliseconds(Int32.Parse(_lines[0][1].Substring(9, 3)));
                     return true;
                 }
                 else
