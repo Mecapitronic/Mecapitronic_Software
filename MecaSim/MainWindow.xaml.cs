@@ -397,10 +397,7 @@ namespace MecaSim
 
         private void sliderLog_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
         {
-            textLog.Content = "Log : " + LogRecorder.GetTime((int)sliderLog.Value) + " = " + LogRecorder.GetData((int)sliderLog.Value).Replace('\n',' ');
-            DateTime dt = LogRecorder.GetTimeDT((int)sliderLog.Value);
-            TimeSpan tp = dt - LogRecorder.Start;
-            textLogTest.Content = tp.ToString();// "hh:mm:ss") + "\'" + tp.ToString("fffffff");
+            textLog.Content = "Log N°"+ ((int)sliderLog.Value).ToString() + " : " + (LogRecorder.GetTimeDT((int)sliderLog.Value)-LogRecorder.Start).TotalSeconds.ToString() + "s => " + LogRecorder.GetData((int)sliderLog.Value).Replace('\n',' ');
 
             SerialCom.AnalyseSerialData(LogRecorder.GetData((int)sliderLog.Value));
 

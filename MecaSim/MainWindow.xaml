@@ -132,10 +132,9 @@
                     <my:ucFirmwareInterface x:Name="FwInterface" Margin="3,0,3,0"/>
                 </StackPanel>
                 <Grid>
-                    <Label x:Name="textLogStart" Content="Start : " VerticalAlignment="Center" HorizontalAlignment="Left"/>
-                    <Label x:Name="textLogTest" Content="test : " VerticalAlignment="Center" HorizontalAlignment="Left" Margin="300,0,0,0"/>
-                    <Label x:Name="textLog" Content="Log : " VerticalAlignment="Center" HorizontalAlignment="Center"/>
-                    <Label x:Name="textLogStop" Content="Stop : " VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                    <Label x:Name="textLogStart" Content="Start" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+                    <Label x:Name="textLog" Content="Log" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    <Label x:Name="textLogStop" Content="Stop" VerticalAlignment="Center" HorizontalAlignment="Right"/>
                 </Grid>
                 <Slider x:Name="sliderLog" Minimum="0" Maximum="500" Interval="1" ValueChanged="sliderLog_ValueChanged"
                         IsEnabled="False" AutoToolTipPlacement="TopLeft" AutoToolTipPrecision="0"/>
