@@ -49,7 +49,7 @@ namespace MecaSim.Classes
             {
                 StreamWriter _streamWriter = new StreamWriter(_fileToWrite, true);
                 _streamWriter.Close();
-                string[] dir = Directory.GetFiles(@".\", "log*");
+                string[] dir = Directory.GetFiles(@".\", "log*.txt");
                 FileInfo fInfo = new FileInfo(_fileToWrite);
                 if ((fInfo.Length > 1048576) || (forced))           //1Mo = 1048576 octets
                     File.Move(_fileToWrite, "log_" + dir.Length + ".txt");
@@ -165,6 +165,7 @@ namespace MecaSim.Classes
                         _lines[i] = tmp[i].Split(separator_line);
                     }
                     string[] date = _lines[0][0].Split('/');
+                    _start = new DateTime();
                     _start = _start.AddYears(Int32.Parse(date[0]));
                     _start = _start.AddMonths(Int32.Parse(date[1]));
                     _start = _start.AddDays(Int32.Parse(date[2]));
@@ -183,7 +184,7 @@ namespace MecaSim.Classes
 
         public static void DeleteLogFiles()
         {
-            string[] dir = Directory.GetFiles(@".\", "log*");
+            string[] dir = Directory.GetFiles(@".\", "log*.txt");
             foreach (var item in dir)
             {
                 File.Delete(item);
