@@ -103,7 +103,7 @@
                         <Button x:Name="btRecordLog" Click="btRecordLog_Click" Margin="0,3,0,0">
                             <StackPanel Orientation="Horizontal">
                                 <Image Source="{StaticResource Record}" Width="20" Height="20" Stretch="Uniform"/>
-                                <Label Content="Record"/>
+                                <Label x:Name="lblRecordLog"  Content="Record"/>
                             </StackPanel>
                         </Button>
                         <Button x:Name="btStartLog" Click="btStartLog_Click" Margin="0,3,0,0" IsEnabled="False">

@@ -86,7 +86,6 @@ namespace MecaSim.Classes
             _enable = false;
             Write("STOP LOG;");
             _fileToRead = _fileToWrite;
-            Read();
         }
 
         public static void StartSimul()
@@ -106,7 +105,7 @@ namespace MecaSim.Classes
             else
                 return "";
         }
-        
+
         public static DateTime GetTimeDT(int index)
         {
             DateTime dt = new DateTime();
@@ -123,7 +122,7 @@ namespace MecaSim.Classes
             }
             return dt;
         }
-        
+
         public static string GetData(int index)
         {
             if (_lines != null)
@@ -154,6 +153,7 @@ namespace MecaSim.Classes
             {
                 StreamReader _streamReader = new StreamReader(_fileToRead);
                 string _data = _streamReader.ReadToEnd();
+                _streamReader.Close();
                 string[] tmp;
 
                 if (_data.Contains("START") /*&& _data.Contains("STOP")*/)
@@ -187,7 +187,14 @@ namespace MecaSim.Classes
             string[] dir = Directory.GetFiles(@".\", "log*.txt");
             foreach (var item in dir)
             {
-                File.Delete(item);
+                try
+                {
+                    File.Delete(item);
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine(e.ToString());
+                }
             }
         }
         #endregion

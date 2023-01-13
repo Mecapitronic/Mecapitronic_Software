@@ -336,12 +336,12 @@ namespace MecaSim
                 btOpenLog.IsEnabled = false;
                 btDeleteLog.IsEnabled = false;
                 LogRecorder.StartLog();
-                btRecordLog.Content = "Stop Recording";
+                lblRecordLog.Content = "Stop Recording";
             }
             else
             {
                 LogRecorder.StopLog();
-                btRecordLog.Content = "Record";
+                lblRecordLog.Content = "Record";
                 btStartLog.IsEnabled = true;
                 btStopLog.IsEnabled = false;
                 btOpenLog.IsEnabled = true;
@@ -354,22 +354,16 @@ namespace MecaSim
         {
             if (LogRecorder.Read())
             {
-                //label_erreurData.Text = "";
-                //label_erreurData.Visible = false;
                 btRecordLog.IsEnabled = false;
                 btStartLog.IsEnabled = false;
                 btStopLog.IsEnabled = true;
                 btOpenLog.IsEnabled = false;
+                btDeleteLog.IsEnabled = false;
                 sliderLog.IsEnabled = false;
                 update_trackbar();
                 LogRecorder.StartSimul();
                 timerLogRecorder.Interval = TimeSpan.FromMilliseconds(50);
                 timerLogRecorder.Start();
-            }
-            else
-            {
-                //label_erreurData.Text = "No File To Read !";
-                //label_erreurData.Visible = true;
             }
         }
 
@@ -380,15 +374,13 @@ namespace MecaSim
             btStartLog.IsEnabled = true;
             btStopLog.IsEnabled = false;
             btOpenLog.IsEnabled = true;
+            btDeleteLog.IsEnabled = true;
             sliderLog.IsEnabled = true;
             timerLogRecorder.Stop();
         }
 
         private void update_trackbar()
         {
-            //label_trackBar_Start.Text = _log.GetTime(0);
-            //label_trackBar_End.Text = _log.GetTime(_log.Count - 1);
-            //label_trackBar_Max.Text = _log.Count.ToString();
             sliderLog.Maximum = LogRecorder.Count - 1;
             sliderLog.Minimum = 0;
             sliderLog.Value = 0;
