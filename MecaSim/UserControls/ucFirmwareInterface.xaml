@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:MecaSim.UserControls"
              mc:Ignorable="d"             
-             d:DesignHeight="400" d:DesignWidth="160">
+             d:DesignHeight="420" d:DesignWidth="160">
     <StackPanel Orientation="Vertical">
         <StackPanel x:Name="LCD" Orientation="Vertical" Background="Green" Width="160" Height="auto">
             <Label x:Name="Ligne_1" Content="0123456789ABCDEFGHIJ" Background="Green" Foreground="GreenYellow" FontFamily="Microsoft Sans Serif" HorizontalAlignment="Left"/>
@@ -26,5 +26,20 @@
             <RadioButton x:Name="TeamColorB" Content="Equipe Bleue" Style="{StaticResource RadioButtonStyle}" Checked="TeamColorB_Checked"/>
         </StackPanel>
         <Label x:Name="lblCurrentTime" Content="Current Time : 0 ms"/>
+
+        <StackPanel Orientation="Horizontal" Height="30">
+            <Label Content="Tx UART-Sim" Width="80"/>
+            <Button x:Name="btTxUpdate" Content="TX" Width="40" IsEnabled="False" Click="btTxUpdate_Click"/>
+            <Button x:Name="btTxClear" Content="Clear" Width="40" IsEnabled="True" Click="btTxClear_Click"/>
+        </StackPanel>
+        <TextBox x:Name="tbTX" TextWrapping="Wrap" Text="" Width="auto" MinHeight="50" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+
+        <StackPanel Orientation="Horizontal" Height="30">
+            <Label Content="Rx UART-Sim" Width="80"/>
+            <Label x:Name="lblRxBytes" Content="0" Width="40" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+            <Button x:Name="btRxClear" Content="Clear" Width="40" IsEnabled="True" Click="btRxClear_Click"/>
+        </StackPanel>
+        <TextBox x:Name="tbRX" TextWrapping="Wrap" Text="" Width="auto" MinHeight="50" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+
     </StackPanel>
 </UserControl>

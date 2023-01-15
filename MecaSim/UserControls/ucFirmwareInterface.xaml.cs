@@ -71,6 +71,7 @@ namespace MecaSim.UserControls
             threadIsRunning = true;
             Start.IsEnabled = true;
             Start.IsChecked = false;
+            btTxUpdate.IsEnabled = true;
         }
         public void StopFirmwareRobot()
         {
@@ -87,6 +88,7 @@ namespace MecaSim.UserControls
             StopFirmwareRobot();
             Start.IsChecked = false;
             Start.IsEnabled = false;
+            btTxUpdate.IsEnabled = false;
         }
 
         private void Start_Checked(object sender, RoutedEventArgs e)
@@ -121,6 +123,32 @@ namespace MecaSim.UserControls
         {
             FirmwareRobot.Set_SELECT(true);
             TeamColorA.IsChecked = false;
+        }
+
+        private void btTxUpdate_Click(object sender, RoutedEventArgs e)
+        {
+
+            if (!string.IsNullOrEmpty(tbTX.Text))
+            {
+                string toSend = tbTX.Text;
+                if (!toSend.EndsWith('\n'))
+                {
+                    toSend += '\n';
+                }
+                toSend = toSend.Replace("\r", "");
+                StringBuilder txMessage = new StringBuilder(toSend);
+                FirmwareRobot.Send_UART(txMessage);
+            }
+        }
+
+        private void btTxClear_Click(object sender, RoutedEventArgs e)
+        {
+            tbTX.Clear();
+        }
+
+        private void btRxClear_Click(object sender, RoutedEventArgs e)
+        {
+            tbRX.Clear();
         }
     }
 }
