@@ -47,7 +47,7 @@ namespace MecaSim.UserControls
         private int indexLecture = 0;
         MyEventArgs args = new MyEventArgs("UARTSimulation", "");
         private void TimerUART_Tick(object sender, EventArgs e)
-        {            
+        {
             if (threadIsRunning)
             {
                 while (indexLecture != FirmwareRobot.IndexUart())
@@ -146,14 +146,11 @@ namespace MecaSim.UserControls
 
         private void Start_Checked(object sender, RoutedEventArgs e)
         {
-            if (FirmwareRobot.Get_START() == false)
-            {
-                FirmwareRobot.Set_START(true);
-                Start.IsEnabled = false;
-            }
+            FirmwareRobot.Set_START(true);
             Start.IsEnabled = false;
             TeamColorA.IsEnabled = false;
             TeamColorB.IsEnabled = false;
+            btTxUpdate.IsEnabled = false;
         }
 
         private void Start_Unchecked(object sender, RoutedEventArgs e)
@@ -199,6 +196,22 @@ namespace MecaSim.UserControls
         private void btTxClear_Click(object sender, RoutedEventArgs e)
         {
             tbTX.Clear();
+        }
+
+        private void btRxUpdate_Click(object sender, RoutedEventArgs e)
+        {
+            string toSend = tbRX.Text;
+            if (!toSend.EndsWith('\n'))
+            {
+                toSend += '\n';
+            }
+            toSend = toSend.Replace("\r", "");
+
+            // Update the event args
+            args.Data = toSend;
+
+            // raise the event with the arguments
+            MyEvent(this, args);
         }
 
         private void btRxClear_Click(object sender, RoutedEventArgs e)

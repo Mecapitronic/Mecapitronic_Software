@@ -180,8 +180,15 @@ namespace MecaSim.UserControls
 
         private void btRxUpdate_Click(object sender, RoutedEventArgs e)
         {
+            string toSend = tbRX.Text;
+            if (!toSend.EndsWith('\n'))
+            {
+                toSend += '\n';
+            }
+            toSend = toSend.Replace("\r", "");
+
             // Update the event args
-            args.Data = tbRX.Text;
+            args.Data = toSend;
 
             // raise the event with the arguments
             MyEvent(this, args);

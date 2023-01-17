@@ -31,14 +31,15 @@
         <StackPanel Orientation="Horizontal" Height="30">
             <Label Content="Tx UART-Sim" Width="80"/>
             <Button x:Name="btTxUpdate" Content="TX" Width="40" IsEnabled="False" Click="btTxUpdate_Click"/>
-            <Button x:Name="btTxClear" Content="Clear" Width="40" IsEnabled="True" Click="btTxClear_Click"/>
+            <Button x:Name="btTxClear" Content="Clear" Width="40" Margin="40,0,0,0" IsEnabled="True" Click="btTxClear_Click"/>
         </StackPanel>
         <TextBox x:Name="tbTX" TextWrapping="Wrap" Text="" Width="400" MinHeight="100" AcceptsReturn="True" VerticalScrollBarVisibility="Visible"/>
 
         <StackPanel Orientation="Horizontal" Height="30">
             <Label Content="Rx UART-Sim" Width="80"/>
+            <Button x:Name="btRxUpdate" Content="RX" Width="40" IsEnabled="True" Click="btRxUpdate_Click"/>
             <Label x:Name="lblRxBytes" Content="0" Width="40" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
-            <Button x:Name="btRxClear" Content="Clear" Width="40" IsEnabled="True" Click="btRxClear_Click"/>
+            <Button x:Name="btRxClear" Content="Clear" Width="40" Margin="0,0,0,0" IsEnabled="True" Click="btRxClear_Click"/>
         </StackPanel>
         <TextBox x:Name="tbRX" TextWrapping="Wrap" Text="" Width="400" MinHeight="100" AcceptsReturn="True" VerticalScrollBarVisibility="Visible"/>
 
