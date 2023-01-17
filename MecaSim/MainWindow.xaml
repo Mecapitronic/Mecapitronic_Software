@@ -38,14 +38,17 @@
                         <my:ucParam x:Name="Y_Robot" Valeur="{Binding Ymm, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot" TxtAvantTop="False"/>
                         <my:ucParam x:Name="A_Robot" Valeur="{Binding Angle, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  TxtApres="deg" TxtAvant="Angle" TxtAvantTop="False"/>
                         <TextBox x:Name="textBox_Mouse" Text="Map Mouse&#x0a;X:&#x0a;Y:" MinLines="3" MaxLines="3"/>
-                        <my:ucParam x:Name="Dist_Robots" Valeur="0" TxtApres="mm" TxtAvant="Dist Robots" TxtAvantTop="False"/>
-                        <my:ucParam x:Name="Angle_Robots" Valeur="0"  TxtApres="deg" TxtAvant="Angle Robots" TxtAvantTop="False"/>
+                        <my:ucParam x:Name="Dist_Robots" Valeur="0" TxtApres="mm" TxtAvant="Dist Robots" TxtAvantTop="False" IsEnabled="False"/>
+                        <my:ucParam x:Name="Angle_Robots" Valeur="0"  TxtApres="deg" TxtAvant="Angle Robots" TxtAvantTop="False" IsEnabled="False"/>
+                        <my:ucParam x:Name="X_Robot_2" Valeur="{Binding Xmm, ElementName=Robot_2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Robot 2" TxtAvantTop="False"/>
+                        <my:ucParam x:Name="Y_Robot_2" Valeur="{Binding Ymm, ElementName=Robot_2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot 2" TxtAvantTop="False"/>
+                        <my:ucParam x:Name="A_Robot_2" Valeur="{Binding Angle, ElementName=Robot_2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  TxtApres="deg" TxtAvant="Angle 2" TxtAvantTop="False"/>
 
-                        <Separator Margin="25"/>
+                        <Separator Margin="10"/>
                         <ToggleButton x:Name="LidarForcing" Content="Force Lidar" IsChecked="False"
                           Checked="LidarForcing_Checked" Unchecked="LidarForcing_Unchecked"
                           Style="{StaticResource ToggleButtonStyle}"/>
-                        <Expander Header="Lidar Forcing" IsExpanded="True">
+                        <Expander Header="Lidar Forcing" IsExpanded="False">
                             <StackPanel x:Name="spLidarForcing" IsEnabled="False">
                                 <my:ucParam Valeur="{Binding Lidar[0].Radius, ElementName=Robot}"
                                         TxtApres="mm" TxtAvant="Lidar -135°" TxtAvantTop="False"/>
@@ -86,7 +89,7 @@
                                 Style="{StaticResource ToggleButtonStyle}"/>
                         <Label x:Name="test" Content="Label"/>
 
-                        <Separator Margin="25"/>
+                        <Separator Margin="10"/>
 
                         <Button x:Name="btOpenLog" Click="btOpenLog_Click" Margin="0,3,0,0">
                             <StackPanel Orientation="Horizontal" >
@@ -121,7 +124,7 @@
 
                     </StackPanel>
 
-                    <Canvas x:Name="Map" Width="600" Height="900" MouseMove="Map_MouseMove" Margin="3,0,3,0">
+                    <Canvas x:Name="Map" Width="600" Height="900" MouseMove="Map_MouseMove" Margin="3,0,3,0" VerticalAlignment="Top" HorizontalAlignment="Left">
                         <Canvas.Background>
                             <ImageBrush ImageSource="{StaticResource MapImg}" Stretch="Uniform"/>
                         </Canvas.Background>
