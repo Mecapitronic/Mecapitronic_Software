@@ -13,7 +13,7 @@
             <Label x:Name="Ligne_4" Content="0123456789ABCDEFGHIJ" Background="Green" Foreground="GreenYellow" FontFamily="Consolas" HorizontalAlignment="Left" FontSize="20"/>
         </StackPanel>
         <StackPanel Orientation="Horizontal">
-            <StackPanel x:Name="Switch" Orientation="Vertical" Margin="0,0,10,0">
+            <StackPanel Orientation="Vertical" Margin="0,0,10,0">
                 <ToggleButton x:Name="OnOff" Content="Power" IsChecked="False"
                           Checked="OnOff_Checked" Unchecked="OnOff_Unchecked"
                           Style="{StaticResource ToggleButtonStyle}"/>
@@ -22,8 +22,8 @@
                           Style="{StaticResource ToggleButtonStyle}" IsEnabled="False"/>
             </StackPanel>
             <StackPanel Orientation="Vertical" Margin="10,0,0,0">
-                <RadioButton x:Name="TeamColorA" Content="Equipe Verte" Style="{StaticResource RadioButtonStyle}" Checked="TeamColorA_Checked"/>
-                <RadioButton x:Name="TeamColorB" Content="Equipe Bleue" Style="{StaticResource RadioButtonStyle}" Checked="TeamColorB_Checked"/>
+                <RadioButton x:Name="TeamColorA" Content="Equipe Verte" Style="{StaticResource RadioButtonStyle}" Checked="TeamColorA_Checked" IsEnabled="False"/>
+                <RadioButton x:Name="TeamColorB" Content="Equipe Bleue" Style="{StaticResource RadioButtonStyle}" Checked="TeamColorB_Checked" IsEnabled="False"/>
             </StackPanel>
         </StackPanel>
         <Label x:Name="lblCurrentTime" Content="Current Time : 0 ms"/>

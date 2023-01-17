@@ -32,7 +32,7 @@
             </TabItem.Header>
             <StackPanel Orientation="Vertical">
                 <StackPanel Orientation="Horizontal">
-                    <my:ucSerialCom x:Name="SerialCom" SerialDataReceivedEvent="SerialCom_SerialDataReceivedEvent" Margin="3,0,3,0"/>
+                    <my:ucSerialCom x:Name="SerialCom" Margin="3,0,3,0" MyEvent="SerialCom_MyEvent"/>
                     <StackPanel x:Name="DataRobot" Orientation="Vertical" Margin="3,0,3,0">
                         <my:ucParam x:Name="X_Robot" Valeur="{Binding Xmm, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Robot" TxtAvantTop="False"/>
                         <my:ucParam x:Name="Y_Robot" Valeur="{Binding Ymm, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot" TxtAvantTop="False"/>
@@ -129,7 +129,7 @@
                         <my:ucRobot x:Name="Robot_2" MapPixelHeight="{Binding ElementName=Map, Path=Height}" Height="135" Width="135" IsLidarVisible="Collapsed" MoveEvent="Robot_MoveEvent"/>
 
                     </Canvas>
-                    <my:ucFirmwareInterface x:Name="FwInterface" Margin="3,0,3,0"/>
+                    <my:ucFirmwareInterface x:Name="FwInterface" Margin="3,0,3,0" MyEvent="FwInterface_Event"/>
                 </StackPanel>
                 <Grid>
                     <Label x:Name="textLogStart" Content="Start" VerticalAlignment="Center" HorizontalAlignment="Left"/>

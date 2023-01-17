@@ -22,7 +22,6 @@ namespace MecaSim
         private static readonly log4net.ILog log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
         //private Log LogRecorder;
         private DispatcherTimer timerLogRecorder;
-        private DispatcherTimer timerUARTSimulation;
 
         public MainWindow()
         {
@@ -39,13 +38,8 @@ namespace MecaSim
 
             LogRecorder.Initialisation();
             timerLogRecorder = new DispatcherTimer();
-            timerLogRecorder.Interval = TimeSpan.FromMilliseconds(100); //40ms = 25fps
+            timerLogRecorder.Interval = TimeSpan.FromMilliseconds(50); //40ms = 25fps
             timerLogRecorder.Tick += TimerLogRecorder_Tick;
-
-            timerUARTSimulation = new DispatcherTimer();
-            timerUARTSimulation.Interval = TimeSpan.FromMilliseconds(40); //40ms = 25fps
-            timerUARTSimulation.Tick += TimerUARTSimulation_Tick;
-            timerUARTSimulation.Start();
 
             for (int i = 0; i < vertexList.Length; i++)
             {
@@ -96,75 +90,80 @@ namespace MecaSim
             return (int)_tmp;
         }
 
-        private void SerialCom_SerialDataReceivedEvent(object sender, System.IO.Ports.SerialDataReceivedEventArgs e)
+        private void SerialCom_MyEvent(object sender, MyEventArgs e)
         {
-            ucSerialCom sc = sender as ucSerialCom;
-            if (sc != null && sc.SerialData.Capacity > 0)
-            {
-                String[] dataSplited = sc.SerialData[0].Split(';');
-                sc.SerialData.RemoveAt(0);
-
-                if (dataSplited.Length > 0)
-                {
-                    int var_out;
-                    if (int.TryParse(dataSplited[0], out var_out))
-                    {
-                        Application.Current.Dispatcher.Invoke(new Action(() => { Robot.Xmm = var_out; }));
-                    }
-                }
-                if (dataSplited.Length > 1)
-                {
-                    int var_out;
-                    if (int.TryParse(dataSplited[1], out var_out))
-                    {
-                        Application.Current.Dispatcher.Invoke(new Action(() => { Robot.Ymm = var_out; }));
-                    }
-                }
-                if (dataSplited.Length > 2)
-                {
-                    double var_out;
-                    if (double.TryParse(dataSplited[2], out var_out))
-                    {
-                        Application.Current.Dispatcher.Invoke(new Action(() => { Robot.Angle = var_out; }));
-                    }
-                }
-                if (dataSplited.Length > 3)
-                {
-                    var startX = dataSplited[3];
-                }
-                if (dataSplited.Length > 4)
-                {
-                    var startY = dataSplited[4];
-                }
-                if (dataSplited.Length > 5)
-                {
-                    var endX = dataSplited[5];
-                }
-                if (dataSplited.Length > 6)
-                {
-                    var endY = dataSplited[6];
-                }
-            }
+            FormatDataReceived(e.Data);
         }
 
-        string[] messageUart = new string[100];
-        int indexLecture = 0;
-        private void TimerUARTSimulation_Tick(object sender, EventArgs e)
+        private void FwInterface_Event(object sender, MyEventArgs e)
         {
-            if (FwInterface.threadIsRunning)
+            FormatDataReceived(e.Data);
+        }
+
+        private char separator_line = '\n';
+        private char separator_data = ';';
+        public void FormatDataReceived(string buffer)
+        {
+            buffer = buffer.Replace("\r", "");
+            // Data frame :
+            // [sync byte][data length byte][data bytes][checksum byte]
+            // [data bytes] = X;Y;AngleDeg;StartX;StartY;EndX;EndY\n
+            if (buffer != String.Empty)
             {
-                while (indexLecture != FirmwareRobot.IndexUart())
+                while (buffer.Contains(separator_line))
                 {
-                    StringBuilder message = new StringBuilder(128);
-                    FirmwareRobot.MessageUart(indexLecture++, message);
-                    SerialCom.AnalyseSerialData(message.ToString());
-                    if (indexLecture >= 100)
-                        indexLecture = 0;
-                };
-            }
-            else
-            {
-                indexLecture = 0;
+                    String[] lineSplited = buffer.Split(separator_line);
+                    //+ 1 to include the '\n' to remove
+                    buffer = buffer.Substring(lineSplited[0].Length + 1);
+                    if (lineSplited[0] != string.Empty)
+                    {
+                        if (LogRecorder.Record)
+                            LogRecorder.Write(lineSplited[0]);
+
+                        String[] dataSplited = lineSplited[0].Split(separator_data);
+
+                        if (dataSplited.Length > 0)
+                        {
+                            int var_out;
+                            if (int.TryParse(dataSplited[0], out var_out))
+                            {
+                                Application.Current.Dispatcher.Invoke(new Action(() => { Robot.Xmm = var_out; }));
+                            }
+                        }
+                        if (dataSplited.Length > 1)
+                        {
+                            int var_out;
+                            if (int.TryParse(dataSplited[1], out var_out))
+                            {
+                                Application.Current.Dispatcher.Invoke(new Action(() => { Robot.Ymm = var_out; }));
+                            }
+                        }
+                        if (dataSplited.Length > 2)
+                        {
+                            double var_out;
+                            if (double.TryParse(dataSplited[2], out var_out))
+                            {
+                                Application.Current.Dispatcher.Invoke(new Action(() => { Robot.Angle = var_out; }));
+                            }
+                        }
+                        if (dataSplited.Length > 3)
+                        {
+                            var startX = dataSplited[3];
+                        }
+                        if (dataSplited.Length > 4)
+                        {
+                            var startY = dataSplited[4];
+                        }
+                        if (dataSplited.Length > 5)
+                        {
+                            var endX = dataSplited[5];
+                        }
+                        if (dataSplited.Length > 6)
+                        {
+                            var endY = dataSplited[6];
+                        }                        
+                    }
+                }
             }
         }
 
@@ -391,7 +390,7 @@ namespace MecaSim
         {
             textLog.Content = "Log N°"+ ((int)sliderLog.Value).ToString() + " : " + (LogRecorder.GetTimeDT((int)sliderLog.Value)-LogRecorder.Start).TotalSeconds.ToString() + "s => " + LogRecorder.GetData((int)sliderLog.Value).Replace('\n',' ');
 
-            SerialCom.AnalyseSerialData(LogRecorder.GetData((int)sliderLog.Value));
+            FormatDataReceived(LogRecorder.GetData((int)sliderLog.Value));
 
             if (LogRecorder.Simulation)
             {

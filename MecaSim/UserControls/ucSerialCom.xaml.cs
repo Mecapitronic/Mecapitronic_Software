@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.IO.Ports;
@@ -25,7 +24,10 @@ namespace MecaSim.UserControls
         }
         #endregion
 
-        public event SerialDataReceivedEventHandler SerialDataReceivedEvent;
+        #region Event Handler
+        public delegate void MyEventHandler(object sender, MyEventArgs e);
+        public event MyEventHandler MyEvent;
+        #endregion
 
         private SerialPort portSerie = new SerialPort();
         public ucSerialCom()
@@ -62,7 +64,6 @@ namespace MecaSim.UserControls
         {
             if (!portSerie.IsOpen)
             {
-                SerialData.Clear();
                 try
                 {
                     portSerie.PortName = (string)cbSerialPort.SelectedValue;
@@ -105,6 +106,7 @@ namespace MecaSim.UserControls
             }
         }
 
+        MyEventArgs args = new MyEventArgs("UARTSerial", "");
         private bool first = false;
         private void SerialDataReceived(object sender, SerialDataReceivedEventArgs e)
         {
@@ -126,82 +128,18 @@ namespace MecaSim.UserControls
                     }
                 }
                 Application.Current.Dispatcher.Invoke(new Action(() => { tbRX.AppendText(buffer); }));
-                AnalyseSerialData(buffer);
+
+                // Update the event args
+                args.Data = buffer.ToString();
+
+                // raise the event with the arguments
+                MyEvent(this, args);
             }
             else
             {
                 first = false;
             }
         }
-
-        private char separator_line = '\n';
-        private char separator_data = ';';
-        private string serialdata = "";
-        public void AnalyseSerialData(string buffer)
-        {
-            serialdata += buffer.Replace("\r", "");
-            // Data frame :
-            // [sync byte][data length byte][data bytes][checksum byte]
-            // [data bytes] = X;Y;AngleDeg;StartX;StartY;EndX;EndY\n
-            if (serialdata != String.Empty)
-            {
-                while (serialdata.Contains(separator_line))
-                {
-                    String[] lineSplited = serialdata.Split(separator_line);
-                    //+ 1 to include the '\n' to remove
-                    serialdata = serialdata.Substring(lineSplited[0].Length + 1);
-                    if (lineSplited[0] != string.Empty)
-                    {
-                        if (LogRecorder.Record)
-                            LogRecorder.Write(lineSplited[0]);
-
-                        String[] dataSplited = lineSplited[0].Split(separator_data);
-
-                        if (dataSplited.Length > 0)
-                        {
-                            var x = dataSplited[0];
-                        }
-                        if (dataSplited.Length > 1)
-                        {
-                            var y = dataSplited[1];
-                        }
-                        if (dataSplited.Length > 2)
-                        {
-                            var angle = dataSplited[2];
-                        }
-                        if (dataSplited.Length > 3)
-                        {
-                            var startX = dataSplited[3];
-                        }
-                        if (dataSplited.Length > 4)
-                        {
-                            var startY = dataSplited[4];
-                        }
-                        if (dataSplited.Length > 5)
-                        {
-                            var endX = dataSplited[5];
-                        }
-                        if (dataSplited.Length > 6)
-                        {
-                            var endY = dataSplited[6];
-                        }
-                        Application.Current.Dispatcher.Invoke(new Action(() =>
-                        {
-                            lblErreur.Content = lineSplited[0];
-                            lblRxBytes.Content = serialdata.Length.ToString();
-                        }));
-                        //We fire the event to the parent so the data can be retrieved
-                        if (SerialDataReceivedEvent != null)
-                        {
-                            SerialData.Add(lineSplited[0]);
-                            SerialDataReceivedEvent(this, null);
-                        }
-                    }
-                }
-            }
-        }
-
-        public List<string> SerialData = new List<string>();
 
         private void btSerialClose_Click(object sender, RoutedEventArgs e)
         {
@@ -242,7 +180,11 @@ namespace MecaSim.UserControls
 
         private void btRxUpdate_Click(object sender, RoutedEventArgs e)
         {
-            Application.Current.Dispatcher.Invoke(new Action(() => { AnalyseSerialData(tbRX.Text); }));
+            // Update the event args
+            args.Data = tbRX.Text;
+
+            // raise the event with the arguments
+            MyEvent(this, args);
         }
 
         private void btRxClear_Click(object sender, RoutedEventArgs e)

@@ -1,26 +1,76 @@
-﻿using MecaSim.Classes;
-using System;
+﻿using System;
+using System.ComponentModel;
 using System.Text;
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
+using MecaSim.Classes;
 
 namespace MecaSim.UserControls
 {
     /// <summary>
     /// Logique d'interaction pour ucFirmwareInterface.xaml
     /// </summary>
-    public partial class ucFirmwareInterface : UserControl
+    public partial class ucFirmwareInterface : UserControl, INotifyPropertyChanged
     {
+        #region INotifyPropertyChanged members
+        public event PropertyChangedEventHandler PropertyChanged;
+        private void OnPropertyChanged(string propertyName)
+        {
+            if (PropertyChanged != null)
+                PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+        }
+        #endregion
+
+        #region Event Handler
+        public delegate void MyEventHandler(object sender, MyEventArgs e);
+        public event MyEventHandler MyEvent;
+        #endregion
+
         public ucFirmwareInterface()
         {
             InitializeComponent();
             DispatcherTimer timerUI = new DispatcherTimer();
-            timerUI.Interval = TimeSpan.FromMilliseconds(100);
+            timerUI.Interval = TimeSpan.FromMilliseconds(40);
             timerUI.Tick += timerUI_Tick;
             timerUI.Start();
             TeamColorA.IsChecked = true;
+
+            DispatcherTimer timerUART = new DispatcherTimer();
+            timerUART.Interval = TimeSpan.FromMilliseconds(40); //40ms = 25fps
+            timerUART.Tick += TimerUART_Tick;
+            timerUART.Start();
+        }
+
+        private string[] messageUart = new string[100];
+        private int indexLecture = 0;
+        MyEventArgs args = new MyEventArgs("UARTSimulation", "");
+        private void TimerUART_Tick(object sender, EventArgs e)
+        {            
+            if (threadIsRunning)
+            {
+                while (indexLecture != FirmwareRobot.IndexUart())
+                {
+                    StringBuilder message = new StringBuilder(128);
+                    FirmwareRobot.MessageUart(indexLecture++, message);
+                    if (indexLecture >= 100)
+                        indexLecture = 0;
+
+                    Application.Current.Dispatcher.Invoke(new Action(() => { tbRX.Clear(); tbRX.AppendText(message.ToString()); }));
+
+                    // Update the event args
+                    args.Data = message.ToString();
+
+                    // raise the event with the arguments
+                    MyEvent(this, args);
+                };
+            }
+            else
+            {
+                indexLecture = 0;
+            }
+
         }
 
         void timerUI_Tick(object sender, EventArgs e)
@@ -67,10 +117,12 @@ namespace MecaSim.UserControls
                 threadFirmware.Start();
                 threadIsRunning = true;
                 Thread.Sleep(1);
-            Start.IsEnabled = true;
-            Start.IsChecked = false;
-            btTxUpdate.IsEnabled = true;
-        }
+                Start.IsEnabled = true;
+                Start.IsChecked = false;
+                btTxUpdate.IsEnabled = true;
+                TeamColorA.IsEnabled = true;
+                TeamColorB.IsEnabled = true;
+            }
         }
         public void StopFirmwareRobot()
         {
@@ -88,6 +140,8 @@ namespace MecaSim.UserControls
             Start.IsChecked = false;
             Start.IsEnabled = false;
             btTxUpdate.IsEnabled = false;
+            TeamColorA.IsEnabled = false;
+            TeamColorB.IsEnabled = false;
         }
 
         private void Start_Checked(object sender, RoutedEventArgs e)
@@ -98,6 +152,8 @@ namespace MecaSim.UserControls
                 Start.IsEnabled = false;
             }
             Start.IsEnabled = false;
+            TeamColorA.IsEnabled = false;
+            TeamColorB.IsEnabled = false;
         }
 
         private void Start_Unchecked(object sender, RoutedEventArgs e)
