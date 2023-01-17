@@ -127,7 +127,8 @@ namespace MecaSim
                             int var_out;
                             if (int.TryParse(dataSplited[0], out var_out))
                             {
-                                Application.Current.Dispatcher.Invoke(new Action(() => { Robot.Xmm = var_out; }));
+                                //Application.Current.Dispatcher.Invoke(new Action(() => { Robot.Xmm = var_out; }));
+                                Robot.Xmm = var_out;
                             }
                         }
                         if (dataSplited.Length > 1)
@@ -135,7 +136,8 @@ namespace MecaSim
                             int var_out;
                             if (int.TryParse(dataSplited[1], out var_out))
                             {
-                                Application.Current.Dispatcher.Invoke(new Action(() => { Robot.Ymm = var_out; }));
+                                //Application.Current.Dispatcher.Invoke(new Action(() => { Robot.Ymm = var_out; }));
+                                Robot.Ymm = var_out;
                             }
                         }
                         if (dataSplited.Length > 2)
@@ -143,7 +145,8 @@ namespace MecaSim
                             double var_out;
                             if (double.TryParse(dataSplited[2], out var_out))
                             {
-                                Application.Current.Dispatcher.Invoke(new Action(() => { Robot.Angle = var_out; }));
+                                //Application.Current.Dispatcher.Invoke(new Action(() => { Robot.Angle = var_out; }));
+                                Robot.Angle = var_out;
                             }
                         }
                         if (dataSplited.Length > 3)

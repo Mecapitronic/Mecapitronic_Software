@@ -57,8 +57,8 @@ namespace MecaSim.UserControls
                     if (indexLecture >= 100)
                         indexLecture = 0;
 
-                    Application.Current.Dispatcher.Invoke(new Action(() => { tbRX.Clear(); tbRX.AppendText(message.ToString()); }));
-
+                    //Application.Current.Dispatcher.Invoke(new Action(() => { tbRX.Clear(); tbRX.AppendText(message.ToString()); }));
+                    tbRX.Clear(); tbRX.AppendText(message.ToString());
                     // Update the event args
                     args.Data = message.ToString();
 

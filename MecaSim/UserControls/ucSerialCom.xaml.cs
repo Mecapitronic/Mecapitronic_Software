@@ -127,8 +127,8 @@ namespace MecaSim.UserControls
                         first = true;
                     }
                 }
-                Application.Current.Dispatcher.Invoke(new Action(() => { tbRX.AppendText(buffer); }));
-
+                //Application.Current.Dispatcher.Invoke(new Action(() => { tbRX.AppendText(buffer); }));
+                tbRX.AppendText(buffer);
                 // Update the event args
                 args.Data = buffer.ToString();
 
