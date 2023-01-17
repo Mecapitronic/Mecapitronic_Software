@@ -151,7 +151,7 @@
                     <ControlTemplate TargetType="{x:Type RadioButton}">
                         <BulletDecorator Background="Transparent" Cursor="Hand" Margin="2">
                             <BulletDecorator.Bullet>
-                                <Grid Height="25" Width="25">
+                                <Grid Height="30" Width="30">
                                     <!--Define size of the Bullet-->
                                     <!--The two borders-->
                                     <Border Name="RadioOuter" Background="Transparent" BorderBrush="LightGray" BorderThickness="2" CornerRadius="2" />

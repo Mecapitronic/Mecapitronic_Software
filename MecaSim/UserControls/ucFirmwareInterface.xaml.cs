@@ -67,11 +67,10 @@ namespace MecaSim.UserControls
                 threadFirmware.Start();
                 threadIsRunning = true;
                 Thread.Sleep(1);
-            }
-            threadIsRunning = true;
             Start.IsEnabled = true;
             Start.IsChecked = false;
             btTxUpdate.IsEnabled = true;
+        }
         }
         public void StopFirmwareRobot()
         {
