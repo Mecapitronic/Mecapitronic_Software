@@ -42,5 +42,22 @@
         </StackPanel>
         <TextBox x:Name="tbRX" TextWrapping="Wrap" Text="" Width="400" MinHeight="100" AcceptsReturn="True" VerticalScrollBarVisibility="Visible"/>
 
+        <TextBox x:Name="tbCMD" MinLines="3" IsEnabled="False" Height="auto" Width="400"
+                 Text="Liste des commandes UART
+                 &#x0a;&#x0a;First Char :
+                 &#x0a; L = Lidar	    {angle,distance}    -90° &lt; angle &lt; +90°  20 &lt; distance &lt; 1500
+                 &#x0a; A = Action		{ ID }
+                 &#x0a; M = Move		{ X, Y }
+                 &#x0a; N = Navigation	{ X, Y }
+                 
+                 &#x0a;&#x0a;Second and Third Char :
+                 &#x0a; xx = number of bytes to read after the fourth char
+                 
+                 &#x0a;&#x0a;Fourth Char :
+                 &#x0a; semicolon ';'
+                 
+                 &#x0a;&#x0a;Every number is 6 bytes long and separated by a semicolon ';'
+                 &#x0a;Exemple : A01;8    M11;123456;123456     L06;1234" />
+
     </StackPanel>
 </UserControl>
