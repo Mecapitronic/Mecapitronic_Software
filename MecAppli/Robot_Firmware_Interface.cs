@@ -46,14 +46,11 @@ namespace Space_Name_Mecapitronic
             if (text.Length > 0)
                 Ligne_4.Text = text.ToString(0, 20);
 
-            int time = FirmwareRobot.CurrentTime();
+            int time = FirmwareRobot.GetTime();
 
             label_CurrentTime.Text = ((int)(time/1000)).ToString() + " " + (time-((int)(time/1000))*1000).ToString() + " ms";
 
-            text = new StringBuilder(capacity);
-            FirmwareRobot.CurrentAction(0, text);
-
-            label_CurrentAction.Text = "Current Action : " + (FirmwareRobot.CurrentAction(0, text)).ToString();
+            label_CurrentAction.Text = "Current Action : " + FirmwareRobot.GetCurrentAction().ToString();
         }
         
         int FirmwareReturn = -1;
@@ -66,7 +63,7 @@ namespace Space_Name_Mecapitronic
                 {
                     ClearLCD();
                     //Initialise the dsPIC INPUT/OUTPUT
-                    FirmwareRobot.InitDsPIC();
+                    FirmwareRobot.InitDspic();
                     //This does not start the Pilot
                     threadFirmware = new Thread(new ThreadStart(FirmwarePILOT));
                     threadFirmware.Name = "threadFirmwarePILOT";
@@ -86,7 +83,6 @@ namespace Space_Name_Mecapitronic
                     //Stop all thread
                     FirmwareRobot.AbortFirmware();
                     pictureBox_SELECT.Image = Properties.Resources.LEFT;
-                    pictureBox_SWITCH.Image = Properties.Resources.LEFT;
                 }
             }
         }
@@ -115,26 +111,18 @@ namespace Space_Name_Mecapitronic
 
         private void pictureBox_SELECT_Click(object sender, EventArgs e)
         {
-            FirmwareRobot.Set_SELECT(!FirmwareRobot.Get_SELECT());
-            if (FirmwareRobot.Get_SELECT())
+            FirmwareRobot.SetSelectPin(!FirmwareRobot.GetSelectPin());
+            if (FirmwareRobot.GetSelectPin())
                 pictureBox_SELECT.Image = Properties.Resources.RIGHT;
             else
                 pictureBox_SELECT.Image = Properties.Resources.LEFT;
         }
-        private void pictureBox_SWITCH_Click(object sender, EventArgs e)
-        {
-            FirmwareRobot.Set_PIN_1(!FirmwareRobot.Get_PIN_1());
-            if (FirmwareRobot.Get_PIN_1())
-                pictureBox_SWITCH.Image = Properties.Resources.RIGHT;
-            else
-                pictureBox_SWITCH.Image = Properties.Resources.LEFT;
-        }
         private void button_START_PILOT_Click(object sender, EventArgs e)
         {
             
-            if (FirmwareRobot.Get_START() == false)
+            if (FirmwareRobot.GetStartPin() == false)
             {
-                FirmwareRobot.Set_START(true);
+                FirmwareRobot.SetStartPin(true);
                 //button_START_PILOT.Text = "Click to Pause";
                 //button_START_PILOT.BackColor = Color.DarkOrange;
                 button_START_PILOT.Visible = false;
@@ -152,7 +140,6 @@ namespace Space_Name_Mecapitronic
             Ligne_2.Text = "";
             Ligne_3.Text = "";
             Ligne_4.Text = "";
-
         }
 
         private void checkBox_ShowConsole_CheckedChanged(object sender, EventArgs e)

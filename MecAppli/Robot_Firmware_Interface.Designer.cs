@@ -37,19 +37,16 @@
             this.panel_lcd = new System.Windows.Forms.Panel();
             this.pictureBox_START_PILOT = new System.Windows.Forms.PictureBox();
             this.pictureBox_SELECT = new System.Windows.Forms.PictureBox();
-            this.pictureBox_SWITCH = new System.Windows.Forms.PictureBox();
             this.button_START_PILOT = new System.Windows.Forms.Button();
             this.label_SELECT = new System.Windows.Forms.Label();
             this.checkBox_ShowConsole = new System.Windows.Forms.CheckBox();
             this.label_CurrentTime = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.label_CurrentAction = new System.Windows.Forms.Label();
             this.panel_lcd.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox_START_PILOT)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox_SELECT)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox_SWITCH)).BeginInit();
             this.SuspendLayout();
             // 
             // timer_maj_composant
@@ -61,12 +58,12 @@
             this.Ligne_4.AutoSize = true;
             this.Ligne_4.BackColor = System.Drawing.Color.Green;
             this.Ligne_4.Dock = System.Windows.Forms.DockStyle.Top;
-            this.Ligne_4.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.Ligne_4.Font = new System.Drawing.Font("Consolas", 12F);
             this.Ligne_4.ForeColor = System.Drawing.Color.GreenYellow;
-            this.Ligne_4.Location = new System.Drawing.Point(5, 65);
+            this.Ligne_4.Location = new System.Drawing.Point(5, 62);
             this.Ligne_4.Margin = new System.Windows.Forms.Padding(0);
             this.Ligne_4.Name = "Ligne_4";
-            this.Ligne_4.Size = new System.Drawing.Size(203, 20);
+            this.Ligne_4.Size = new System.Drawing.Size(189, 19);
             this.Ligne_4.TabIndex = 11;
             this.Ligne_4.Text = "0123456789ABCDEFGHIJ";
             this.Ligne_4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -76,12 +73,12 @@
             this.Ligne_3.AutoSize = true;
             this.Ligne_3.BackColor = System.Drawing.Color.Green;
             this.Ligne_3.Dock = System.Windows.Forms.DockStyle.Top;
-            this.Ligne_3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.Ligne_3.Font = new System.Drawing.Font("Consolas", 12F);
             this.Ligne_3.ForeColor = System.Drawing.Color.GreenYellow;
-            this.Ligne_3.Location = new System.Drawing.Point(5, 45);
+            this.Ligne_3.Location = new System.Drawing.Point(5, 43);
             this.Ligne_3.Margin = new System.Windows.Forms.Padding(0);
             this.Ligne_3.Name = "Ligne_3";
-            this.Ligne_3.Size = new System.Drawing.Size(203, 20);
+            this.Ligne_3.Size = new System.Drawing.Size(189, 19);
             this.Ligne_3.TabIndex = 10;
             this.Ligne_3.Text = "0123456789ABCDEFGHIJ";
             this.Ligne_3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -91,12 +88,12 @@
             this.Ligne_2.AutoSize = true;
             this.Ligne_2.BackColor = System.Drawing.Color.Green;
             this.Ligne_2.Dock = System.Windows.Forms.DockStyle.Top;
-            this.Ligne_2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.Ligne_2.Font = new System.Drawing.Font("Consolas", 12F);
             this.Ligne_2.ForeColor = System.Drawing.Color.GreenYellow;
-            this.Ligne_2.Location = new System.Drawing.Point(5, 25);
+            this.Ligne_2.Location = new System.Drawing.Point(5, 24);
             this.Ligne_2.Margin = new System.Windows.Forms.Padding(0);
             this.Ligne_2.Name = "Ligne_2";
-            this.Ligne_2.Size = new System.Drawing.Size(203, 20);
+            this.Ligne_2.Size = new System.Drawing.Size(189, 19);
             this.Ligne_2.TabIndex = 9;
             this.Ligne_2.Text = "0123456789ABCDEFGHIJ";
             this.Ligne_2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -106,12 +103,12 @@
             this.Ligne_1.AutoSize = true;
             this.Ligne_1.BackColor = System.Drawing.Color.Green;
             this.Ligne_1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.Ligne_1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Ligne_1.Font = new System.Drawing.Font("Consolas", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Ligne_1.ForeColor = System.Drawing.Color.GreenYellow;
             this.Ligne_1.Location = new System.Drawing.Point(5, 5);
             this.Ligne_1.Margin = new System.Windows.Forms.Padding(0);
             this.Ligne_1.Name = "Ligne_1";
-            this.Ligne_1.Size = new System.Drawing.Size(203, 20);
+            this.Ligne_1.Size = new System.Drawing.Size(189, 19);
             this.Ligne_1.TabIndex = 8;
             this.Ligne_1.Text = "0123456789ABCDEFGHIJ";
             this.Ligne_1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -123,7 +120,7 @@
             this.panel_lcd.Controls.Add(this.Ligne_3);
             this.panel_lcd.Controls.Add(this.Ligne_2);
             this.panel_lcd.Controls.Add(this.Ligne_1);
-            this.panel_lcd.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.panel_lcd.Font = new System.Drawing.Font("Consolas", 12F);
             this.panel_lcd.ForeColor = System.Drawing.Color.GreenYellow;
             this.panel_lcd.Location = new System.Drawing.Point(3, 4);
             this.panel_lcd.Name = "panel_lcd";
@@ -153,17 +150,6 @@
             this.pictureBox_SELECT.TabStop = false;
             this.pictureBox_SELECT.Click += new System.EventHandler(this.pictureBox_SELECT_Click);
             // 
-            // pictureBox_SWITCH
-            // 
-            this.pictureBox_SWITCH.Image = global::Space_Name_Mecapitronic.Properties.Resources.LEFT;
-            this.pictureBox_SWITCH.Location = new System.Drawing.Point(105, 214);
-            this.pictureBox_SWITCH.Name = "pictureBox_SWITCH";
-            this.pictureBox_SWITCH.Size = new System.Drawing.Size(80, 35);
-            this.pictureBox_SWITCH.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox_SWITCH.TabIndex = 13;
-            this.pictureBox_SWITCH.TabStop = false;
-            this.pictureBox_SWITCH.Click += new System.EventHandler(this.pictureBox_SWITCH_Click);
-            // 
             // button_START_PILOT
             // 
             this.button_START_PILOT.BackColor = System.Drawing.Color.LawnGreen;
@@ -178,12 +164,12 @@
             // 
             // label_SELECT
             // 
-            this.label_SELECT.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.label_SELECT.Font = new System.Drawing.Font("Consolas", 12F);
             this.label_SELECT.Location = new System.Drawing.Point(12, 150);
             this.label_SELECT.Name = "label_SELECT";
             this.label_SELECT.Size = new System.Drawing.Size(100, 23);
             this.label_SELECT.TabIndex = 15;
-            this.label_SELECT.Text = "   0             1";
+            this.label_SELECT.Text = "0        1";
             // 
             // checkBox_ShowConsole
             // 
@@ -218,16 +204,6 @@
             this.label1.TabIndex = 18;
             this.label1.Text = "JAUNE     BLEUE";
             // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(120, 198);
-            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(53, 13);
-            this.label2.TabIndex = 18;
-            this.label2.Text = "SWITCH ";
-            // 
             // panel1
             // 
             this.panel1.Location = new System.Drawing.Point(3, 277);
@@ -250,14 +226,12 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.panel1);
-            this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.label_CurrentAction);
             this.Controls.Add(this.label_CurrentTime);
             this.Controls.Add(this.checkBox_ShowConsole);
             this.Controls.Add(this.label_SELECT);
             this.Controls.Add(this.button_START_PILOT);
-            this.Controls.Add(this.pictureBox_SWITCH);
             this.Controls.Add(this.pictureBox_SELECT);
             this.Controls.Add(this.pictureBox_START_PILOT);
             this.Controls.Add(this.panel_lcd);
@@ -267,7 +241,6 @@
             this.panel_lcd.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox_START_PILOT)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox_SELECT)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox_SWITCH)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -287,8 +260,6 @@
         private System.Windows.Forms.CheckBox checkBox_ShowConsole;
         private System.Windows.Forms.Label label_CurrentTime;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.PictureBox pictureBox_SWITCH;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label label_CurrentAction;
     }

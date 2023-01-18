@@ -1,11 +1,5 @@
-﻿//#define DynamicLibrary
-
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.InteropServices;
+﻿using System.Runtime.InteropServices;
 using System.Text;
-using System.IO;
 
 using int8 = System.SByte;
 using int16 = System.Int16;
@@ -18,17 +12,13 @@ using boolean = System.Boolean;
 using uint64 = System.UInt64;
 using int64 = System.Int64;
 
-
 namespace Space_Name_Mecapitronic
 {
     // 64 vertex max
     using t_adjacency = System.UInt64;
 
-
     public static class FirmwareRobot
     {
-        //public const string DLL = "..\\Firmware\\Output\\Firmware.dll";
-        //public const string DLL = "..\\Mecapitronic_Firmware\\Debug\\Firmware.dll";
         public const string DLL = @"Firmware.dll";
 
         #region Structures
@@ -82,7 +72,29 @@ namespace Space_Name_Mecapitronic
             public t_motion ang;   // angular motion in step
         }
         #endregion
+        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern int Firmware();
+        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern void AbortFirmware();
+        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern void InitMap();
+        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern void InitDspic();
+        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern int IndexUart();
+        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern void MessageUart(int index, StringBuilder strBuffer);
+        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern t_segment GetSegment(int index);
+        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern t_circle GetCircle(int index);
+        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern t_vertex GetVertex(int index);
+        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern t_circle GetObstacle(int index);
+        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern t_circle GetFalseObstacle(int index);
+        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern void GetLCDText(short line, StringBuilder strBuffer);
+        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern boolean GetStartPin();
+        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern void SetStartPin(boolean state);
+        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern boolean GetSelectPin();
+        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern void SetSelectPin(boolean state);
+        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern void SendUART(StringBuilder strBuffer);
+        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern t_robot GetRobot();
+        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern int GetTime();
+        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern int GetCurrentAction();
 
+
+        //#define DynamicLibrary
 #if DynamicLibrary
 
         #region UnmanagedFunctionPointer
@@ -257,7 +269,7 @@ namespace Space_Name_Mecapitronic
         }
         #endregion
 
-#else
+#endif
 
         public static void UnloadImportedDll()
         {
@@ -269,73 +281,5 @@ namespace Space_Name_Mecapitronic
         {
             return false;
         }
-        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
-        public static extern int Firmware();
-        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
-        public static extern void AbortFirmware();
-
-        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
-        public static extern void InitMap();
-        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
-        public static extern void InitDsPIC();
-
-        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
-        public static extern int IndexUart();
-        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
-        public static extern void MessageUart(int index, StringBuilder strBuffer);
-
-        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
-        public static extern t_segment GetSegment(int index);
-        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
-        public static extern t_circle GetCircle(int index);
-        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
-        public static extern t_vertex GetVertex(int index);
-
-        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
-        public static extern t_circle GetObstacle(int index);
-        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
-        public static extern t_circle GetFalseObstacle(int index);
-
-        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
-        public static extern void GetLCDText(short line, StringBuilder strBuffer);
-        
-        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
-        public static extern boolean Get_START();
-        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
-        public static extern void Set_START(boolean state);
-
-        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
-        public static extern boolean Get_SELECT();
-        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
-        public static extern void Set_SELECT(boolean state);
-
-        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
-        public static extern boolean Get_PIN_1();
-        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
-        public static extern void Set_PIN_1(boolean state);
-
-        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
-        public static extern void Send_UART(StringBuilder strBuffer);
-
-        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
-        public static extern t_robot Get_Robot();
-        
-        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
-        public static extern int CurrentTime();
-
-        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
-        public static extern int CurrentAction(int index, StringBuilder strBuffer);
-#endif
-
-
-        //public static void Update_Passability(int x, int y);
-
-        
-        
-
-
-        //public static void SetSharp(int ID, int distance);
-
-
     }
 }

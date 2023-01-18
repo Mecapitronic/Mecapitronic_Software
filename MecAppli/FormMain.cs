@@ -1160,7 +1160,7 @@ namespace Space_Name_Mecapitronic
                 
                 
                 if (robot_Interface.Running)
-                    FirmwareRobot.Send_UART(strBuild);
+                    FirmwareRobot.SendUART(strBuild);
                 
                 textBox_TX.Text = data + '\n';
             }
@@ -1215,7 +1215,7 @@ namespace Space_Name_Mecapitronic
             int x1, x2, y1, y2, r;
             if (robot_Interface.Running)
             {
-                /*robotF = FirmwareRobot.Get_Robot();
+                /*robotF = FirmwareRobot.GetRobot();
                 vertexList[0].X = mm2pixel(robotF.mm.x);
                 vertexList[0].Y = mm2pixel(robotF.mm.y);
 

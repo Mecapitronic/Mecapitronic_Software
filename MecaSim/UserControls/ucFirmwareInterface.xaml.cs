@@ -99,7 +99,7 @@ namespace MecaSim.UserControls
                 if (text.Length > 0)
                     Ligne_4.Content = text.ToString(0, 20);
 
-                int time = FirmwareRobot.CurrentTime();
+                int time = FirmwareRobot.GetTime();
 
                 lblCurrentTime.Content = string.Format("Current Time : {0} {1} ms", (int)(time / 1000), (time - ((int)(time / 1000)) * 1000));
             }
@@ -111,7 +111,7 @@ namespace MecaSim.UserControls
         {
             if (!threadIsRunning)
             {
-                FirmwareRobot.InitDsPIC();
+                FirmwareRobot.InitDspic();
                 threadFirmware = new Thread(new ThreadStart(FirmwarePILOT));
                 threadFirmware.Name = "threadFirmwarePILOT";
                 threadFirmware.Start();
@@ -146,7 +146,7 @@ namespace MecaSim.UserControls
 
         private void Start_Checked(object sender, RoutedEventArgs e)
         {
-            FirmwareRobot.Set_START(true);
+            FirmwareRobot.SetStartPin(true);
             Start.IsEnabled = false;
             TeamColorA.IsEnabled = false;
             TeamColorB.IsEnabled = false;
@@ -167,13 +167,13 @@ namespace MecaSim.UserControls
 
         private void TeamColorA_Checked(object sender, RoutedEventArgs e)
         {
-            FirmwareRobot.Set_SELECT(false);
+            FirmwareRobot.SetSelectPin(false);
             TeamColorB.IsChecked = false;
         }
 
         private void TeamColorB_Checked(object sender, RoutedEventArgs e)
         {
-            FirmwareRobot.Set_SELECT(true);
+            FirmwareRobot.SetSelectPin(true);
             TeamColorA.IsChecked = false;
         }
 
@@ -189,7 +189,7 @@ namespace MecaSim.UserControls
                 }
                 toSend = toSend.Replace("\r", "");
                 StringBuilder txMessage = new StringBuilder(toSend);
-                FirmwareRobot.Send_UART(txMessage);
+                FirmwareRobot.SendUART(txMessage);
             }
         }
 
