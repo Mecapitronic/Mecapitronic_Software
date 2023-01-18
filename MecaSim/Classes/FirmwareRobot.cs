@@ -77,7 +77,7 @@ namespace MecaSim.Classes
         [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern int Firmware();
         [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern void AbortFirmware();
         [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern void InitMap();
-        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern void InitDspic();
+        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern void InitDsPIC();
         [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern int IndexUart();
         [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern void MessageUart(int index, StringBuilder strBuffer);
         [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern t_segment GetSegment(int index);
