@@ -20,6 +20,9 @@
                 <ToggleButton x:Name="Start" Content="Start" IsChecked="False"
                           Checked="Start_Checked" Unchecked="Start_Unchecked"
                           Style="{StaticResource ToggleButtonStyle}" IsEnabled="False"/>
+                <ToggleButton x:Name="ModeTest" Content="Mode Test" IsChecked="False"
+                          Checked="ModeTest_Checked" Unchecked="ModeTest_Unchecked"
+                          Style="{StaticResource ToggleButtonStyle}" IsEnabled="False"/>
             </StackPanel>
             <StackPanel Orientation="Vertical" Margin="10,0,0,0">
                 <RadioButton x:Name="TeamColorA" Content="Equipe Verte" Style="{StaticResource RadioButtonStyle}" Checked="TeamColorA_Checked" IsEnabled="False"/>

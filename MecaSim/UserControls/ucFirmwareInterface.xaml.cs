@@ -122,6 +122,7 @@ namespace MecaSim.UserControls
                 btTxUpdate.IsEnabled = true;
                 TeamColorA.IsEnabled = true;
                 TeamColorB.IsEnabled = true;
+                ModeTest.IsEnabled = true;
             }
         }
         public void StopFirmwareRobot()
@@ -142,6 +143,7 @@ namespace MecaSim.UserControls
             btTxUpdate.IsEnabled = false;
             TeamColorA.IsEnabled = false;
             TeamColorB.IsEnabled = false;
+            ModeTest.IsEnabled = false;
         }
 
         private void Start_Checked(object sender, RoutedEventArgs e)
@@ -150,12 +152,22 @@ namespace MecaSim.UserControls
             Start.IsEnabled = false;
             TeamColorA.IsEnabled = false;
             TeamColorB.IsEnabled = false;
-            btTxUpdate.IsEnabled = false;
+            //btTxUpdate.IsEnabled = false;
+            ModeTest.IsEnabled = false;
         }
 
         private void Start_Unchecked(object sender, RoutedEventArgs e)
         {
+            FirmwareRobot.SetStartPin (true);
+        }
+        private void ModeTest_Checked(object sender, RoutedEventArgs e)
+        {
+            FirmwareRobot.SetModePin(true);
+        }
 
+        private void ModeTest_Unchecked(object sender, RoutedEventArgs e)
+        {
+            FirmwareRobot.SetModePin(false);
         }
 
         private void FirmwarePILOT()
@@ -218,5 +230,6 @@ namespace MecaSim.UserControls
         {
             tbRX.Clear();
         }
+
     }
 }
