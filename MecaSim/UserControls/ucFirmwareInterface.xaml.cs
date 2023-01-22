@@ -143,6 +143,7 @@ namespace MecaSim.UserControls
             btTxUpdate.IsEnabled = false;
             TeamColorA.IsEnabled = false;
             TeamColorB.IsEnabled = false;
+            ModeTest.IsChecked = false;
             ModeTest.IsEnabled = false;
         }
 

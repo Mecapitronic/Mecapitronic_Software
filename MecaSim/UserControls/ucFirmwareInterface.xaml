@@ -29,8 +29,10 @@
                 <RadioButton x:Name="TeamColorB" Content="Equipe Bleue" Style="{StaticResource RadioButtonStyle}" Checked="TeamColorB_Checked" IsEnabled="False"/>
             </StackPanel>
         </StackPanel>
-        <Label x:Name="lblCurrentTime" Content="Current Time : 0 ms"/>
-
+        <StackPanel Orientation="Horizontal">
+            <Label x:Name="lblCurrentTime" Content="Current Time : 0 ms"/>
+            <Label x:Name="lblCmdUart" Content="Current UART CMD : FREE" Margin="100,0,0,0"/>
+        </StackPanel>
         <StackPanel Orientation="Horizontal" Height="30">
             <Label Content="Tx UART-Sim" Width="80"/>
             <Button x:Name="btTxUpdate" Content="TX" Width="40" IsEnabled="False" Click="btTxUpdate_Click"/>

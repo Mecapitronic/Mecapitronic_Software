@@ -122,15 +122,25 @@ namespace MecaSim
 
                         String[] dataSplited = lineSplited[0].Split(separator_data);
 
-                        if (dataSplited.Length > 0)
+                        if (dataSplited.Length > 0 && dataSplited[0] != "")
                         {
+                            if (dataSplited[0] == "ACK")
+                            {
+                                //int var_ack;
+                                //if (int.TryParse(dataSplited[1], out var_ack))
+                                //{
+                                    Application.Current.Dispatcher.Invoke(new Action(() => { FwInterface.lblCmdUart.Content = "Current UART CMD : " + dataSplited[1]; }));
+                                    break;
+                                //}
+                            }
+
                             int var_out;
                             if (int.TryParse(dataSplited[0], out var_out))
                             {
                                 Application.Current.Dispatcher.Invoke(new Action(() => { Robot.Xmm = var_out; }));
                             }
                         }
-                        if (dataSplited.Length > 1)
+                        if (dataSplited.Length > 1 && dataSplited[1] != "")
                         {
                             int var_out;
                             if (int.TryParse(dataSplited[1], out var_out))
@@ -138,7 +148,7 @@ namespace MecaSim
                                 Application.Current.Dispatcher.Invoke(new Action(() => { Robot.Ymm = var_out; }));
                             }
                         }
-                        if (dataSplited.Length > 2)
+                        if (dataSplited.Length > 2 && dataSplited[2] != "")
                         {
                             double var_out;
                             if (double.TryParse(dataSplited[2], out var_out))
@@ -146,22 +156,22 @@ namespace MecaSim
                                 Application.Current.Dispatcher.Invoke(new Action(() => { Robot.Angle = var_out; }));
                             }
                         }
-                        if (dataSplited.Length > 3)
+                        if (dataSplited.Length > 3 && dataSplited[3] != "")
                         {
                             var startX = dataSplited[3];
                         }
-                        if (dataSplited.Length > 4)
+                        if (dataSplited.Length > 4 && dataSplited[4] != "")
                         {
                             var startY = dataSplited[4];
                         }
-                        if (dataSplited.Length > 5)
+                        if (dataSplited.Length > 5 && dataSplited[5] != "")
                         {
                             var endX = dataSplited[5];
                         }
-                        if (dataSplited.Length > 6)
+                        if (dataSplited.Length > 6 && dataSplited[6] != "")
                         {
                             var endY = dataSplited[6];
-                        }                        
+                        }
                     }
                 }
             }
@@ -388,7 +398,7 @@ namespace MecaSim
 
         private void sliderLog_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
         {
-            textLog.Content = "Log N°"+ ((int)sliderLog.Value).ToString() + " : " + (LogRecorder.GetTimeDT((int)sliderLog.Value)-LogRecorder.Start).TotalSeconds.ToString() + "s => " + LogRecorder.GetData((int)sliderLog.Value).Replace('\n',' ');
+            textLog.Content = "Log N°" + ((int)sliderLog.Value).ToString() + " : " + (LogRecorder.GetTimeDT((int)sliderLog.Value) - LogRecorder.Start).TotalSeconds.ToString() + "s => " + LogRecorder.GetData((int)sliderLog.Value).Replace('\n', ' ');
 
             FormatDataReceived(LogRecorder.GetData((int)sliderLog.Value));
 
