@@ -111,7 +111,6 @@ namespace MecaSim.UserControls
         {
             if (!threadIsRunning)
             {
-                FirmwareRobot.InitDsPIC();
                 threadFirmware = new Thread(new ThreadStart(FirmwarePILOT));
                 threadFirmware.Name = "threadFirmwarePILOT";
                 threadFirmware.Start();

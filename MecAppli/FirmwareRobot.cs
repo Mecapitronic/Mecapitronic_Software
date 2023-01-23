@@ -75,7 +75,6 @@ namespace Space_Name_Mecapitronic
         [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern int Firmware();
         [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern void AbortFirmware();
         [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern void InitMap();
-        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern void InitDsPIC();
         [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern int IndexUart();
         [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern void MessageUart(int index, StringBuilder strBuffer);
         [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern t_segment GetSegment(int index);
@@ -168,9 +167,6 @@ namespace Space_Name_Mecapitronic
                 pAddressOfFunctionToCall = GetProcAddress(pDll, "InitMap");
                 _InitMap = (voidF)Marshal.GetDelegateForFunctionPointer(pAddressOfFunctionToCall, typeof(voidF));
 
-                pAddressOfFunctionToCall = GetProcAddress(pDll, "InitDsPIC");
-                _InitDsPIC = (voidF)Marshal.GetDelegateForFunctionPointer(pAddressOfFunctionToCall, typeof(voidF));
-
                 pAddressOfFunctionToCall = GetProcAddress(pDll, "IndexUart");
                 _IndexUart = (intF)Marshal.GetDelegateForFunctionPointer(pAddressOfFunctionToCall, typeof(intF));
 
@@ -218,12 +214,6 @@ namespace Space_Name_Mecapitronic
         {
             if (pDll != IntPtr.Zero)
                 _AbortFirmware();
-        }
-
-        private static voidF _InitDsPIC;
-        public static void InitDsPIC()
-        {
-            _InitDsPIC();
         }
 
         private static intF _IndexUart;

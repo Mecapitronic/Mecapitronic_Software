@@ -62,9 +62,6 @@ namespace Space_Name_Mecapitronic
                 if (!Running)
                 {
                     ClearLCD();
-                    //Initialise the dsPIC INPUT/OUTPUT
-                    FirmwareRobot.InitDsPIC();
-                    //This does not start the Pilot
                     threadFirmware = new Thread(new ThreadStart(FirmwarePILOT));
                     threadFirmware.Name = "threadFirmwarePILOT";
                     threadFirmware.Start();
