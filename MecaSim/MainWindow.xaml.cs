@@ -6,6 +6,7 @@ using System.Diagnostics;
 using System.Text;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Threading;
 
 namespace MecaSim
@@ -75,6 +76,7 @@ namespace MecaSim
             {
                 segmentvertexList[i] = new ucSegment();
                 segmentvertexList[i].ID = i;
+                segmentvertexList[i].Color = Brushes.Gray;
                 Map.Children.Add(segmentvertexList[i]);
                 segmentvertexList[i].MapPixelHeight = (int)Map.Height;
                 segmentvertexList[i].MapPixelWidth = (int)Map.Width;

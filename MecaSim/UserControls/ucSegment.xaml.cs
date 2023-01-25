@@ -1,18 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace MecaSim.UserControls
 {
@@ -64,6 +54,12 @@ namespace MecaSim.UserControls
         public static int IDHover
         {
             get { return idHover; }
+        }
+        private Brush color = Brushes.Red;
+        public Brush Color
+        {
+            get { return color; }
+            set { color = value; OnPropertyChanged("Color"); }
         }
         private double _x1 = 0;
         public double X1pixel
