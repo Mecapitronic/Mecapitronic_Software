@@ -72,16 +72,16 @@ namespace MecaSim
                 segmentList[i].Visibility = Visibility.Collapsed;
                 segmentList[i].MouseEnter += new MouseEventHandler(OnMouseEnterMapObject);
             }
-            for (int i = 0; i < segmentvertexList.Length; i++)
+            for (int i = 0; i < adjacencySegmentList.Length; i++)
             {
-                segmentvertexList[i] = new ucSegment();
-                segmentvertexList[i].ID = i;
-                segmentvertexList[i].Color = Brushes.Gray;
-                Map.Children.Add(segmentvertexList[i]);
-                segmentvertexList[i].MapPixelHeight = (int)Map.Height;
-                segmentvertexList[i].MapPixelWidth = (int)Map.Width;
-                segmentvertexList[i].X1mm = segmentvertexList[i].Y1mm = segmentvertexList[i].X2mm = segmentvertexList[i].Y2mm = 0;
-                segmentvertexList[i].Visibility = Visibility.Collapsed;
+                adjacencySegmentList[i] = new ucSegment();
+                adjacencySegmentList[i].ID = i;
+                adjacencySegmentList[i].Color = Brushes.Gray;
+                Map.Children.Add(adjacencySegmentList[i]);
+                adjacencySegmentList[i].MapPixelHeight = (int)Map.Height;
+                adjacencySegmentList[i].MapPixelWidth = (int)Map.Width;
+                adjacencySegmentList[i].X1mm = adjacencySegmentList[i].Y1mm = adjacencySegmentList[i].X2mm = adjacencySegmentList[i].Y2mm = 0;
+                adjacencySegmentList[i].Visibility = Visibility.Collapsed;
             }
         }
 
@@ -199,7 +199,7 @@ namespace MecaSim
         ucVertex[] vertexList = new ucVertex[32];
         ucCircle[] circleList = new ucCircle[24];
         ucSegment[] segmentList = new ucSegment[4];
-        ucSegment[] segmentvertexList = new ucSegment[32];
+        ucSegment[] adjacencySegmentList = new ucSegment[32];
         private void VisiGraph_Checked(object sender, RoutedEventArgs e)
         {
             FirmwareRobot.InitMap();
@@ -291,7 +291,7 @@ namespace MecaSim
                 {
                     test.Content = "Vertex : " + vertex.ID.ToString();
                     int i = 0;
-                    foreach (var segment in segmentvertexList)
+                    foreach (var segment in adjacencySegmentList)
                     {
                         if (vertex.IsAdjacentTo(i))
                         {
@@ -328,8 +328,8 @@ namespace MecaSim
                 ucVertex vertex = (ucVertex)sender;
                 if (vertex != null)
                 {
-                    test.Content = "Vertex : " + vertex.ID.ToString();
-                    foreach (var segment in segmentvertexList)
+                    test.Content = "Map";// "Vertex : " + vertex.ID.ToString();
+                    foreach (var segment in adjacencySegmentList)
                     {
                         segment.Visibility = Visibility.Collapsed;
                     }

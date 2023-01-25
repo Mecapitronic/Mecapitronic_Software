@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MecaSim"
-        xmlns:dt="clr-namespace:MecaSim.Classes"
+        xmlns:classes="clr-namespace:MecaSim.Classes"
         xmlns:my="clr-namespace:MecaSim.UserControls"             
         mc:Ignorable="d"
         Title="MecaSim" MinWidth="1200" Width="auto" MinHeight="1050" Height="auto" Closing="Window_Closing" WindowStartupLocation="CenterScreen">
@@ -123,14 +123,22 @@
                         </Button>
 
                     </StackPanel>
-
-                    <Canvas x:Name="Map" Width="600" Height="900" MouseMove="Map_MouseMove" Margin="3,0,3,0" VerticalAlignment="Top" HorizontalAlignment="Left">
-                        <Canvas.Background>
-                            <ImageBrush ImageSource="{StaticResource MapImg}" Stretch="Uniform"/>
-                        </Canvas.Background>
-                        <my:ucRobot x:Name="Robot" Radiusmm="130" IsLidarVisible="Visible" MoveEvent="Robot_MoveEvent" Xmm="225" Ymm="225" Angle="0"/>
-                        <my:ucMapObject x:Name="Robot_2" HeightMM="200" WidthMM="200" MoveEvent="Robot_MoveEvent" Xmm="1775" Ymm="225" Angle="180" Background="Red"/>
-                    </Canvas>
+                    <ScrollViewer x:Name="MainScrollViewer"
+                      CanContentScroll="False"
+                      Width="625" Height="920"
+                      VerticalScrollBarVisibility="Visible"
+                      HorizontalScrollBarVisibility="Visible">
+                        <Canvas x:Name="Map" Width="600" Height="900" MouseMove="Map_MouseMove" Margin="3,0,3,0" VerticalAlignment="Top" HorizontalAlignment="Left"                                
+                          classes:ZoomBehavior.IsEnabled="True"
+                          classes:ZoomBehavior.ZoomFactor="0.3"
+                          classes:ZoomBehavior.ScrollViewer="{Binding ElementName=MainScrollViewer}">
+                            <Canvas.Background>
+                                <ImageBrush ImageSource="{StaticResource MapImg}" Stretch="Uniform"/>
+                            </Canvas.Background>
+                            <my:ucRobot x:Name="Robot" Radiusmm="130" IsLidarVisible="Visible" MoveEvent="Robot_MoveEvent" Xmm="225" Ymm="225" Angle="0"/>
+                            <my:ucMapObject x:Name="Robot_2" HeightMM="200" WidthMM="200" MoveEvent="Robot_MoveEvent" Xmm="1775" Ymm="225" Angle="180" Background="Red"/>
+                        </Canvas>
+                    </ScrollViewer>
                     <my:ucFirmwareInterface x:Name="FwInterface" Margin="3,0,3,0" MyEvent="FwInterface_Event"/>
                 </StackPanel>
                 <Grid>
