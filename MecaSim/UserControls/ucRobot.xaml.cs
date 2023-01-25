@@ -34,16 +34,9 @@ namespace MecaSim.UserControls
         }
 
         //Déclaration variables pour databinding
-        public int MapPixelHeight
-        {
-            get { return (int)GetValue(MapPixelHeightProperty); }
-            set { SetValue(MapPixelHeightProperty, value); }
-        }
-        public static readonly DependencyProperty MapPixelHeightProperty =
-            DependencyProperty.Register("MapPixelHeight", typeof(int), typeof(ucRobot));
 
-        private int _x = 0;
-        public int Xpixel
+        private double _x = 0;
+        public double Xpixel
         {
             get { return _x; }
             set
@@ -52,31 +45,25 @@ namespace MecaSim.UserControls
                 Canvas.SetLeft(this, Xpixel);
                 OnPropertyChanged("Xpixel");
                 OnPropertyChanged("Xmm");
-                MoveEvent(this, null);
+                if (MoveEvent != null) MoveEvent(this, null);
             }
         }
-        public int Xmm
+        public double Xmm
         {
             get
             {
-                if (MapPixelHeight != 0)
-                {
-                    return (Xpixel + (int)this.Width / 2) * 3000 / MapPixelHeight;
-                }
-                else
-                {
-                    return 0;
-                }
+                return (Xpixel + (int)this.Width / 2) * GlobalFunctions.PixelToMM();
+
             }
             set
             {
-                Xpixel = value * MapPixelHeight / 3000 - (int)this.Width / 2;
+                Xpixel = value * GlobalFunctions.MMToPixel() - (int)this.Width / 2;
                 OnPropertyChanged("Xmm");
             }
         }
 
-        private int _y = 0;
-        public int Ypixel
+        private double _y = 0;
+        public double Ypixel
         {
             get { return _y; }
             set
@@ -85,25 +72,18 @@ namespace MecaSim.UserControls
                 Canvas.SetTop(this, Ypixel);
                 OnPropertyChanged("Ypixel");
                 OnPropertyChanged("Ymm");
-                MoveEvent(this, null);
+                if (MoveEvent != null) MoveEvent(this, null);
             }
         }
-        public int Ymm
+        public double Ymm
         {
             get
             {
-                if (MapPixelHeight != 0)
-                {
-                    return (MapPixelHeight - Ypixel - (int)this.Width / 2) * 3000 / MapPixelHeight;
-                }
-                else
-                {
-                    return 0;
-                }
+                return (((Canvas)this.Parent).Height - Ypixel - (int)this.Width / 2) * GlobalFunctions.PixelToMM();
             }
             set
             {
-                Ypixel = MapPixelHeight - ((value * MapPixelHeight / 3000) + (int)this.Width / 2);
+                Ypixel = ((Canvas)this.Parent).Height - ((value * GlobalFunctions.MMToPixel()) + (int)this.Width / 2);
                 OnPropertyChanged("Ymm");
             }
         }
@@ -118,7 +98,34 @@ namespace MecaSim.UserControls
                 while (angle < -180) angle += 360;
                 rot.Angle = -angle;
                 OnPropertyChanged("Angle");
-                MoveEvent(this, null);
+                if (MoveEvent != null) MoveEvent(this, null);
+            }
+        }
+
+        private double _radius = 0;
+        public double RadiusPixel
+        {
+            get { return _radius; }
+            set
+            {
+                _radius = value;
+                
+                OnPropertyChanged("RadiusPixel");
+                OnPropertyChanged("Radiusmm");
+                if (MoveEvent != null) MoveEvent(this, null);
+            }
+        }
+        public double Radiusmm
+        {
+            get
+            {
+                return RadiusPixel * GlobalFunctions.PixelToMM();
+
+            }
+            set
+            {
+                RadiusPixel = value * GlobalFunctions.MMToPixel();
+                OnPropertyChanged("Radiusmm");
             }
         }
 
@@ -144,7 +151,7 @@ namespace MecaSim.UserControls
         {
             lidarList[index].Radius = value;
             OnPropertyChanged("Lidar");
-        }        
+        }
         #endregion
 
         #region MouseMove Event

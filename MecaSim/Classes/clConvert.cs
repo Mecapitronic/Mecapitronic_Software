@@ -49,14 +49,14 @@ namespace MecaSim.Classes
         }
     }
 
-    public class PixelToMM : IValueConverter
+    public class MultiplyBy2 : IValueConverter
     {
 
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             if (value != null)
             {
-                return ((double)value * 900 / 3000);
+                return ((double)value * 2);
             }
             return 0;
         }
@@ -65,11 +65,39 @@ namespace MecaSim.Classes
         {
             if (value != null)
             {
-                return ((double)value * 3000 / 900);
+                return ((double)value / 2);
             }
             return 0;
         }
     }
+
+    public class PixelToMM : IValueConverter
+    {
+
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            double param;            
+            if (parameter == null || !double.TryParse(parameter.ToString(), out param))
+                param = 900;
+            if (value != null)
+            {
+                return ((double)value * (double)param / 3000);
+            }
+            return 0;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            double param;
+            if (parameter == null || !double.TryParse(parameter.ToString(), out param))
+                param = 900;
+            if (value != null)
+            {
+                return ((double)value * 3000 / (double)param);
+            }
+            return 0;
+        }
+    }    
 
     public static class MathExt
     {
