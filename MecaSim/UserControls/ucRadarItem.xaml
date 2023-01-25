@@ -4,7 +4,9 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:MecaSim.UserControls"
-             mc:Ignorable="d" Height="100" Width="100">
+             mc:Ignorable="d"
+             d:DesignHeight="100" d:DesignWidth="100"
+             Height="auto" Width="auto">
     <Grid x:Name="grid" Width="auto" Height="auto" RenderTransformOrigin="0.5,0.5">
         <Grid.RenderTransform>
             <TransformGroup>
@@ -16,12 +18,14 @@
         </Grid.RenderTransform>
         <!--Polygon x:Name="polygon" Points="100,0 100,100, 0,50" Stretch="Fill" Fill="Black" Opacity="0.5"
                   Width="100" Margin="50,0,-50,0"/-->
-        <local:ArcII x:Name="arcII" Center="50,50"
+        <local:ArcII x:Name="arcII"
+                 CenterX="{Binding ElementName=myRadarItem, Path=ActualHeight, Converter={StaticResource DivideBy2}}"
+                 CenterY="{Binding ElementName=myRadarItem, Path=ActualWidth, Converter={StaticResource DivideBy2}}"
                  StartAngle="-22.5"
                  SweepAngle="45"
                  Radius="{Binding Distance,FallbackValue=50, Converter={StaticResource PixelToMM}}"
                  Stroke="Red"
                  StrokeThickness="2"
                  />
-    </Grid>    
+    </Grid>
 </UserControl>

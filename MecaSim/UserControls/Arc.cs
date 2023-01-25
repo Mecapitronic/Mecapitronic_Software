@@ -10,33 +10,33 @@ namespace MecaSim.UserControls
     class ArcII : FrameworkElement
     {
         /// <summary>
-        /// Center point of Arc.
+        /// Center X of Arc.
         /// </summary>
         [Category("Arc")]
-        public Point Center
+        public Double CenterX
         {
-            get { return (Point)GetValue(CenterProperty); }
-            set { SetValue(CenterProperty, value); }
+            get { return (Double)GetValue(CenterXProperty); }
+            set { SetValue(CenterXProperty, value); }
         }
 
-        // Using a DependencyProperty as the backing store for Center.  This enables animation, styling, binding, etc...
-        public static readonly DependencyProperty CenterProperty =
-            DependencyProperty.Register("Center", typeof(Point), typeof(ArcII), new FrameworkPropertyMetadata(new Point(0, 0), FrameworkPropertyMetadataOptions.AffectsRender));
-        /*
+        // Using a DependencyProperty as the backing store for Center X.  This enables animation, styling, binding, etc...
+        public static readonly DependencyProperty CenterXProperty =
+            DependencyProperty.Register("CenterX", typeof(Double), typeof(ArcII), new FrameworkPropertyMetadata(new Double(), FrameworkPropertyMetadataOptions.AffectsRender));
+
         /// <summary>
-        /// Forces the Arc to the center of the Parent container.
+        /// Center Y of Arc.
         /// </summary>
         [Category("Arc")]
-        public bool OverrideCenter
+        public Double CenterY
         {
-            get { return (bool)GetValue(OverrideCenterProperty); }
-            set { SetValue(OverrideCenterProperty, value); }
+            get { return (Double)GetValue(CenterYProperty); }
+            set { SetValue(CenterYProperty, value); }
         }
 
-        // Using a DependencyProperty as the backing store for OverrideCenter.  This enables animation, styling, binding, etc...
-        public static readonly DependencyProperty OverrideCenterProperty =
-            DependencyProperty.Register("OverrideCenter", typeof(bool), typeof(ArcII), new FrameworkPropertyMetadata((bool)false, FrameworkPropertyMetadataOptions.AffectsRender));
-        */
+        // Using a DependencyProperty as the backing store for Center Y.  This enables animation, styling, binding, etc...
+        public static readonly DependencyProperty CenterYProperty =
+            DependencyProperty.Register("CenterY", typeof(Double), typeof(ArcII), new FrameworkPropertyMetadata(new Double(), FrameworkPropertyMetadataOptions.AffectsRender));
+
         /// <summary>
         /// Start angle of arc, using standard coordinates. (Zero is right, CCW positive direction)
         /// </summary>
@@ -109,16 +109,7 @@ namespace MecaSim.UserControls
 
         private void Draw(DrawingContext dc)
         {
-            Point center = new Point();
-            //if (OverrideCenter)
-            //{
-                //Rect rect = new Rect(RenderSize);
-                //center = Polar.CenterPointFromRect(rect);
-            //}
-            //else
-            //{
-                center = Center;
-            //}
+            Point center = new Point(CenterX,CenterY);
 
             Point startPoint = Polar.PolarToCartesian(StartAngle, Radius, center);
             Point endPoint = Polar.PolarToCartesian(StartAngle + SweepAngle, Radius, center);

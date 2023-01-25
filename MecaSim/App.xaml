@@ -7,6 +7,7 @@
     <Application.Resources>
 
         <Classes:BoolToOrientationConverter x:Key="BoolToOrientationConverter" />
+        <Classes:DivideBy2 x:Key="DivideBy2" />
         <Classes:PixelToMM x:Key="PixelToMM" />
 
         <ImageSource x:Key="RobotImg">/Ressources/robot.png</ImageSource>
