@@ -1,0 +1,23 @@
+﻿<UserControl x:Class="MecaSim.UserControls.ucMapObject"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MecaSim.UserControls"
+             mc:Ignorable="d" x:Name="myMapObject"
+             d:DesignHeight="100" d:DesignWidth="100" RenderTransformOrigin="0.5,0.5"
+             Height="{Binding HeightPixel, ElementName=myMapObject}" Width="{Binding WidthPixel, ElementName=myMapObject}"
+             MouseDown="myMapObject_MouseDown" MouseUp="myMapObject_MouseUp" MouseMove="myMapObject_MouseMove"
+             MouseEnter="myMapObject_MouseEnter" MouseLeave="myMapObject_MouseLeave">
+    <UserControl.RenderTransform>
+        <TransformGroup>
+            <ScaleTransform/>
+            <SkewTransform/>
+            <RotateTransform x:Name="rotation" Angle="0"/>
+            <TranslateTransform/>
+        </TransformGroup>
+    </UserControl.RenderTransform>
+    <Grid Width="auto" Height="auto">
+
+    </Grid>
+</UserControl>
