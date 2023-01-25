@@ -21,7 +21,9 @@ namespace MecaSim.UserControls
     /// </summary>
     public partial class ucVertex : UserControl, INotifyPropertyChanged
     {
+        public static readonly int MAX_VERTEX = 32;
         public static int IDhover = -1;
+        private bool[] adjacency;
 
         #region INotifyPropertyChanged members
         public event PropertyChangedEventHandler PropertyChanged;
@@ -36,6 +38,7 @@ namespace MecaSim.UserControls
         {
             InitializeComponent();
             myVertex.DataContext = this;
+            adjacency = new bool[MAX_VERTEX];
         }
 
         //Déclaration variables pour databinding
@@ -106,6 +109,26 @@ namespace MecaSim.UserControls
         private void myVertex_MouseLeave(object sender, MouseEventArgs e)
         {
             ucVertex.IDhover = -1;
+        }
+
+        public void UpdateAdjacency(ulong adjacency)
+        {
+            for (int i = 0; i < MAX_VERTEX; i++)
+            {
+                this.adjacency[i] = false;
+            }
+
+            char[] ch = Convert.ToString((long)adjacency, 2).ToCharArray();
+
+            for (int i = 0; i < ch.Length; i++)
+            {
+                this.adjacency[i] = ch[ch.Length - i - 1] == '1';
+            }
+        }
+
+        public bool IsAdjacentTo(int id)
+        {
+            return adjacency[id];
         }
     }
 }

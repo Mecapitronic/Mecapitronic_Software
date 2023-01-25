@@ -48,7 +48,8 @@ namespace MecaSim
                 Map.Children.Add(vertexList[i]);
                 vertexList[i].MapPixelHeight = (int)Map.Height;
                 vertexList[i].Visibility = Visibility.Collapsed;
-                vertexList[i].MouseEnter += new MouseEventHandler(OnMouseEnterVertex);
+                vertexList[i].MouseEnter += new MouseEventHandler(OnMouseEnterMapObject);
+                vertexList[i].MouseLeave += new MouseEventHandler(OnMouseLeaveMapObject);
             }
             for (int i = 0; i < circleList.Length; i++)
             {
@@ -57,7 +58,7 @@ namespace MecaSim
                 Map.Children.Add(circleList[i]);
                 circleList[i].MapPixelHeight = (int)Map.Height;
                 circleList[i].Visibility = Visibility.Collapsed;
-                circleList[i].MouseEnter += new MouseEventHandler(OnMouseEnterVertex);
+                circleList[i].MouseEnter += new MouseEventHandler(OnMouseEnterMapObject);
             }
             for (int i = 0; i < segmentList.Length; i++)
             {
@@ -68,7 +69,17 @@ namespace MecaSim
                 segmentList[i].MapPixelWidth = (int)Map.Width;
                 segmentList[i].X1mm = segmentList[i].Y1mm = segmentList[i].X2mm = segmentList[i].Y2mm = 0;
                 segmentList[i].Visibility = Visibility.Collapsed;
-                segmentList[i].MouseEnter += new MouseEventHandler(OnMouseEnterVertex);
+                segmentList[i].MouseEnter += new MouseEventHandler(OnMouseEnterMapObject);
+            }
+            for (int i = 0; i < segmentvertexList.Length; i++)
+            {
+                segmentvertexList[i] = new ucSegment();
+                segmentvertexList[i].ID = i;
+                Map.Children.Add(segmentvertexList[i]);
+                segmentvertexList[i].MapPixelHeight = (int)Map.Height;
+                segmentvertexList[i].MapPixelWidth = (int)Map.Width;
+                segmentvertexList[i].X1mm = segmentvertexList[i].Y1mm = segmentvertexList[i].X2mm = segmentvertexList[i].Y2mm = 0;
+                segmentvertexList[i].Visibility = Visibility.Collapsed;
             }
         }
 
@@ -129,8 +140,8 @@ namespace MecaSim
                                 //int var_ack;
                                 //if (int.TryParse(dataSplited[1], out var_ack))
                                 //{
-                                    Application.Current.Dispatcher.Invoke(new Action(() => { FwInterface.lblCmdUart.Content = "Current UART CMD : " + dataSplited[1]; }));
-                                    break;
+                                Application.Current.Dispatcher.Invoke(new Action(() => { FwInterface.lblCmdUart.Content = "Current UART CMD : " + dataSplited[1]; }));
+                                break;
                                 //}
                             }
 
@@ -186,15 +197,19 @@ namespace MecaSim
         ucVertex[] vertexList = new ucVertex[32];
         ucCircle[] circleList = new ucCircle[24];
         ucSegment[] segmentList = new ucSegment[4];
+        ucSegment[] segmentvertexList = new ucSegment[32];
         private void VisiGraph_Checked(object sender, RoutedEventArgs e)
         {
             FirmwareRobot.InitMap();
+            FirmwareRobot.UpdatePassability();
 
             int i = 0;
             foreach (var vertex in vertexList)
             {
-                vertex.Xmm = FirmwareRobot.GetVertex(i).point.x;
-                vertex.Ymm = FirmwareRobot.GetVertex(i).point.y;
+                FirmwareRobot.t_vertex vertexR = FirmwareRobot.GetVertex(i);
+                vertex.Xmm = vertexR.point.x;
+                vertex.Ymm = vertexR.point.y;
+                vertex.UpdateAdjacency(vertexR.adjacency);
                 i++;
                 if (vertex.Xmm > 0 && vertex.Ymm > 0)
                 {
@@ -265,12 +280,32 @@ namespace MecaSim
             spLidarForcing.IsEnabled = false;
         }
 
-        private void OnMouseEnterVertex(object sender, MouseEventArgs e)
+        private void OnMouseEnterMapObject(object sender, MouseEventArgs e)
         {
             if (sender.GetType() == typeof(ucVertex))
             {
                 ucVertex vertex = (ucVertex)sender;
-                if (vertex != null) { test.Content = "Vertex : " + vertex.ID.ToString(); }
+                if (vertex != null)
+                {
+                    test.Content = "Vertex : " + vertex.ID.ToString();
+                    int i = 0;
+                    foreach (var segment in segmentvertexList)
+                    {
+                        if (vertex.IsAdjacentTo(i))
+                        {
+                            segment.X1mm = vertex.Xmm;
+                            segment.Y1mm = vertex.Ymm;
+                            segment.X2mm = vertexList[i].Xmm;
+                            segment.Y2mm = vertexList[i].Ymm;
+                            segment.Visibility = Visibility.Visible;
+                        }
+                        else
+                        {
+                            segment.Visibility = Visibility.Collapsed;
+                        }
+                        i++;
+                    }
+                }
             }
             if (sender.GetType() == typeof(ucCircle))
             {
@@ -281,6 +316,22 @@ namespace MecaSim
             {
                 ucSegment segment = (ucSegment)sender;
                 if (segment != null) { test.Content = "Segment : " + segment.ID.ToString(); }
+            }
+        }
+
+        private void OnMouseLeaveMapObject(object sender, MouseEventArgs e)
+        {
+            if (sender.GetType() == typeof(ucVertex))
+            {
+                ucVertex vertex = (ucVertex)sender;
+                if (vertex != null)
+                {
+                    test.Content = "Vertex : " + vertex.ID.ToString();
+                    foreach (var segment in segmentvertexList)
+                    {
+                        segment.Visibility = Visibility.Collapsed;
+                    }
+                }
             }
         }
 
