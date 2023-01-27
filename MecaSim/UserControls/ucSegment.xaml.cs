@@ -146,12 +146,12 @@ namespace MecaSim.UserControls
             }
         }
 
-        private void mySegment_MouseEnter(object sender, MouseEventArgs e)
+        private void mySegment_MouseEnter(object sender, MouseButtonEventArgs e)
         {
             idHover = id;
         }
 
-        private void mySegment_MouseLeave(object sender, MouseEventArgs e)
+        private void mySegment_MouseLeave(object sender, MouseButtonEventArgs e)
         {
             idHover = -1;
         }

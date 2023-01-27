@@ -49,8 +49,8 @@ namespace MecaSim
                 Map.Children.Add(vertexList[i]);
                 vertexList[i].MapPixelHeight = (int)Map.Height;
                 vertexList[i].Visibility = Visibility.Collapsed;
-                vertexList[i].MouseEnter += new MouseEventHandler(OnMouseEnterMapObject);
-                vertexList[i].MouseLeave += new MouseEventHandler(OnMouseLeaveMapObject);
+                vertexList[i].MouseLeftButtonDown += new MouseButtonEventHandler(OnMouseEnterMapObject);
+                vertexList[i].MouseRightButtonDown += new MouseButtonEventHandler(OnMouseLeaveMapObject);
             }
             for (int i = 0; i < circleList.Length; i++)
             {
@@ -59,7 +59,8 @@ namespace MecaSim
                 Map.Children.Add(circleList[i]);
                 circleList[i].MapPixelHeight = (int)Map.Height;
                 circleList[i].Visibility = Visibility.Collapsed;
-                circleList[i].MouseEnter += new MouseEventHandler(OnMouseEnterMapObject);
+                circleList[i].MouseLeftButtonDown += new MouseButtonEventHandler(OnMouseEnterMapObject);
+                circleList[i].MouseRightButtonDown += new MouseButtonEventHandler(OnMouseLeaveMapObject);
             }
             for (int i = 0; i < segmentList.Length; i++)
             {
@@ -70,7 +71,8 @@ namespace MecaSim
                 segmentList[i].MapPixelWidth = (int)Map.Width;
                 segmentList[i].X1mm = segmentList[i].Y1mm = segmentList[i].X2mm = segmentList[i].Y2mm = 0;
                 segmentList[i].Visibility = Visibility.Collapsed;
-                segmentList[i].MouseEnter += new MouseEventHandler(OnMouseEnterMapObject);
+                segmentList[i].MouseLeftButtonDown += new MouseButtonEventHandler(OnMouseEnterMapObject);
+                segmentList[i].MouseRightButtonDown += new MouseButtonEventHandler(OnMouseLeaveMapObject);
             }
             for (int i = 0; i < adjacencySegmentList.Length; i++)
             {
@@ -286,7 +288,7 @@ namespace MecaSim
             spLidarForcing.IsEnabled = false;
         }
 
-        private void OnMouseEnterMapObject(object sender, MouseEventArgs e)
+        private void OnMouseEnterMapObject(object sender, MouseButtonEventArgs e)
         {
             if (sender.GetType() == typeof(ucVertex))
             {
@@ -325,7 +327,7 @@ namespace MecaSim
             }
         }
 
-        private void OnMouseLeaveMapObject(object sender, MouseEventArgs e)
+        private void OnMouseLeaveMapObject(object sender, MouseButtonEventArgs e)
         {
             if (sender.GetType() == typeof(ucVertex))
             {

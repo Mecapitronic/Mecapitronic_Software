@@ -108,12 +108,12 @@ namespace MecaSim.UserControls
             }
         }
 
-        private void myCircle_MouseEnter(object sender, MouseEventArgs e)
+        private void myCircle_MouseEnter(object sender, MouseButtonEventArgs e)
         {
             ucCircle.IDhover = id;
         }
 
-        private void myCircle_MouseLeave(object sender, MouseEventArgs e)
+        private void myCircle_MouseLeave(object sender, MouseButtonEventArgs e)
         {
             ucCircle.IDhover = -1;
         }

@@ -101,12 +101,12 @@ namespace MecaSim.UserControls
             }
         }
 
-        private void myVertex_MouseEnter(object sender, MouseEventArgs e)
+        private void myVertex_MouseEnter(object sender, MouseButtonEventArgs e)
         {
             ucVertex.IDhover = id;
         }
 
-        private void myVertex_MouseLeave(object sender, MouseEventArgs e)
+        private void myVertex_MouseLeave(object sender, MouseButtonEventArgs e)
         {
             ucVertex.IDhover = -1;
         }
