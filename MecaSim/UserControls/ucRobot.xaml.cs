@@ -109,7 +109,6 @@ namespace MecaSim.UserControls
             set
             {
                 _radius = value;
-                
                 OnPropertyChanged("RadiusPixel");
                 OnPropertyChanged("Radiusmm");
                 if (MoveEvent != null) MoveEvent(this, null);
@@ -147,10 +146,17 @@ namespace MecaSim.UserControls
                 OnPropertyChanged("Lidar");
             }
         }
+        private const double LIDAR_MM_MIN = 20;
+        private const double LIDAR_MM_MAX = 1500;
         public void SetLidarRadius(int index, double value)
         {
-            lidarList[index].Radius = value;
-            OnPropertyChanged("Lidar");
+            if (value != lidarList[index].Radius)
+            {
+                if (value > LIDAR_MM_MAX) value = LIDAR_MM_MAX;
+                if (value < LIDAR_MM_MIN) value = LIDAR_MM_MIN;
+                lidarList[index].Radius = value;
+                OnPropertyChanged("Lidar");                
+            }
         }
         #endregion
 

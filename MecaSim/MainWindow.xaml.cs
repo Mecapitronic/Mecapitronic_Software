@@ -202,8 +202,11 @@ namespace MecaSim
         ucSegment[] adjacencySegmentList = new ucSegment[32];
         private void VisiGraph_Checked(object sender, RoutedEventArgs e)
         {
-            FirmwareRobot.InitMap();
-            FirmwareRobot.UpdatePassability();
+            if (!FwInterface.threadIsRunning)
+            {
+                FirmwareRobot.InitMap();
+                FirmwareRobot.UpdatePassability();
+            }
 
             int i = 0;
             foreach (var vertex in vertexList)
@@ -225,9 +228,10 @@ namespace MecaSim
             i = 0;
             foreach (var circle in circleList)
             {
-                circle.Xmm = FirmwareRobot.GetCircle(i).p.x;
-                circle.Ymm = FirmwareRobot.GetCircle(i).p.y;
-                circle.Radius = FirmwareRobot.GetCircle(i).r;
+                FirmwareRobot.t_circle circleR = FirmwareRobot.GetCircle(i);
+                circle.Radius = circleR.r; 
+                circle.Xmm = circleR.p.x;
+                circle.Ymm = circleR.p.y;
                 i++;
                 if (circle.Xmm > 0 && circle.Ymm > 0 && circle.Radius > 0)
                 {
@@ -539,6 +543,15 @@ namespace MecaSim
                         if ((angle - delta_angle) < Robot.Lidar[i].AngleDeg + 22.5 && (angle + delta_angle) > Robot.Lidar[i].AngleDeg - 22.5)
                         {
                             Robot.SetLidarRadius(i, dist);
+                            string toSend="";
+                            toSend += (byte)(0xF0 + i);
+                            toSend += (byte)(dist/10);
+                            StringBuilder txMessage = new StringBuilder(toSend);
+                            FirmwareRobot.SendUART2(txMessage);
+                        }
+                        else 
+                        {
+                            Robot.SetLidarRadius(i, 0);
                         }
                     }
                 }

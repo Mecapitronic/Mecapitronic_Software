@@ -35,7 +35,7 @@ namespace MecaSim.UserControls
         public ucCircle()
         {
             InitializeComponent();
-            DataContext = this;
+            myCircle.DataContext = this;
         }
 
         //Déclaration variables pour databinding
@@ -110,12 +110,12 @@ namespace MecaSim.UserControls
 
         private void myCircle_MouseEnter(object sender, MouseEventArgs e)
         {
-            IDhover = id;
+            ucCircle.IDhover = id;
         }
 
         private void myCircle_MouseLeave(object sender, MouseEventArgs e)
         {
-            IDhover = -1;
+            ucCircle.IDhover = -1;
         }
     }
 }
