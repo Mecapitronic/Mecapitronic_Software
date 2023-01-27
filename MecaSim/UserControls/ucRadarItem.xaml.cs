@@ -25,18 +25,6 @@ namespace MecaSim.UserControls
             DataContext = this;
         }
 
-        /*public double Distance
-        {
-            get { return arcII.Radius; }
-            set
-            {
-                //polygon.Width = value + 50;
-                //polygon.Margin = new Thickness(50, 0, -value + 50, 0);
-                arcII.Radius = value;
-                OnPropertyChanged("Distance");
-            }
-        }*/
-
         public static readonly DependencyProperty DistanceProperty =
             DependencyProperty.Register("Distance", typeof(double), typeof(ucRadarItem));
         public double Distance
@@ -63,7 +51,6 @@ namespace MecaSim.UserControls
             get { return arcII.SweepAngle; }
             set
             {
-                arcII.SweepAngle = value;
                 arcII.StartAngle = -value / 2;
                 OnPropertyChanged("SweepAngle");
             }

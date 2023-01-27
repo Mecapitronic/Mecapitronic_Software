@@ -24,9 +24,9 @@ namespace MecaSim.UserControls
 
         public ucRobot()
         {
-            for (int i = -3; i < 5; i++)
+            for (int i = 0; i < 10; i++)
             {
-                Lidar.Add(new PolarPoint(50, i * 45));
+                Lidar.Add(new PolarPoint(50, i * 36));
             }
             InitializeComponent();
             //Déclaration du DataContext

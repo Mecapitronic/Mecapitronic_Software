@@ -229,7 +229,7 @@ namespace MecaSim
             foreach (var circle in circleList)
             {
                 FirmwareRobot.t_circle circleR = FirmwareRobot.GetCircle(i);
-                circle.Radius = circleR.r; 
+                circle.Radius = circleR.r;
                 circle.Xmm = circleR.p.x;
                 circle.Ymm = circleR.p.y;
                 i++;
@@ -529,8 +529,8 @@ namespace MecaSim
                 angle = Math.Atan2(Robot_2.Ymm - Robot.Ymm, Robot_2.Xmm - Robot.Xmm) * 180 / Math.PI - Robot.Angle;
 
 
-                while (angle > 180) angle -= 360;
-                while (angle < -180) angle += 360;
+                while (angle > 360) angle -= 360;
+                while (angle < 0) angle += 360;
 
 
                 Angle_Robots.Valeur = angle;
@@ -540,18 +540,22 @@ namespace MecaSim
                 {
                     for (int i = 0; i < Robot.Lidar.Count; i++)
                     {
-                        if ((angle - delta_angle) < Robot.Lidar[i].AngleDeg + 22.5 && (angle + delta_angle) > Robot.Lidar[i].AngleDeg - 22.5)
+                        if (Robot.Lidar[i].Radius != dist)
                         {
-                            Robot.SetLidarRadius(i, dist);
-                            string toSend="";
-                            toSend += (byte)(0xF0 + i);
-                            toSend += (byte)(dist/10);
-                            StringBuilder txMessage = new StringBuilder(toSend);
-                            FirmwareRobot.SendUART2(txMessage);
-                        }
-                        else 
-                        {
-                            Robot.SetLidarRadius(i, 0);
+                            if ((angle - delta_angle) < Robot.Lidar[i].AngleDeg + 20 && (angle + delta_angle) > Robot.Lidar[i].AngleDeg - 20)
+                            {
+                                Robot.SetLidarRadius(i, dist);
+                                string toSend = "";
+                                toSend += (byte)(0xF0 + i);
+                                toSend += (byte)(dist / 10);
+                                StringBuilder txMessage = new StringBuilder(toSend);
+                                if (FwInterface.threadIsRunning)
+                                    FirmwareRobot.SendUART2(txMessage);
+                            }
+                            else
+                            {
+                                Robot.SetLidarRadius(i, 0);
+                            }
                         }
                     }
                 }
