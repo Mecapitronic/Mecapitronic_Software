@@ -139,7 +139,7 @@
                             <my:ucMapObject x:Name="Robot_2" HeightMM="200" WidthMM="200" MoveEvent="Robot_MoveEvent" Xmm="1775" Ymm="225" Angle="180" Background="Red"/>
                         </Canvas>
                     </ScrollViewer>
-                    <my:ucFirmwareInterface x:Name="FwInterface" Margin="3,0,3,0" MyEvent="FwInterface_Event"/>
+                    <my:ucFirmwareInterface x:Name="FwInterface" Margin="3,0,3,0" UARTEvent="FwInterface_UARTEvent" UIEvent="FwInterface_UIEvent"/>
                 </StackPanel>
                 <Grid>
                     <Label x:Name="textLogStart" Content="Start" VerticalAlignment="Center" HorizontalAlignment="Left"/>

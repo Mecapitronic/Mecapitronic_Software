@@ -54,8 +54,8 @@ namespace MecaSim.UserControls
             set { id = value; text.Text = value.ToString(); OnPropertyChanged("ID"); }
         }
 
-        private int _x = 0;
-        public int Xpixel
+        private double _x = 0;
+        public double Xpixel
         {
             get { return _x; }
             set
@@ -66,18 +66,18 @@ namespace MecaSim.UserControls
                 OnPropertyChanged("Xmm");
             }
         }
-        public int Xmm
+        public double Xmm
         {
-            get { return (Xpixel + (int)this.Width / 2) * 3000 / MapPixelHeight; }
+            get { return (Xpixel + (double)this.Width / 2) * 3000 / MapPixelHeight; }
             set
             {
-                Xpixel = value * MapPixelHeight / 3000 - (int)this.Width / 2;
+                Xpixel = value * MapPixelHeight / 3000 - (double)this.Width / 2;
                 OnPropertyChanged("Xmm");
             }
         }
 
-        private int _y = 0;
-        public int Ypixel
+        private double _y = 0;
+        public double Ypixel
         {
             get { return _y; }
             set
@@ -88,12 +88,12 @@ namespace MecaSim.UserControls
                 OnPropertyChanged("Ymm");
             }
         }
-        public int Ymm
+        public double Ymm
         {
-            get { return (MapPixelHeight - Ypixel - (int)this.Width / 2) * 3000 / MapPixelHeight; }
+            get { return (MapPixelHeight - Ypixel - (double)this.Width / 2) * 3000 / MapPixelHeight; }
             set
             {
-                Ypixel = MapPixelHeight - ((value * MapPixelHeight / 3000) + (int)this.Width / 2);
+                Ypixel = MapPixelHeight - ((value * MapPixelHeight / 3000) + (double)this.Width / 2);
                 OnPropertyChanged("Ymm");
             }
         }

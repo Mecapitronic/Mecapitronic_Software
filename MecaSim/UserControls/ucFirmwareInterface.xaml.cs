@@ -25,7 +25,8 @@ namespace MecaSim.UserControls
 
         #region Event Handler
         public delegate void MyEventHandler(object sender, MyEventArgs e);
-        public event MyEventHandler MyEvent;
+        public event MyEventHandler UARTEvent;
+        public event MyEventHandler UIEvent;
         #endregion
 
         public ucFirmwareInterface()
@@ -45,7 +46,7 @@ namespace MecaSim.UserControls
 
         private string[] messageUart = new string[100];
         private int indexLecture = 0;
-        MyEventArgs args = new MyEventArgs("UARTSimulation", "");
+        MyEventArgs argsUART = new MyEventArgs("UART_Simulation", "");
         private void TimerUART_Tick(object sender, EventArgs e)
         {
             if (threadIsRunning)
@@ -60,10 +61,10 @@ namespace MecaSim.UserControls
                     //Application.Current.Dispatcher.Invoke(new Action(() => { tbRX.Clear(); tbRX.AppendText(message.ToString()); }));
                     tbRX.Clear(); tbRX.AppendText(message.ToString());
                     // Update the event args
-                    args.Data = message.ToString();
+                    argsUART.Data = message.ToString();
 
                     // raise the event with the arguments
-                    MyEvent(this, args);
+                    UARTEvent(this, argsUART);
                 };
             }
             else
@@ -73,6 +74,7 @@ namespace MecaSim.UserControls
 
         }
 
+        MyEventArgs argsUI = new MyEventArgs("UI_Simulation", "");
         void timerUI_Tick(object sender, EventArgs e)
         {
             if (threadIsRunning)
@@ -102,6 +104,9 @@ namespace MecaSim.UserControls
                 int time = FirmwareRobot.GetTime();
 
                 lblCurrentTime.Content = string.Format("Current Time : {0} {1} ms", (int)(time / 1000), (time - ((int)(time / 1000)) * 1000));
+
+                // raise the event with the arguments
+                UIEvent(this, argsUI);
             }
         }
 
@@ -220,10 +225,10 @@ namespace MecaSim.UserControls
             toSend = toSend.Replace("\r", "");
 
             // Update the event args
-            args.Data = toSend;
+            argsUART.Data = toSend;
 
             // raise the event with the arguments
-            MyEvent(this, args);
+            UARTEvent(this, argsUART);
         }
 
         private void btRxClear_Click(object sender, RoutedEventArgs e)

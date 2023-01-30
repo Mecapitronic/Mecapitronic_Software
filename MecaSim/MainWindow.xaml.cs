@@ -110,9 +110,13 @@ namespace MecaSim
             FormatDataReceived(e.Data);
         }
 
-        private void FwInterface_Event(object sender, MyEventArgs e)
+        private void FwInterface_UARTEvent(object sender, MyEventArgs e)
         {
             FormatDataReceived(e.Data);
+        }
+
+        private void FwInterface_UIEvent(object sender, MyEventArgs e)
+        {
         }
 
         private char separator_line = '\n';
