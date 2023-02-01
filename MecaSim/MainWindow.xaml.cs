@@ -551,12 +551,9 @@ namespace MecaSim
                             if ((angle - delta_angle) < Robot.Lidar[i].AngleDeg + 20 && (angle + delta_angle) > Robot.Lidar[i].AngleDeg - 20)
                             {
                                 Robot.SetLidarRadius(i, dist);
-                                string toSend = "";
-                                toSend += (byte)(0xF0 + i);
-                                toSend += (byte)(dist / 10);
-                                StringBuilder txMessage = new StringBuilder(toSend);
+                                byte[] toSend = new byte[2] { (byte)(0xF0 + i), (byte)(dist / 10) };
                                 if (FwInterface.threadIsRunning)
-                                    FirmwareRobot.SendUART2(txMessage);
+                                    FirmwareRobot.SendUART2(toSend, toSend.Length);
                             }
                             else
                             {
