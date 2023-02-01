@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:MecaSim.UserControls"
+             xmlns:c="clr-namespace:CalcBinding;assembly=CalcBinding"
              mc:Ignorable="d"
              d:DesignHeight="100" d:DesignWidth="100"
              Height="auto" Width="auto">
@@ -12,7 +13,7 @@
             <TransformGroup>
                 <ScaleTransform/>
                 <SkewTransform/>
-                <RotateTransform x:Name="rot" Angle="0"/>
+                <RotateTransform x:Name="rot" Angle="{c:Binding -Angle}"/>
                 <TranslateTransform/>
             </TransformGroup>
         </Grid.RenderTransform>
@@ -21,8 +22,8 @@
         <local:ArcII x:Name="arcII"
                  CenterX="{Binding ElementName=myRadarItem, Path=ActualHeight, Converter={StaticResource DivideBy2}}"
                  CenterY="{Binding ElementName=myRadarItem, Path=ActualWidth, Converter={StaticResource DivideBy2}}"
-                 StartAngle="-18"
-                 SweepAngle="36"
+                 StartAngle="-10"
+                 SweepAngle="20"
                  Radius="{Binding Distance,FallbackValue=50, Converter={StaticResource PixelToMM}}"
                  Stroke="Red"
                  StrokeThickness="2"
