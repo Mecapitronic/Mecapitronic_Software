@@ -85,6 +85,14 @@ namespace MecaSim
                 adjacencySegmentList[i].X1mm = adjacencySegmentList[i].Y1mm = adjacencySegmentList[i].X2mm = adjacencySegmentList[i].Y2mm = 0;
                 adjacencySegmentList[i].Visibility = Visibility.Collapsed;
             }
+            for (int i = 0; i < obstacleList.Length; i++)
+            {
+                obstacleList[i] = new ucCircle();
+                obstacleList[i].ID = i;
+                Map.Children.Add(obstacleList[i]);
+                obstacleList[i].MapPixelHeight = (int)Map.Height;
+                obstacleList[i].Visibility = Visibility.Collapsed;
+            }
         }
 
         private void Map_MouseMove(object sender, MouseEventArgs e)
@@ -117,6 +125,66 @@ namespace MecaSim
 
         private void FwInterface_UIEvent(object sender, MyEventArgs e)
         {
+            int i = 0;
+            foreach (var vertex in vertexList)
+            {
+                FirmwareRobot.t_vertex vertexR = FirmwareRobot.GetVertex(i);
+                vertex.Xmm = vertexR.point.x;
+                vertex.Ymm = vertexR.point.y;
+                vertex.UpdateAdjacency(vertexR.adjacency);
+                i++;
+            }
+            i = 0;
+            vertexList[0].Xmm = Robot.Xmm;
+            vertexList[0].Ymm = Robot.Ymm;
+            foreach (var segment in adjacencySegmentList)
+            {
+                if (vertexList[0].IsAdjacentTo(i))
+                {
+                    segment.X1mm = vertexList[0].Xmm;
+                    segment.Y1mm = vertexList[0].Ymm;
+                    segment.X2mm = vertexList[i].Xmm;
+                    segment.Y2mm = vertexList[i].Ymm;
+                    segment.Visibility = Visibility.Visible;
+                }
+                else
+                {
+                    segment.Visibility = Visibility.Collapsed;
+                }
+                i++;
+            }
+
+            if (Robot != null && Robot_2 != null)
+            {
+                if (LidarForcing.IsChecked == true)
+                {
+                    double dist = Math.Sqrt((Robot_2.Xmm - Robot.Xmm) * (Robot_2.Xmm - Robot.Xmm) + (Robot_2.Ymm - Robot.Ymm) * (Robot_2.Ymm - Robot.Ymm));
+
+                    double angle;
+                    angle = Math.Atan2(Robot_2.Ymm - Robot.Ymm, Robot_2.Xmm - Robot.Xmm) * 180 / Math.PI - Robot.Angle;
+
+
+                    while (angle > 360) angle -= 360;
+                    while (angle < 0) angle += 360;
+
+                    double delta_angle = Math.Atan2(80 / 2, dist) * 180 / Math.PI; //rayon du mat de balise
+
+                    for (int j = 0; j < Robot.Lidar.Count; j++)
+                    {
+                        if (Robot.Lidar[j].Radius != dist)
+                        {
+                            if ((angle - delta_angle) < Robot.Lidar[j].AngleDeg + 20 && (angle + delta_angle) > Robot.Lidar[j].AngleDeg - 20)
+                            {
+                                Robot.SetLidarRadius(j, dist);
+                            }
+                            else
+                            {
+                                Robot.SetLidarRadius(j, 0);
+                            }
+                        }
+                    }
+                }
+            }
         }
 
         private char separator_line = '\n';
@@ -174,7 +242,7 @@ namespace MecaSim
                             {
                                 Application.Current.Dispatcher.Invoke(new Action(() => { Robot.Angle = var_out; }));
                             }
-                        }
+                        }/*
                         if (dataSplited.Length > 3 && dataSplited[3] != "")
                         {
                             var startX = dataSplited[3];
@@ -190,7 +258,7 @@ namespace MecaSim
                         if (dataSplited.Length > 6 && dataSplited[6] != "")
                         {
                             var endY = dataSplited[6];
-                        }
+                        }*/
                     }
                 }
             }
@@ -206,6 +274,8 @@ namespace MecaSim
         ucCircle[] circleList = new ucCircle[24];
         ucSegment[] segmentList = new ucSegment[4];
         ucSegment[] adjacencySegmentList = new ucSegment[32];
+        ucCircle[] obstacleList = new ucCircle[10];
+
         private void VisiGraph_Checked(object sender, RoutedEventArgs e)
         {
             if (!FwInterface.threadIsRunning)
@@ -280,6 +350,14 @@ namespace MecaSim
             foreach (var segment in segmentList)
             {
                 segment.Visibility = Visibility.Collapsed;
+            }
+            foreach (var adjacency in adjacencySegmentList)
+            {
+                adjacency.Visibility = Visibility.Collapsed;
+            }
+            foreach (var obstacle in obstacleList)
+            {
+                obstacle.Visibility = Visibility.Collapsed;
             }
         }
 
@@ -541,30 +619,6 @@ namespace MecaSim
 
                 Angle_Robots.Valeur = angle;
 
-                double delta_angle = Math.Atan2(80 / 2, dist) * 180 / Math.PI; //rayon du mat de balise
-                if (LidarForcing.IsChecked == true)
-                {
-                    for (int i = 0; i < Robot.Lidar.Count; i++)
-                    {
-                        if (Robot.Lidar[i].Radius != dist)
-                        {
-                            if ((angle - delta_angle) < Robot.Lidar[i].AngleDeg + 20 && (angle + delta_angle) > Robot.Lidar[i].AngleDeg - 20)
-                            {
-                                Robot.SetLidarRadius(i, dist);
-                                string toSend = "";
-                                toSend += (byte)(0xF0 + i);
-                                toSend += (byte)(dist / 10);
-                                StringBuilder txMessage = new StringBuilder(toSend);
-                                if (FwInterface.threadIsRunning)
-                                    FirmwareRobot.SendUART2(txMessage);
-                            }
-                            else
-                            {
-                                Robot.SetLidarRadius(i, 0);
-                            }
-                        }
-                    }
-                }
             }
             else
             {
