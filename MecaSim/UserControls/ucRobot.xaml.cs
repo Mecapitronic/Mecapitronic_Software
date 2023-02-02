@@ -26,7 +26,7 @@ namespace MecaSim.UserControls
         {
             for (int i = 0; i < 10; i++)
             {
-                Lidar.Add(new PolarPoint(50, i * 36));
+                Lidar.Add(new PolarPoint(50, i * 20 - 90));
             }
             InitializeComponent();
             //Déclaration du DataContext
@@ -155,7 +155,7 @@ namespace MecaSim.UserControls
                 if (value > LIDAR_MM_MAX) value = LIDAR_MM_MAX;
                 if (value < LIDAR_MM_MIN) value = LIDAR_MM_MIN;
                 lidarList[index].Radius = value;
-                OnPropertyChanged("Lidar");                
+                OnPropertyChanged("Lidar");
             }
         }
         #endregion

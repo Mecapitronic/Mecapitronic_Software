@@ -33,19 +33,13 @@ namespace MecaSim.UserControls
             set { SetValue(DistanceProperty, value); }
         }
 
+        public static readonly DependencyProperty AngleProperty =
+            DependencyProperty.Register("Angle", typeof(double), typeof(ucRadarItem));
         public double Angle
         {
-            get { return -rot.Angle; }
-            set
-            {
-                double angle = value;
-                while (angle > 180) angle -= 360;
-                while (angle < -180) angle += 360;
-                rot.Angle = -angle;
-                OnPropertyChanged("Angle");
-            }
+            get { return (double)GetValue(AngleProperty); }
+            set { SetValue(AngleProperty, value); }
         }
-
         public double SweepAngle
         {
             get { return arcII.SweepAngle; }
