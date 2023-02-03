@@ -136,7 +136,7 @@
                                 <ImageBrush ImageSource="{StaticResource MapImg}" Stretch="Uniform"/>
                             </Canvas.Background>
                             <my:ucRobot x:Name="Robot" Radiusmm="130" IsLidarVisible="Visible" MoveEvent="Robot_MoveEvent" Xmm="225" Ymm="225" Angle="0"/>
-                            <my:ucMapObject x:Name="Robot_2" HeightMM="200" WidthMM="200" MoveEvent="Robot_MoveEvent" Xmm="1775" Ymm="225" Angle="180" Background="Red"/>
+                            <my:ucMapObject x:Name="Robot_2" HeightMM="200" WidthMM="200" MoveEvent="Robot_MoveEvent" Xmm="1775" Ymm="225" Angle="180" Background="Red" Opacity="0.5"/>
                         </Canvas>
                     </ScrollViewer>
                     <my:ucFirmwareInterface x:Name="FwInterface" Margin="3,0,3,0" UARTEvent="FwInterface_UARTEvent" UIEvent="FwInterface_UIEvent"/>
