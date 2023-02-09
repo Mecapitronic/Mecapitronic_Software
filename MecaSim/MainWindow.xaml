@@ -7,163 +7,127 @@
         xmlns:classes="clr-namespace:MecaSim.Classes"
         xmlns:my="clr-namespace:MecaSim.UserControls"             
         mc:Ignorable="d"
-        Title="MecaSim" MinWidth="1200" Width="auto" MinHeight="1050" Height="auto" Closing="Window_Closing" WindowStartupLocation="CenterScreen">
+        Title="MecaSim" MinWidth="1200" Width="auto" MinHeight="1000" Height="auto" Closing="Window_Closing" WindowStartupLocation="CenterScreen">
 
-    <TabControl TabStripPlacement="Left">
-        <TabControl.Resources>
-            <Style TargetType="{x:Type TabItem}">
-                <Setter Property="HeaderTemplate">
-                    <Setter.Value>
-                        <DataTemplate>
-                            <ContentPresenter Content="{TemplateBinding Content}">
-                                <ContentPresenter.LayoutTransform>
-                                    <RotateTransform Angle="-90" />
-                                </ContentPresenter.LayoutTransform>
-                            </ContentPresenter>
-                        </DataTemplate>
-                    </Setter.Value>
-                </Setter>
-                <Setter Property="Padding" Value="3,15,3,15" />
-            </Style>
-        </TabControl.Resources>
-        <TabItem Name="Vue" HorizontalContentAlignment="Left" VerticalContentAlignment="Top">
-            <TabItem.Header>
-                <TextBlock Text="Vue principale" HorizontalAlignment="Center" VerticalAlignment="Center" />
-            </TabItem.Header>
-            <StackPanel Orientation="Vertical">
-                <StackPanel Orientation="Horizontal">
-                    <my:ucSerialCom x:Name="SerialCom" Margin="3,0,3,0" MyEvent="SerialCom_MyEvent"/>
-                    <StackPanel x:Name="DataRobot" Orientation="Vertical" Margin="3,0,3,0">
-                        <my:ucParam x:Name="X_Robot" Valeur="{Binding Xmm, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Robot" TxtAvantTop="False"/>
-                        <my:ucParam x:Name="Y_Robot" Valeur="{Binding Ymm, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot" TxtAvantTop="False"/>
-                        <my:ucParam x:Name="A_Robot" Valeur="{Binding Angle, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  TxtApres="deg" TxtAvant="Angle" TxtAvantTop="False"/>
-                        <TextBox x:Name="textBox_Mouse" Text="Map Mouse&#x0a;X:&#x0a;Y:" MinLines="3" MaxLines="3"/>
-                        <my:ucParam x:Name="Dist_Robots" Valeur="0" TxtApres="mm" TxtAvant="Dist Robots" TxtAvantTop="False" IsEnabled="False"/>
-                        <my:ucParam x:Name="Angle_Robots" Valeur="0"  TxtApres="deg" TxtAvant="Angle Robots" TxtAvantTop="False" IsEnabled="False"/>
-                        <my:ucParam x:Name="X_Robot_2" Valeur="{Binding Xmm, ElementName=Robot_2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Robot 2" TxtAvantTop="False"/>
-                        <my:ucParam x:Name="Y_Robot_2" Valeur="{Binding Ymm, ElementName=Robot_2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot 2" TxtAvantTop="False"/>
-                        <my:ucParam x:Name="A_Robot_2" Valeur="{Binding Angle, ElementName=Robot_2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  TxtApres="deg" TxtAvant="Angle 2" TxtAvantTop="False"/>
+    <StackPanel Orientation="Vertical">
+        <StackPanel Orientation="Horizontal">
+            <my:ucSerialCom x:Name="SerialCom" Margin="0" MyEvent="SerialCom_MyEvent"/>
+            <StackPanel x:Name="DataRobot" Orientation="Vertical" Margin="0">
+                <my:ucParam x:Name="X_Robot" Valeur="{Binding Xmm, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Robot" TxtAvantTop="False"/>
+                <my:ucParam x:Name="Y_Robot" Valeur="{Binding Ymm, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot" TxtAvantTop="False"/>
+                <my:ucParam x:Name="A_Robot" Valeur="{Binding Angle, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  TxtApres="deg" TxtAvant="Angle" TxtAvantTop="False"/>
+                <TextBox x:Name="textBox_Mouse" Text="Map Mouse&#x0a;X:&#x0a;Y:" MinLines="3" MaxLines="3"/>
+                <my:ucParam x:Name="Dist_Robots" Valeur="0" TxtApres="mm" TxtAvant="Dist Robots" TxtAvantTop="False" IsEnabled="False"/>
+                <my:ucParam x:Name="Angle_Robots" Valeur="0"  TxtApres="deg" TxtAvant="Angle Robots" TxtAvantTop="False" IsEnabled="False"/>
+                <my:ucParam x:Name="X_Robot_2" Valeur="{Binding Xmm, ElementName=Robot_2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Robot 2" TxtAvantTop="False"/>
+                <my:ucParam x:Name="Y_Robot_2" Valeur="{Binding Ymm, ElementName=Robot_2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot 2" TxtAvantTop="False"/>
+                <my:ucParam x:Name="A_Robot_2" Valeur="{Binding Angle, ElementName=Robot_2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  TxtApres="deg" TxtAvant="Angle 2" TxtAvantTop="False"/>
 
-                        <Separator Margin="10"/>
-                        <ToggleButton x:Name="LidarForcing" Content="Force Lidar" IsChecked="False"
+                <Separator Margin="10"/>
+                <ToggleButton x:Name="LidarForcing" Content="Force Lidar" IsChecked="False"
                           Checked="LidarForcing_Checked" Unchecked="LidarForcing_Unchecked"
                           Style="{StaticResource ToggleButtonStyle}"/>
-                        <Expander Header="Lidar Forcing" IsExpanded="False">
-                            <StackPanel x:Name="spLidarForcing" IsEnabled="False">
-                                <my:ucParam Valeur="{Binding Lidar[0].Radius, ElementName=Robot}"
+                <Expander Header="Lidar Forcing" IsExpanded="False">
+                    <StackPanel x:Name="spLidarForcing" IsEnabled="False">
+                        <my:ucParam Valeur="{Binding Lidar[0].Radius, ElementName=Robot}"
                                         TxtApres="mm" TxtAvant="Lidar -135°" TxtAvantTop="False"/>
-                                <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
+                        <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
                                     Value="{Binding Lidar[0].Radius, ElementName=Robot}"/>
-                                <my:ucParam Valeur="{Binding Lidar[1].Radius, ElementName=Robot}"
+                        <my:ucParam Valeur="{Binding Lidar[1].Radius, ElementName=Robot}"
                                         TxtApres="mm" TxtAvant="Lidar  -90°" TxtAvantTop="False"/>
-                                <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
+                        <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
                                     Value="{Binding Lidar[1].Radius, ElementName=Robot}"/>
-                                <my:ucParam Valeur="{Binding Lidar[2].Radius, ElementName=Robot}"
+                        <my:ucParam Valeur="{Binding Lidar[2].Radius, ElementName=Robot}"
                                         TxtApres="mm" TxtAvant="Lidar  -45°" TxtAvantTop="False"/>
-                                <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
+                        <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
                                     Value="{Binding Lidar[2].Radius, ElementName=Robot}"/>
-                                <my:ucParam Valeur="{Binding Lidar[3].Radius, ElementName=Robot}"
+                        <my:ucParam Valeur="{Binding Lidar[3].Radius, ElementName=Robot}"
                                         TxtApres="mm" TxtAvant="Lidar    0°" TxtAvantTop="False"/>
-                                <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
+                        <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
                                     Value="{Binding Lidar[3].Radius, ElementName=Robot}"/>
-                                <my:ucParam Valeur="{Binding Lidar[4].Radius, ElementName=Robot}"
+                        <my:ucParam Valeur="{Binding Lidar[4].Radius, ElementName=Robot}"
                                         TxtApres="mm" TxtAvant="Lidar   45°" TxtAvantTop="False"/>
-                                <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
+                        <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
                                     Value="{Binding Lidar[4].Radius, ElementName=Robot}"/>
-                                <my:ucParam Valeur="{Binding Lidar[5].Radius, ElementName=Robot}"
+                        <my:ucParam Valeur="{Binding Lidar[5].Radius, ElementName=Robot}"
                                         TxtApres="mm" TxtAvant="Lidar   90°" TxtAvantTop="False"/>
-                                <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
+                        <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
                                     Value="{Binding Lidar[5].Radius, ElementName=Robot}"/>
-                                <my:ucParam Valeur="{Binding Lidar[6].Radius, ElementName=Robot}"
+                        <my:ucParam Valeur="{Binding Lidar[6].Radius, ElementName=Robot}"
                                         TxtApres="mm" TxtAvant="Lidar  135°" TxtAvantTop="False"/>
-                                <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
+                        <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
                                     Value="{Binding Lidar[6].Radius, ElementName=Robot}"/>
-                                <my:ucParam Valeur="{Binding Lidar[7].Radius, ElementName=Robot}"
+                        <my:ucParam Valeur="{Binding Lidar[7].Radius, ElementName=Robot}"
                                         TxtApres="mm" TxtAvant="Lidar 180°" TxtAvantTop="False"/>
-                                <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
+                        <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
                                     Value="{Binding Lidar[7].Radius, ElementName=Robot}"/>
-                            </StackPanel>
-                        </Expander>
-                        <ToggleButton x:Name="VisiGraph" Content="VisiGraph" IsChecked="False"
+                    </StackPanel>
+                </Expander>
+                <ToggleButton x:Name="VisiGraph" Content="VisiGraph" IsChecked="False"
                                 Checked="VisiGraph_Checked" Unchecked="VisiGraph_Unchecked"
                                 Style="{StaticResource ToggleButtonStyle}"/>
-                        <Label x:Name="test" Content="Label"/>
+                <Label x:Name="test" Content="Label"/>
 
-                        <Separator Margin="10"/>
+                <Separator Margin="10"/>
 
-                        <Button x:Name="btOpenLog" Click="btOpenLog_Click" Margin="0,3,0,0">
-                            <StackPanel Orientation="Horizontal" >
-                                <Image Source="{StaticResource Folder}" Width="20" Height="20" Stretch="Uniform"/>
-                                <Label Content="Open File"/>
-                            </StackPanel>
-                        </Button>
-                        <Button x:Name="btDeleteLog" Click="btDeleteLog_Click" Margin="0,3,0,0">
-                            <StackPanel Orientation="Horizontal">
-                                <Image Source="{StaticResource Trashbin}" Width="20" Height="20" Stretch="Uniform"/>
-                                <Label Content="Delete All Files"/>
-                            </StackPanel>
-                        </Button>
-                        <Button x:Name="btRecordLog" Click="btRecordLog_Click" Margin="0,3,0,0">
-                            <StackPanel Orientation="Horizontal">
-                                <Image Source="{StaticResource Record}" Width="20" Height="20" Stretch="Uniform"/>
-                                <Label x:Name="lblRecordLog"  Content="Record"/>
-                            </StackPanel>
-                        </Button>
-                        <Button x:Name="btStartLog" Click="btStartLog_Click" Margin="0,3,0,0" IsEnabled="False">
-                            <StackPanel Orientation="Horizontal">
-                                <Image Source="{StaticResource Start}" Width="20" Height="20" Stretch="Uniform"/>
-                                <Label Content="Start"/>
-                            </StackPanel>
-                        </Button>
-                        <Button x:Name="btStopLog" Click="btStopLog_Click" Margin="0,3,0,0" IsEnabled="False">
-                            <StackPanel Orientation="Horizontal">
-                                <Image Source="{StaticResource Stop}" Width="20" Height="20" Stretch="Uniform"/>
-                                <Label Content="Stop"/>
-                            </StackPanel>
-                        </Button>
-
+                <Button x:Name="btOpenLog" Click="btOpenLog_Click" Margin="0,3,0,0">
+                    <StackPanel Orientation="Horizontal" >
+                        <Image Source="{StaticResource Folder}" Width="20" Height="20" Stretch="Uniform"/>
+                        <Label Content="Open File"/>
                     </StackPanel>
-                    <ScrollViewer x:Name="MainScrollViewer"
+                </Button>
+                <Button x:Name="btDeleteLog" Click="btDeleteLog_Click" Margin="0,3,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="{StaticResource Trashbin}" Width="20" Height="20" Stretch="Uniform"/>
+                        <Label Content="Delete All Files"/>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="btRecordLog" Click="btRecordLog_Click" Margin="0,3,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="{StaticResource Record}" Width="20" Height="20" Stretch="Uniform"/>
+                        <Label x:Name="lblRecordLog"  Content="Record"/>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="btStartLog" Click="btStartLog_Click" Margin="0,3,0,0" IsEnabled="False">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="{StaticResource Start}" Width="20" Height="20" Stretch="Uniform"/>
+                        <Label Content="Start"/>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="btStopLog" Click="btStopLog_Click" Margin="0,3,0,0" IsEnabled="False">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="{StaticResource Stop}" Width="20" Height="20" Stretch="Uniform"/>
+                        <Label Content="Stop"/>
+                    </StackPanel>
+                </Button>
+
+            </StackPanel>
+            <ScrollViewer x:Name="MainScrollViewer"
                       CanContentScroll="False"
-                      Width="625" Height="920"
+                      Width="620" Height="920"
                       VerticalScrollBarVisibility="Visible"
                       HorizontalScrollBarVisibility="Visible">
-                        <Canvas x:Name="Map" Width="600" Height="900" MouseMove="Map_MouseMove" Margin="3,0,3,0" VerticalAlignment="Top" HorizontalAlignment="Left"                                
+                <Canvas x:Name="Map" Width="600" Height="900" MouseMove="Map_MouseMove" Margin="0" VerticalAlignment="Top" HorizontalAlignment="Left"                                
                           classes:ZoomBehavior.IsEnabled="True"
                           classes:ZoomBehavior.ZoomFactor="0.3"
                           classes:ZoomBehavior.ScrollViewer="{Binding ElementName=MainScrollViewer}">
-                            <Canvas.Background>
-                                <ImageBrush ImageSource="{StaticResource MapImg}" Stretch="Uniform"/>
-                            </Canvas.Background>
-                            <my:ucRobot x:Name="Robot" Radiusmm="130" IsLidarVisible="Visible" MoveEvent="Robot_MoveEvent" Xmm="225" Ymm="225" Angle="0"/>
-                            <my:ucMapObject x:Name="Robot_2" HeightMM="200" WidthMM="200" MoveEvent="Robot_MoveEvent" Xmm="1775" Ymm="225" Angle="180" Background="Red" Opacity="0.5"/>
-                        </Canvas>
-                    </ScrollViewer>
-                    <my:ucFirmwareInterface x:Name="FwInterface" Margin="3,0,3,0" UARTEvent="FwInterface_UARTEvent" UIEvent="FwInterface_UIEvent"/>
-                </StackPanel>
-                <Grid>
-                    <Label x:Name="textLogStart" Content="Start" VerticalAlignment="Center" HorizontalAlignment="Left"/>
-                    <Label x:Name="textLog" Content="Log" VerticalAlignment="Center" HorizontalAlignment="Center"/>
-                    <Label x:Name="textLogStop" Content="Stop" VerticalAlignment="Center" HorizontalAlignment="Right"/>
-                </Grid>
-                <Slider x:Name="sliderLog" Minimum="0" Maximum="500" Interval="1" ValueChanged="sliderLog_ValueChanged"
+                    <Canvas.Background>
+                        <ImageBrush ImageSource="{StaticResource MapImg}" Stretch="Uniform"/>
+                    </Canvas.Background>
+                    <my:ucRobot x:Name="Robot" Radiusmm="130" IsLidarVisible="Visible" MoveEvent="Robot_MoveEvent" Xmm="225" Ymm="225" Angle="0"/>
+                    <my:ucMapObject x:Name="Robot_2" HeightMM="200" WidthMM="200" MoveEvent="Robot_MoveEvent" Xmm="1775" Ymm="225" Angle="180" Background="Red" Opacity="0.5"/>
+                </Canvas>
+            </ScrollViewer>
+            <my:ucFirmwareInterface x:Name="FwInterface" Margin="0" UARTEvent="FwInterface_UARTEvent" UIEvent="FwInterface_UIEvent"/>
+        </StackPanel>
+        <Grid>
+            <Label x:Name="textLogStart" Content="Start" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+            <Label x:Name="textLog" Content="Log" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            <Label x:Name="textLogStop" Content="Stop" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+        </Grid>
+        <Slider x:Name="sliderLog" Minimum="0" Maximum="500" Interval="1" ValueChanged="sliderLog_ValueChanged"
                         IsEnabled="False" AutoToolTipPlacement="TopLeft" AutoToolTipPrecision="0"/>
-            </StackPanel>
-        </TabItem>
+    </StackPanel>
 
-        <TabItem Name="Config">
-            <TabItem.Header>
-                <TextBlock Text="Config" HorizontalAlignment="Center" VerticalAlignment="Center" />
-            </TabItem.Header>
-        </TabItem>
-
-        <TabItem Name="Log">
-            <TabItem.Header>
-                <TextBlock Text="Log" HorizontalAlignment="Center" VerticalAlignment="Center" />
-            </TabItem.Header>
-            <my:ucLogReader HorizontalAlignment="Left" VerticalAlignment="Top" />
-        </TabItem>
-
-    </TabControl>
 
 </Window>

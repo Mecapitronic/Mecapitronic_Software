@@ -15,20 +15,10 @@ namespace MecaSim
     /// </summary>
     public partial class MainWindow : Window
     {
-
-        /// <summary>
-        /// Déclaration du LogManager
-        /// </summary>
-        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
-        //private Log LogRecorder;
         private DispatcherTimer timerLogRecorder;
 
         public MainWindow()
         {
-            log.Info("Info : Lancement de MecaSim");
-            log.Debug("Debug : Lancement de MecaSim");
-            log.Warn("Warn : Lancement de MecaSim");
-            log.Error("Error : Lancement de MecaSim");
             InitializeComponent();
             FwInterface.DataContext = this;
             Map.DataContext = this;
