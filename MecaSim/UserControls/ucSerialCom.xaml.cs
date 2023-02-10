@@ -127,7 +127,7 @@ namespace MecaSim.UserControls
                         first = true;
                     }
                 }
-                Application.Current.Dispatcher.Invoke(new Action(() => { tbRX.AppendText(buffer); }));
+                Application.Current.Dispatcher.Invoke(new Action(() => { if (tbRX.Text.Length > 1000) { tbRX.Clear(); } tbRX.AppendText(buffer); }));
                 // Update the event args
                 args.Data = buffer.ToString();
 
@@ -167,7 +167,7 @@ namespace MecaSim.UserControls
             if (portSerie.IsOpen)
             {
                 string send = tbTX.Text /*+ '\r'*/ + '\n';
-                byte[] bytes = Encoding.ASCII.GetBytes(send);
+                byte[] bytes = Encoding.UTF8.GetBytes(send);
                 portSerie.Write(bytes, 0, bytes.Length);
             }
         }
