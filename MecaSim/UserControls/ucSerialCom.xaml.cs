@@ -127,7 +127,7 @@ namespace MecaSim.UserControls
                         first = true;
                     }
                 }
-                Application.Current.Dispatcher.Invoke(new Action(() => { if (tbRX.Text.Length > 1000) { tbRX.Clear(); } tbRX.AppendText(buffer); }));
+                Application.Current.Dispatcher.Invoke(new Action(() => { if (tbRX.Text.Length > 500) { tbRX.Clear(); } tbRX.AppendText(buffer); }));
                 // Update the event args
                 args.Data = buffer.ToString();
 

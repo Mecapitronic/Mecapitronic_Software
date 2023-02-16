@@ -153,6 +153,13 @@ namespace MecaSim
                     }
                     i++;
                 }
+                foreach (var obstacle in obstacleList)
+                {
+                    if (obstacle.Radius == 0)
+                    {
+                        obstacle.Visibility = Visibility.Collapsed;
+                    }
+                }
 
                 if (Robot != null && Robot_2 != null)
                 {
@@ -177,8 +184,8 @@ namespace MecaSim
                                 if (FwInterface.threadIsRunning)
                                 {
                                     byte[] toSend = { 0, 0 };
-                                    toSend[0] = (byte)j;
-                                    toSend[1] = (byte)dist;
+                                    toSend[0] = (byte)(j + 240);
+                                    toSend[1] = (byte)(dist / 10);
                                     FirmwareRobot.SendUART2(toSend, 2);
                                 }
                             }
@@ -188,8 +195,8 @@ namespace MecaSim
                                 if (FwInterface.threadIsRunning)
                                 {
                                     byte[] toSend = { 0, 0 };
-                                    toSend[0] = (byte)j;
-                                    toSend[1] = (byte)20;
+                                    toSend[0] = (byte)(j + 240);
+                                    toSend[1] = (byte)(1500 / 10);
                                     FirmwareRobot.SendUART2(toSend, 2);
                                 }
                             }
@@ -267,7 +274,13 @@ namespace MecaSim
                                     {
                                         if (double.TryParse(lidarSplited[j + 2], out var_out3))
                                         {
-                                            Application.Current.Dispatcher.Invoke(new Action(() => { obstacleList[j / 3].Xmm = var_out1; obstacleList[j / 3].Ymm = var_out2; obstacleList[j / 3].Radius = var_out3; }));
+                                            Application.Current.Dispatcher.Invoke(new Action(() =>
+                                            {
+                                                obstacleList[j / 3].Xmm = (int)var_out1;
+                                                obstacleList[j / 3].Ymm = (int)var_out2;
+                                                obstacleList[j / 3].Radius = var_out3;
+                                                obstacleList[j / 3].Visibility = Visibility.Visible;
+                                            }));
                                         }
                                     }
                                 }
@@ -313,7 +326,6 @@ namespace MecaSim
             if (!FwInterface.threadIsRunning)
             {
                 FirmwareRobot.InitMap();
-                FirmwareRobot.UpdatePassability();
             }
 
             int i = 0;

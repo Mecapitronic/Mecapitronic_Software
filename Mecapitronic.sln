@@ -11,9 +11,6 @@ EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Firmware", "Mecapitronic_Firmware\Firmware.vcxproj", "{EFFF124D-65FF-4568-AEBA-82CFEFD97352}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MecaSim", "MecaSim\MecaSim.csproj", "{B6992848-5D84-4DF8-A072-1E3E0A6D06A5}"
-	ProjectSection(ProjectDependencies) = postProject
-		{EFFF124D-65FF-4568-AEBA-82CFEFD97352} = {EFFF124D-65FF-4568-AEBA-82CFEFD97352}
-	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
