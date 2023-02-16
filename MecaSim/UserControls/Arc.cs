@@ -79,6 +79,9 @@ namespace MecaSim.UserControls
         public static readonly DependencyProperty RadiusProperty =
             DependencyProperty.Register("Radius", typeof(double), typeof(ArcII), new FrameworkPropertyMetadata(10.0, FrameworkPropertyMetadataOptions.AffectsRender));
 
+        /// <summary>
+        /// Color of Arc.
+        /// </summary>
         [Category("Arc")]
         public Brush Stroke
         {
@@ -90,6 +93,9 @@ namespace MecaSim.UserControls
         public static readonly DependencyProperty StrokeProperty =
             DependencyProperty.Register("Stroke", typeof(Brush), typeof(ArcII), new FrameworkPropertyMetadata((Brush)Brushes.Black, FrameworkPropertyMetadataOptions.AffectsRender));
 
+        /// <summary>
+        /// Thickness of Arc.
+        /// </summary>
         [Category("Arc")]
         public double StrokeThickness
         {
@@ -101,6 +107,23 @@ namespace MecaSim.UserControls
         public static readonly DependencyProperty StrokeThicknessProperty =
             DependencyProperty.Register("StrokeThickness", typeof(double), typeof(ArcII), new FrameworkPropertyMetadata((double)1, FrameworkPropertyMetadataOptions.AffectsRender));
 
+        /// <summary>
+        /// Type of Arc drew :
+        /// 0 = Arc
+        /// 1 = Middle segment
+        /// 2 = Arc + Middle segment
+        /// </summary>
+        [Category("Arc")]
+        public double DrawType
+        {
+            get { return (double)GetValue(DrawTypeProperty); }
+            set { SetValue(DrawTypeProperty, value); }
+        }
+
+        // Using a DependencyProperty as the backing store for DrawType.  This enables animation, styling, binding, etc...
+        public static readonly DependencyProperty DrawTypeProperty =
+            DependencyProperty.Register("DrawType", typeof(double), typeof(ArcII), new FrameworkPropertyMetadata(10.0, FrameworkPropertyMetadataOptions.AffectsRender));
+
         protected override void OnRender(DrawingContext dc)
         {
             base.OnRender(dc);
@@ -109,21 +132,34 @@ namespace MecaSim.UserControls
 
         private void Draw(DrawingContext dc)
         {
-            Point center = new Point(CenterX,CenterY);
+            Point center = new Point(CenterX, CenterY);
 
             Point startPoint = Polar.PolarToCartesian(StartAngle, Radius, center);
+            Point midPoint = Polar.PolarToCartesian(StartAngle + SweepAngle / 2, Radius, center);
             Point endPoint = Polar.PolarToCartesian(StartAngle + SweepAngle, Radius, center);
             Size size = new Size(Radius, Radius);
 
             bool isLarge = (StartAngle + SweepAngle) - StartAngle > 180;
+            List<PathFigure> figures = new List<PathFigure>();
+            
+            if (DrawType == 0 || DrawType == 2)
+            {
+                List<PathSegment> segments = new List<PathSegment>()
+                {
+                    new ArcSegment(endPoint, new Size(Radius, Radius), 0.0, isLarge, SweepDirection.Clockwise, true)
+                };
+                figures.Add(new PathFigure(startPoint, segments, false));
+            }
 
-            List<PathSegment> segments = new List<PathSegment>(1);
-            segments.Add(new ArcSegment(endPoint, new Size(Radius, Radius), 0.0, isLarge, SweepDirection.Clockwise, true));
+            if (DrawType == 1 || DrawType == 2)
+            {
+                List<PathSegment> segments = new List<PathSegment>()
+                {
+                    new LineSegment(center, true),new LineSegment(midPoint, false)
+                };
+                figures.Add(new PathFigure(midPoint, segments, false));
+            }
 
-            List<PathFigure> figures = new List<PathFigure>(1);
-            PathFigure pf = new PathFigure(startPoint, segments, true);
-            pf.IsClosed = false;
-            figures.Add(pf);
             Geometry g = new PathGeometry(figures, FillRule.EvenOdd, null);
 
             dc.DrawGeometry(null, new Pen(Stroke, StrokeThickness), g);

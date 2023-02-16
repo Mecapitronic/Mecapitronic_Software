@@ -17,8 +17,6 @@
                 <TranslateTransform/>
             </TransformGroup>
         </Grid.RenderTransform>
-        <!--Polygon x:Name="polygon" Points="100,0 100,100, 0,50" Stretch="Fill" Fill="Black" Opacity="0.5"
-                  Width="100" Margin="50,0,-50,0"/-->
         <local:ArcII x:Name="arcII"
                  CenterX="{Binding ElementName=myRadarItem, Path=ActualHeight, Converter={StaticResource DivideBy2}}"
                  CenterY="{Binding ElementName=myRadarItem, Path=ActualWidth, Converter={StaticResource DivideBy2}}"
@@ -26,7 +24,8 @@
                  SweepAngle="20"
                  Radius="{Binding Distance,FallbackValue=50, Converter={StaticResource PixelToMM}}"
                  Stroke="Red"
-                 StrokeThickness="2"
+                 StrokeThickness="1"
+                 DrawType="0"
                  />
     </Grid>
 </UserControl>

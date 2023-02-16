@@ -50,38 +50,57 @@
                           Style="{StaticResource ToggleButtonStyle}"/>
                         <Expander Header="Lidar Forcing" IsExpanded="False">
                             <StackPanel x:Name="spLidarForcing" IsEnabled="False">
+                                
                                 <my:ucParam Valeur="{Binding Lidar[0].Radius, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="Lidar -135°" TxtAvantTop="False"/>
+                                        TxtApres="mm" TxtAvant="{Binding Lidar[0].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
                                 <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
                                     Value="{Binding Lidar[0].Radius, ElementName=Robot}"/>
+                                
                                 <my:ucParam Valeur="{Binding Lidar[1].Radius, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="Lidar  -90°" TxtAvantTop="False"/>
+                                        TxtApres="mm" TxtAvant="{Binding Lidar[1].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
                                 <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
                                     Value="{Binding Lidar[1].Radius, ElementName=Robot}"/>
+                                
                                 <my:ucParam Valeur="{Binding Lidar[2].Radius, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="Lidar  -45°" TxtAvantTop="False"/>
+                                        TxtApres="mm" TxtAvant="{Binding Lidar[2].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
                                 <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
                                     Value="{Binding Lidar[2].Radius, ElementName=Robot}"/>
+                                
                                 <my:ucParam Valeur="{Binding Lidar[3].Radius, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="Lidar    0°" TxtAvantTop="False"/>
+                                        TxtApres="mm" TxtAvant="{Binding Lidar[3].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
                                 <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
                                     Value="{Binding Lidar[3].Radius, ElementName=Robot}"/>
+                                
                                 <my:ucParam Valeur="{Binding Lidar[4].Radius, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="Lidar   45°" TxtAvantTop="False"/>
+                                        TxtApres="mm" TxtAvant="{Binding Lidar[4].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
                                 <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
                                     Value="{Binding Lidar[4].Radius, ElementName=Robot}"/>
+                                
                                 <my:ucParam Valeur="{Binding Lidar[5].Radius, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="Lidar   90°" TxtAvantTop="False"/>
+                                        TxtApres="mm" TxtAvant="{Binding Lidar[5].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
                                 <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
                                     Value="{Binding Lidar[5].Radius, ElementName=Robot}"/>
+                                
                                 <my:ucParam Valeur="{Binding Lidar[6].Radius, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="Lidar  135°" TxtAvantTop="False"/>
+                                        TxtApres="mm" TxtAvant="{Binding Lidar[6].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
                                 <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
                                     Value="{Binding Lidar[6].Radius, ElementName=Robot}"/>
+
                                 <my:ucParam Valeur="{Binding Lidar[7].Radius, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="Lidar 180°" TxtAvantTop="False"/>
+                                        TxtApres="mm" TxtAvant="{Binding Lidar[7].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
                                 <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
                                     Value="{Binding Lidar[7].Radius, ElementName=Robot}"/>
+
+                                <my:ucParam Valeur="{Binding Lidar[8].Radius, ElementName=Robot}"
+                                        TxtApres="mm" TxtAvant="{Binding Lidar[8].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
+                                <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
+                                    Value="{Binding Lidar[8].Radius, ElementName=Robot}"/>
+
+                                <my:ucParam Valeur="{Binding Lidar[9].Radius, ElementName=Robot}"
+                                        TxtApres="mm" TxtAvant="{Binding Lidar[9].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
+                                <Slider Width="120" Minimum="50" Maximum="2500" Interval="1"
+                                    Value="{Binding Lidar[9].Radius, ElementName=Robot}"/>
+                                
                             </StackPanel>
                         </Expander>
                         <ToggleButton x:Name="VisiGraph" Content="VisiGraph" IsChecked="False"
@@ -135,7 +154,7 @@
                             <Canvas.Background>
                                 <ImageBrush ImageSource="{StaticResource MapImg}" Stretch="Uniform"/>
                             </Canvas.Background>
-                            <my:ucRobot x:Name="Robot" Radiusmm="130" IsLidarVisible="Visible" MoveEvent="Robot_MoveEvent" Xmm="225" Ymm="225" Angle="0"/>
+                            <my:ucRobot x:Name="Robot" Radiusmm="130" IsLidarVisible="Visible" LidarOpacity="0.3" MoveEvent="Robot_MoveEvent" Xmm="225" Ymm="225" Angle="0"/>
                             <my:ucMapObject x:Name="Robot_2" HeightMM="200" WidthMM="200" MoveEvent="Robot_MoveEvent" Xmm="1775" Ymm="225" Angle="180" Background="Red" Opacity="0.5"/>
                         </Canvas>
                     </ScrollViewer>

@@ -173,7 +173,7 @@ namespace MecaSim
                         {
                             if ((angle - delta_angle) < Robot.Lidar[j].AngleDeg + 10 && (angle + delta_angle) > Robot.Lidar[j].AngleDeg - 10)
                             {
-                                Robot.SetLidarRadius(j, dist);
+                                Robot.Lidar[j].Radius = dist;
                                 if (FwInterface.threadIsRunning)
                                 {
                                     byte[] toSend = { 0, 0 };
@@ -184,7 +184,7 @@ namespace MecaSim
                             }
                             else
                             {
-                                Robot.SetLidarRadius(j, 20);
+                                Robot.Lidar[j].Radius = 1500;
                                 if (FwInterface.threadIsRunning)
                                 {
                                     byte[] toSend = { 0, 0 };
