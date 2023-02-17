@@ -163,32 +163,28 @@ namespace MecaSim
                     while (angle < -180) angle += 180;
 
                     double delta_angle = Math.Atan2(80 / 2, dist) * 180 / Math.PI; //rayon du mat de balise
-
-                    for (int j = 0; j < Robot.Lidar.Count; j++)
+                    for (int j = 0; j < Robot.LidarLength(); j++)
                     {
-                        if (Robot.Lidar[j].Radius != dist)
+                        if ((angle - delta_angle) < Robot.GetLidarAngle(j) + 10 && (angle + delta_angle) > Robot.GetLidarAngle(j) - 10)
                         {
-                            if ((angle - delta_angle) < Robot.Lidar[j].AngleDeg + 10 && (angle + delta_angle) > Robot.Lidar[j].AngleDeg - 10)
+                            Robot.SetLidar(j, dist);
+                            if (FwInterface.threadIsRunning)
                             {
-                                Robot.Lidar[j].Radius = dist;
-                                if (FwInterface.threadIsRunning)
-                                {
-                                    byte[] toSend = { 0, 0 };
-                                    toSend[0] = (byte)(j + 240);
-                                    toSend[1] = (byte)(dist / 10);
-                                    FirmwareRobot.SendUART2(toSend, 2);
-                                }
+                                byte[] toSend = { 0, 0 };
+                                toSend[0] = (byte)(j + 240);
+                                toSend[1] = (byte)(dist / 10);
+                                FirmwareRobot.SendUART2(toSend, 2);
                             }
-                            else
+                        }
+                        else
+                        {
+                            Robot.SetLidar(j, 1500);
+                            if (FwInterface.threadIsRunning)
                             {
-                                Robot.Lidar[j].Radius = 1500;
-                                if (FwInterface.threadIsRunning)
-                                {
-                                    byte[] toSend = { 0, 0 };
-                                    toSend[0] = (byte)(j + 240);
-                                    toSend[1] = (byte)(1500 / 10);
-                                    FirmwareRobot.SendUART2(toSend, 2);
-                                }
+                                byte[] toSend = { 0, 0 };
+                                toSend[0] = (byte)(j + 240);
+                                toSend[1] = (byte)(1500 / 10);
+                                FirmwareRobot.SendUART2(toSend, 2);
                             }
                         }
                     }

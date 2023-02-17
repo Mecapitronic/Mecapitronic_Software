@@ -137,14 +137,32 @@ namespace MecaSim.UserControls
         }
 
         private List<PolarPoint> lidarList = new List<PolarPoint>();
+        /// <summary>
+        /// /!\ ONLY USED FOR XAML UI, USE METHOD TO ACCES IT /!\ 
+        /// </summary>
         public List<PolarPoint> Lidar
         {
+            // /!\ ONLY USED FOR XAML UI, USE METHOD TO ACCES IT /!\ 
             get { return lidarList; }
-            set
-            {
-                lidarList = value;
-                OnPropertyChanged("Lidar");
-            }
+            set { lidarList = value; }
+        }
+
+        public int LidarLength() { return Lidar.Count; }
+
+        public double GetLidarRadius(int index)
+        {
+            return Lidar[index].Radius;
+        }
+
+        public double GetLidarAngle(int index)
+        {
+            return Lidar[index].AngleDeg;
+        }
+
+        public void SetLidar(int index, double radius)
+        {
+            Lidar[index].Radius = radius;
+            OnPropertyChanged("Lidar");
         }
 
         private double lidarOpacity = 1;
