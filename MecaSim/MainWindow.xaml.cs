@@ -145,8 +145,10 @@ namespace MecaSim
                 }
                 foreach (var obstacle in obstacleList)
                 {
-                    if (obstacle.Radius == 0)
+                    if (obstacle.Radius == 0 && obstacle.Visibility == Visibility.Visible)
                     {
+                        obstacle.Xmm = 0;
+                        obstacle.Ymm = 0;
                         obstacle.Visibility = Visibility.Collapsed;
                     }
                 }
@@ -262,10 +264,14 @@ namespace MecaSim
                                         {
                                             Application.Current.Dispatcher.Invoke(new Action(() =>
                                             {
-                                                obstacleList[j / 3].Xmm = (int)var_out1;
-                                                obstacleList[j / 3].Ymm = (int)var_out2;
                                                 obstacleList[j / 3].Radius = var_out3;
-                                                obstacleList[j / 3].Visibility = Visibility.Visible;
+                                                if (var_out3 != 0)
+                                                {
+                                                    obstacleList[j / 3].Xmm = (int)var_out1;
+                                                    obstacleList[j / 3].Ymm = (int)var_out2;
+                                                    obstacleList[j / 3].Radius = var_out3;
+                                                    obstacleList[j / 3].Visibility = Visibility.Visible;
+                                                }
                                             }));
                                         }
                                     }
