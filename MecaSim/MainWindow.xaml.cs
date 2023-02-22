@@ -158,11 +158,12 @@ namespace MecaSim
                     double dist = Math.Sqrt((Robot_2.Xmm - Robot.Xmm) * (Robot_2.Xmm - Robot.Xmm) + (Robot_2.Ymm - Robot.Ymm) * (Robot_2.Ymm - Robot.Ymm));
 
                     double angle;
-                    angle = Math.Atan2(Robot_2.Ymm - Robot.Ymm, Robot_2.Xmm - Robot.Xmm) * 180 / Math.PI - Robot.Angle;
+                    angle = Math.Atan2(Robot_2.Ymm - Robot.Ymm, Robot_2.Xmm - Robot.Xmm) * 180 / Math.PI;
+                    angle -= Robot.Angle;
 
+                    while (angle > 180) angle -= 360;
+                    while (angle < -180) angle += 360;
 
-                    while (angle > 180) angle -= 180;
-                    while (angle < -180) angle += 180;
 
                     double delta_angle = Math.Atan2(80 / 2, dist) * 180 / Math.PI; //rayon du mat de balise
                     for (int j = 0; j < Robot.LidarLength(); j++)
@@ -646,11 +647,11 @@ namespace MecaSim
                 Dist_Robots.Valeur = dist;
 
                 double angle;
-                angle = Math.Atan2(Robot_2.Ymm - Robot.Ymm, Robot_2.Xmm - Robot.Xmm) * 180 / Math.PI - Robot.Angle;
+                angle = Math.Atan2(Robot_2.Ymm - Robot.Ymm, Robot_2.Xmm - Robot.Xmm) * 180 / Math.PI;
+                angle -= Robot.Angle;
 
-
-                while (angle > 360) angle -= 360;
-                while (angle < 0) angle += 360;
+                while (angle > 180) angle -= 360;
+                while (angle < -180) angle += 360;
 
 
                 Angle_Robots.Valeur = angle;
