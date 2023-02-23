@@ -49,24 +49,19 @@
         <TextBox x:Name="tbRX" TextWrapping="Wrap" Text="" Width="400" MinHeight="100" AcceptsReturn="True" VerticalScrollBarVisibility="Visible"/>
 
         <TextBox x:Name="tbCMD" MinLines="3" IsEnabled="True" Height="auto" Width="400" IsReadOnly="True" FontFamily="Consolas"
-                 Text="Liste des commandes UART
+                 Text="UART Command List
                  &#x0a;&#x0a;First Char :
-                 &#x0a; L = Lidar      {angle,distance} -90°&lt;A&lt;+90°  20&lt;D&lt;1500
-                 &#x0a; A = Action     { ID }           A01;8
-                 &#x0a; P = Position   { X, Y, Angle }  P12;1000;1500;45
-                 &#x0a; M = Move       { X, Y }         M09;1000;1500
-                 &#x0a; N = Navigation { X, Y }         N09;1200;2500
-                 &#x0a; T = Translate  { Distance }     T03;500
-                 &#x0a; R = Rotate     { Angle }        R03;135
+                 &#x0a; A = Action     { ID }           A5;
+                 &#x0a; V = Vertex     { ID }           V8;
+                 &#x0a; P = Position   { X; Y; Angle }  P1000;1500;45;
+                 &#x0a; M = Move       { X; Y }         M1000;1500;
+                 &#x0a; T = Translate  { Distance }     T500;
+                 &#x0a; R = Rotate     { Angle }        R135;
                  
-                 &#x0a;&#x0a;Second and Third Char :
-                 &#x0a; xx = number of bytes to read after the fourth char
+                 &#x0a;&#x0a;Every number is 6 bytes max and separated by a semicolon ';'
+                 &#x0a;Example : A8;    M123456;123456;     P1000;1500;45;
                  
-                 &#x0a;&#x0a;Fourth Char :
-                 &#x0a; semicolon ';'
-                 
-                 &#x0a;&#x0a;Every number is 6 bytes long and separated by a semicolon ';'
-                 &#x0a;Exemple : A01;8    M11;123456;123456     L06;1234" />
+                 &#x0a;&#x0a;Last byte is equal to 10 : '\n'"/>
 
     </StackPanel>
 </UserControl>
