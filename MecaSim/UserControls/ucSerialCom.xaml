@@ -69,7 +69,7 @@
             <StackPanel Orientation="Horizontal">
                 <Label Content="Parity" Width="80"/>
                 <ComboBox x:Name="cbSerialParity" Width="80" IsSynchronizedWithCurrentItem="True"
-                          ItemsSource="{Binding Source={StaticResource EnumParity}}" SelectedIndex="0"/>
+                          ItemsSource="{Binding Source={StaticResource EnumParity}}" SelectedIndex="1"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal">
                 <Label Content="Stop Bits" Width="80"/>
@@ -81,7 +81,7 @@
                 <Button x:Name="btTxUpdate" Content="TX" Width="40" IsEnabled="True" Click="btTxUpdate_Click"/>
                 <Button x:Name="btTxClear" Content="Clear" Width="40" Margin="40,0,0,0" IsEnabled="True" Click="btTxClear_Click"/>
             </StackPanel>
-            <TextBox x:Name="tbTX" TextWrapping="Wrap" Text="100;100;0;150,150;200,200" Width="auto" MinHeight="50" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+            <TextBox x:Name="tbTX" TextWrapping="Wrap" Text="" Width="auto" MinHeight="50" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
             <StackPanel Orientation="Horizontal" Height="30">
                 <Label Content="Reception" Width="80"/>
                 <Button x:Name="btRxUpdate" Content="RX" Width="40" IsEnabled="True" Click="btRxUpdate_Click"/>

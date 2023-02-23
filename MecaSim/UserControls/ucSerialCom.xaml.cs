@@ -166,8 +166,13 @@ namespace MecaSim.UserControls
         {
             if (portSerie.IsOpen)
             {
-                string send = tbTX.Text /*+ '\r'*/ + '\n';
-                byte[] bytes = Encoding.UTF8.GetBytes(send);
+                string toSend = tbTX.Text;
+                if (!toSend.EndsWith('\n'))
+                {
+                    toSend += '\n';
+                }
+                toSend = toSend.Replace("\r", "");
+                byte[] bytes = Encoding.UTF8.GetBytes(toSend);
                 portSerie.Write(bytes, 0, bytes.Length);
             }
         }
