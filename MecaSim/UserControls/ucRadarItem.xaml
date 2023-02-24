@@ -20,12 +20,12 @@
         <local:ArcII x:Name="arcII"
                  CenterX="{Binding ElementName=myRadarItem, Path=ActualHeight, Converter={StaticResource DivideBy2}}"
                  CenterY="{Binding ElementName=myRadarItem, Path=ActualWidth, Converter={StaticResource DivideBy2}}"
-                 StartAngle="-10"
+                 StartAngle="{c:Binding -SweepAngle/2}"
                  SweepAngle="20"
                  Radius="{Binding Distance,FallbackValue=50, Converter={StaticResource PixelToMM}}"
                  Stroke="Red"
                  StrokeThickness="1"
-                 DrawType="0"
+                 DrawType="7"
                  Opacity="0.5"
                  />
     </Grid>

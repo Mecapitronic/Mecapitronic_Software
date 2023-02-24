@@ -108,10 +108,15 @@ namespace MecaSim.UserControls
             DependencyProperty.Register("StrokeThickness", typeof(double), typeof(ArcII), new FrameworkPropertyMetadata((double)1, FrameworkPropertyMetadataOptions.AffectsRender));
 
         /// <summary>
-        /// Type of Arc drew :
-        /// 0 = Arc
-        /// 1 = Middle segment
-        /// 2 = Arc + Middle segment
+        /// Type of Arc drew is binary combinaison:
+        /// 0 = Nothing
+        /// 1 = Arc
+        /// 2 = Middle segment
+        /// 3 = Arc + Middle Segment
+        /// 4 = Sides Segments
+        /// 5 = Arc + Sides Segments
+        /// 6 = Middle Segment + Sides segments
+        /// 7 = Arc + Middle Segment + Sides segments
         /// </summary>
         [Category("Arc")]
         public double DrawType
@@ -142,7 +147,7 @@ namespace MecaSim.UserControls
             bool isLarge = (StartAngle + SweepAngle) - StartAngle > 180;
             List<PathFigure> figures = new List<PathFigure>();
             
-            if (DrawType == 0 || DrawType == 2)
+            if (DrawType == 1 || DrawType == 3 || DrawType == 5 || DrawType == 7)
             {
                 List<PathSegment> segments = new List<PathSegment>()
                 {
@@ -151,13 +156,22 @@ namespace MecaSim.UserControls
                 figures.Add(new PathFigure(startPoint, segments, false));
             }
 
-            if (DrawType == 1 || DrawType == 2)
+            if (DrawType == 2 || DrawType == 3 || DrawType == 6 || DrawType == 7)
             {
                 List<PathSegment> segments = new List<PathSegment>()
                 {
-                    new LineSegment(center, true),new LineSegment(midPoint, false)
+                    new LineSegment(midPoint, true)//,new LineSegment(midPoint, false)
                 };
-                figures.Add(new PathFigure(midPoint, segments, false));
+                figures.Add(new PathFigure(center, segments, false));
+            }
+
+            if (DrawType == 4 || DrawType == 5 || DrawType == 6 || DrawType == 7)
+            {
+                List<PathSegment> segments = new List<PathSegment>()
+                {
+                    new LineSegment(center, true),new LineSegment(endPoint, true)
+                };
+                figures.Add(new PathFigure(startPoint, segments, false));
             }
 
             Geometry g = new PathGeometry(figures, FillRule.EvenOdd, null);
