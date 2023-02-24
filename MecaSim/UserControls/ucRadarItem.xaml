@@ -26,6 +26,7 @@
                  Stroke="Red"
                  StrokeThickness="1"
                  DrawType="0"
+                 Opacity="0.5"
                  />
     </Grid>
 </UserControl>

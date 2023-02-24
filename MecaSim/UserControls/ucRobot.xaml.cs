@@ -164,13 +164,6 @@ namespace MecaSim.UserControls
             Lidar[index].Radius = radius;
             OnPropertyChanged("Lidar");
         }
-
-        private double lidarOpacity = 1;
-        public double LidarOpacity
-        {
-            get { return lidarOpacity; }
-            set { lidarOpacity = value; OnPropertyChanged("LidarOpacity"); }
-        }
         #endregion
 
         #region MouseMove Event
