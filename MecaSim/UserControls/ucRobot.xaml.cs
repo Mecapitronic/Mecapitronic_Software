@@ -26,7 +26,7 @@ namespace MecaSim.UserControls
         {
             for (int i = 0; i < 10; i++)
             {
-                Lidar.Add(new PolarPoint(50, i * 20 - 90));
+                Lidar.Add(new PolarPoint(0, i * 20 - 90));
             }
             InitializeComponent();
             //Déclaration du DataContext
