@@ -164,11 +164,10 @@ namespace MecaSim
                     while (angle > 180) angle -= 360;
                     while (angle < -180) angle += 360;
 
-
                     //double delta_angle = Math.Atan2(80 / 2, dist) * 180 / Math.PI; //rayon du mat de balise
                     for (int j = 0; j < Robot.LidarLength(); j++)
                     {
-                        if(Robot.GetLidarAngle(j) - 12.5 < angle  && angle < Robot.GetLidarAngle(j) + 12.5)
+                        if (Robot.GetLidarAngle(j) - 12.5 < angle && angle < Robot.GetLidarAngle(j) + 12.5 && dist < 1500)
                         {
                             Robot.SetLidar(j, dist);
                             if (FwInterface.threadIsRunning)
@@ -182,13 +181,13 @@ namespace MecaSim
                         else
                         {
                             Robot.SetLidar(j, 0);
-                            if (FwInterface.threadIsRunning)
+                            /*if (FwInterface.threadIsRunning)
                             {
                                 byte[] toSend = { 0, 0 };
                                 toSend[0] = (byte)(j + 240);
                                 toSend[1] = (byte)(1500 / 10);
                                 FirmwareRobot.SendUART2(toSend, 2);
-                            }
+                            }*/
                         }
                     }
                 }
