@@ -12,6 +12,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Firmware", "Mecapitronic_Fi
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MecaSim", "MecaSim\MecaSim.csproj", "{B6992848-5D84-4DF8-A072-1E3E0A6D06A5}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TestESP32LidarLD06", "Test\TestESP32LidarLD06.csproj", "{A34C1BAD-2304-43F7-A61E-C8A8EE502F89}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x86 = Debug|x86
@@ -23,6 +25,8 @@ Global
 		{EFFF124D-65FF-4568-AEBA-82CFEFD97352}.Debug|x86.Build.0 = Debug|Win32
 		{B6992848-5D84-4DF8-A072-1E3E0A6D06A5}.Debug|x86.ActiveCfg = Debug|x86
 		{B6992848-5D84-4DF8-A072-1E3E0A6D06A5}.Debug|x86.Build.0 = Debug|x86
+		{A34C1BAD-2304-43F7-A61E-C8A8EE502F89}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{A34C1BAD-2304-43F7-A61E-C8A8EE502F89}.Debug|x86.Build.0 = Debug|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

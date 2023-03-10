@@ -1,0 +1,34 @@
+﻿<UserControl x:Name="myRadarItem"  x:Class="Test.ucRadarItem"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Test"
+             xmlns:c="clr-namespace:CalcBinding;assembly=CalcBinding"
+             mc:Ignorable="d"
+             d:DesignHeight="100" d:DesignWidth="100"
+             Height="auto" Width="auto">
+    <Grid x:Name="grid" Width="auto" Height="auto" RenderTransformOrigin="0.5,0.5">
+        <Grid.RenderTransform>
+            <TransformGroup>
+                <ScaleTransform/>
+                <SkewTransform/>
+                <RotateTransform x:Name="rot" Angle="{c:Binding -Angle}"/>
+                <TranslateTransform/>
+            </TransformGroup>
+        </Grid.RenderTransform>
+        <local:ArcII x:Name="arcII"
+                 CenterX="{c:Binding ElementName=myRadarItem, Path=ActualHeight/2}"
+                 CenterY="{c:Binding ElementName=myRadarItem, Path=ActualWidth/2}"
+                 StartAngle="{c:Binding -SweepAngle/2}"
+                 SweepAngle="1"
+                 Radius="{Binding Distance,FallbackValue=50, Converter={StaticResource PixelToMM}}"
+                 Stroke="Black"
+                 StrokeThickness="1"
+                 DrawType="3"
+                 Opacity="1"
+                 />
+        <TextBlock x:Name="lbl" Height="20" Width="50" Text="{Binding Radius, ElementName=arcII, FallbackValue=1500}" HorizontalAlignment="Right"
+               Background="Transparent" Foreground="Red" FontFamily="Consolas" FontSize="10" TextAlignment="Right" VerticalAlignment="Center"></TextBlock>
+    </Grid>
+</UserControl>
