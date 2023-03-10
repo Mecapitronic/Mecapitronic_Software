@@ -12,7 +12,7 @@
         <Classes:PixelToMM x:Key="PixelToMM" />
 
         <ImageSource x:Key="RobotImg">/Ressources/robot.png</ImageSource>
-        <ImageSource x:Key="MapImg">/Ressources/terrain_2023_Couleur.png</ImageSource>
+        <ImageSource x:Key="MapImg">/Ressources/terrain_2023.png</ImageSource>
         <ImageSource x:Key="Folder">/Ressources/folder.png</ImageSource>
         <ImageSource x:Key="Trashbin">/Ressources/trashbin.png</ImageSource>
         <ImageSource x:Key="Start">/Ressources/start.png</ImageSource>
