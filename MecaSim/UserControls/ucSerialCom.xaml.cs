@@ -108,6 +108,7 @@ namespace MecaSim.UserControls
 
         MyEventArgs args = new MyEventArgs("UARTSerial", "");
         private bool first = false;
+        private string data_received = "";
         private void SerialDataReceived(object sender, SerialDataReceivedEventArgs e)
         {
             if (portSerie.IsOpen)
@@ -115,27 +116,28 @@ namespace MecaSim.UserControls
                 int btr = portSerie.BytesToRead;
                 string buffer = portSerie.ReadExisting();
 
-                if (!first)
+                data_received += buffer.ToString();
+                if (data_received.Contains('\n'))
                 {
-                    if (!buffer.Contains('\n'))
-                    {
-                        buffer = "";
-                    }
-                    else
-                    {
-                        buffer = "";
-                        first = true;
-                    }
-                }
-                Application.Current.Dispatcher.Invoke(new Action(() => { if (tbRX.Text.Length > 500) { tbRX.Clear(); } tbRX.AppendText(buffer); }));
-                // Update the event args
-                args.Data = buffer.ToString();
+                    String[] dataSplited = data_received.Split('\n');
+                    data_received = data_received.Substring(dataSplited[0].Length + 1);
+                    
+                    Application.Current.Dispatcher.Invoke(new Action(() => {
+                        tbRX.Clear();
+                        tbRX.AppendText(dataSplited[0]);
+                    }));
 
-                // raise the event with the arguments
-                MyEvent(this, args);
+
+                    // Update the event args
+                    args.Data = (dataSplited[0]+'\n').ToString();
+
+                    // raise the event with the arguments
+                    MyEvent(this, args);
+                }
             }
             else
             {
+                data_received = "";
                 first = false;
             }
         }
