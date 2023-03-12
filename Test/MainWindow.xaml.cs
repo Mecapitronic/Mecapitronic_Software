@@ -51,7 +51,7 @@ namespace Test
             {
                 try
                 {
-                    portSerie.PortName = "COM14";
+                    portSerie.PortName = tbPort.Text;
                     portSerie.BaudRate = (int)cbSerialBaudRate.SelectedValue;
                     portSerie.Parity = Parity.None;
                     portSerie.DataBits = 8;
@@ -85,6 +85,7 @@ namespace Test
         private void btSerialClose_Click(object sender, RoutedEventArgs e)
         {
             portSerie.Close();
+            data_received = "";
         }
         private string data_received = "";
         private ObservableCollection<PolarPoint> mlidar = new ObservableCollection<PolarPoint>();
@@ -103,30 +104,47 @@ namespace Test
             {
                 int btr = portSerie.BytesToRead;
                 string buffer = portSerie.ReadExisting();
-
+                
                 data_received += buffer.ToString();
                 while (data_received.Contains('\n'))
                 {
                     String[] dataSplited = data_received.Split('\n');
                     data_received = data_received.Substring(dataSplited[0].Length + 1);
-                    if (dataSplited[0].Length > 0 && dataSplited[0].Length < 10)
-                    {
+                    if (dataSplited[0].Length > 1)
+                    { 
+                        dataSplited[0]=dataSplited[0].Remove(dataSplited[0].Length - 1, 1);
+                    
                         if (dataSplited[0].Contains(';'))
                         {
                             String[] data = dataSplited[0].Split(';');
-                            int angle = 0;
-                            int dist = 0;
-                            int.TryParse(data[0], out angle);
-                            int.TryParse(data[1], out dist);
-                            if (angle >= 0 && angle < 360)// && dist>0 && dist<1500)
+                            if (data.Length == 3)
                             {
-                                Lidar[angle].Radius = dist;
-                                //OnPropertyChanged("Lidar");
+                                int i = 0;
+                                int num = 0;
+                                float angle = 0;
+                                int dist = 0;
+                                int conf = 0;
+                                //int.TryParse(data[i++], out num);
+                                float.TryParse(data[i++], out angle);
+                                int.TryParse(data[i++], out dist);
+                                int.TryParse(data[i++], out conf);
+
+                            //angle += 180 * 100;
+                            //angle /= 100f;
+                                if (angle >= 0 && angle < 360)// && dist>0 && dist<1500)
+                                {
+                                    Lidar[(int)angle].Radius = dist;
+                                    OnPropertyChanged("Lidar");
+                                }
+                                else
+                                {
+                                    int m = 0;
+                                }
                             }
                         }
                     }
-                }
                 OnPropertyChanged("Lidar");
+                }
             }
         }
 

@@ -12,12 +12,12 @@
         <StackPanel x:Name="SerialConfig" Orientation="Vertical" Width="200" HorizontalAlignment="Left">
             <StackPanel Orientation="Horizontal">
                 <Label Content="Port Série" Width="80"/>
-                <Label />
+                <TextBlock x:Name="tbPort" Width="80" TextAlignment="Center" VerticalAlignment="Center">COM6</TextBlock>
                 <Button x:Name="btSerialOpen" Content="Open" Width="40" Click="btSerialOpen_Click"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal">
                 <Label Content="Baud Rate" Width="80"/>
-                <ComboBox x:Name="cbSerialBaudRate" Width="80" IsSynchronizedWithCurrentItem="True" SelectedIndex="3">
+                <ComboBox x:Name="cbSerialBaudRate" Width="80" IsSynchronizedWithCurrentItem="True" SelectedIndex="5">
                     <ComboBox.ItemsSource>
                         <x:Array Type="{x:Type sys:Int32}">
                             <sys:Int32>9600</sys:Int32>
@@ -27,6 +27,7 @@
                             <sys:Int32>125000</sys:Int32>
                             <sys:Int32>230400</sys:Int32>
                             <sys:Int32>250000</sys:Int32>
+                            <sys:Int32>500000</sys:Int32>
                         </x:Array>
                     </ComboBox.ItemsSource>
                 </ComboBox>
