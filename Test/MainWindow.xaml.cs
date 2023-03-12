@@ -86,6 +86,11 @@ namespace Test
         {
             portSerie.Close();
             data_received = "";
+            for (int i = 0; i < Lidar.Count; i++)
+            {
+                Lidar[i].Radius = 0;
+                OnPropertyChanged("Lidar");
+            }
         }
         private string data_received = "";
         private ObservableCollection<PolarPoint> mlidar = new ObservableCollection<PolarPoint>();
@@ -134,7 +139,7 @@ namespace Test
                                 if (angle >= 0 && angle < 360)// && dist>0 && dist<1500)
                                 {
                                     Lidar[(int)angle].Radius = dist;
-                                    OnPropertyChanged("Lidar");
+                                    //OnPropertyChanged("Lidar");
                                 }
                                 else
                                 {
