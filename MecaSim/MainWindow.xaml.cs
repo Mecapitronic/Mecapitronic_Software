@@ -153,7 +153,7 @@ namespace MecaSim
                     }
                 }
 
-                if (Robot != null && Robot_2 != null)
+                if (Robot != null && Robot_2 != null & (bool)Fake_Robot_2.IsChecked)
                 {
                     double dist = Math.Sqrt((Robot_2.Xmm - Robot.Xmm) * (Robot_2.Xmm - Robot.Xmm) + (Robot_2.Ymm - Robot.Ymm) * (Robot_2.Ymm - Robot.Ymm));
 
@@ -643,7 +643,6 @@ namespace MecaSim
             if (Robot != null && Robot_2 != null)
             {
                 double dist = Math.Sqrt((Robot_2.Xmm - Robot.Xmm) * (Robot_2.Xmm - Robot.Xmm) + (Robot_2.Ymm - Robot.Ymm) * (Robot_2.Ymm - Robot.Ymm));
-                Dist_Robots.Valeur = dist;
 
                 double angle;
                 angle = Math.Atan2(Robot_2.Ymm - Robot.Ymm, Robot_2.Xmm - Robot.Xmm) * 180 / Math.PI;
@@ -651,15 +650,6 @@ namespace MecaSim
 
                 while (angle > 180) angle -= 360;
                 while (angle < -180) angle += 360;
-
-
-                Angle_Robots.Valeur = angle;
-
-            }
-            else
-            {
-                Dist_Robots.Valeur = 0;
-                Angle_Robots.Valeur = 0;
             }
             if (vertexList != null && vertexList[0] != null)
             {
