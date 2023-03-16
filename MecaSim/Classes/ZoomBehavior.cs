@@ -75,7 +75,7 @@ namespace MecaSim.Classes
             }
         }
 
-        private static double scaleFactorMin = 0;
+        private static double scaleFactorMin = -0.1;
         private static double scaleFactorMax = 10;
         private static double scaleFactorActual = 0;
 
