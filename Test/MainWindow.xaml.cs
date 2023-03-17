@@ -109,16 +109,16 @@ namespace Test
             {
                 int btr = portSerie.BytesToRead;
                 string buffer = portSerie.ReadExisting();
-                
+
                 data_received += buffer.ToString();
                 while (data_received.Contains('\n'))
                 {
                     String[] dataSplited = data_received.Split('\n');
                     data_received = data_received.Substring(dataSplited[0].Length + 1);
                     if (dataSplited[0].Length > 1)
-                    { 
-                        dataSplited[0]=dataSplited[0].Remove(dataSplited[0].Length - 1, 1);
-                    
+                    {
+                        dataSplited[0] = dataSplited[0].Remove(dataSplited[0].Length - 1, 1);
+
                         if (dataSplited[0].Contains(';'))
                         {
                             String[] data = dataSplited[0].Split(';');
@@ -130,16 +130,15 @@ namespace Test
                                 int dist = 0;
                                 int conf = 0;
                                 //int.TryParse(data[i++], out num);
-                                float.TryParse(data[i++], out angle);
+                                float.TryParse(data[i++].Replace('.', ','), out angle);
                                 int.TryParse(data[i++], out dist);
                                 int.TryParse(data[i++], out conf);
 
-                            //angle += 180 * 100;
-                            //angle /= 100f;
-                                if (angle >= 0 && angle < 360)// && dist>0 && dist<1500)
+                                //angle += 180 * 100;
+                                angle /= 100f;
+                                if (angle >= 0.0 && angle < 360.0)// && dist>0 && dist<1500)
                                 {
                                     Lidar[(int)angle].Radius = dist;
-                                    //OnPropertyChanged("Lidar");
                                 }
                                 else
                                 {
@@ -148,7 +147,7 @@ namespace Test
                             }
                         }
                     }
-                OnPropertyChanged("Lidar");
+                    OnPropertyChanged("Lidar");
                 }
             }
         }
