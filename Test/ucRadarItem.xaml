@@ -25,7 +25,7 @@
                  Radius="{Binding Distance,FallbackValue=50, Converter={StaticResource PixelToMM}}"
                  Stroke="Black"
                  StrokeThickness="1"
-                 DrawType="3"
+                 DrawType="7"
                  Opacity="1"
                  />
         <TextBlock x:Name="lbl" Height="20" Width="50" Text="{Binding Radius, ElementName=arcII, FallbackValue=1500}" HorizontalAlignment="Right"

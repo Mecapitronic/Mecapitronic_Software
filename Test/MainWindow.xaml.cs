@@ -33,12 +33,11 @@ namespace Test
         }
 
         private SerialPort portSerie = new SerialPort();
-
         public MainWindow()
         {
             for (int i = 0; i < 360; i++)
             {
-                Lidar.Add(new PolarPoint(0, i));
+                Lidar.Add(new PolarPoint(0, 0));
                 //Déclaration du DataContext
                 DataContext = this;
             }
@@ -103,52 +102,53 @@ namespace Test
                 OnPropertyChanged("Lidar");
             }
         }
+        int counter = 0;
         private void SerialDataReceived(object sender, SerialDataReceivedEventArgs e)
         {
             if (portSerie.IsOpen)
             {
                 int btr = portSerie.BytesToRead;
                 string buffer = portSerie.ReadExisting();
-                
+
                 data_received += buffer.ToString();
+                string txt = data_received.ReplaceLineEndings();
                 while (data_received.Contains('\n'))
                 {
                     String[] dataSplited = data_received.Split('\n');
                     data_received = data_received.Substring(dataSplited[0].Length + 1);
                     if (dataSplited[0].Length > 1)
-                    { 
-                        dataSplited[0]=dataSplited[0].Remove(dataSplited[0].Length - 1, 1);
-                    
+                    {
+                        dataSplited[0] = dataSplited[0].Remove(dataSplited[0].Length - 1, 1);
+
                         if (dataSplited[0].Contains(';'))
                         {
                             String[] data = dataSplited[0].Split(';');
-                            if (data.Length == 3)
+                            if (data.Length == 5)
                             {
                                 int i = 0;
                                 int num = 0;
                                 float angle = 0;
                                 int dist = 0;
                                 int conf = 0;
+                                float x, y = 0;
                                 //int.TryParse(data[i++], out num);
-                                float.TryParse(data[i++], out angle);
+                                float.TryParse(data[i++].Replace('.', ','), out angle);
                                 int.TryParse(data[i++], out dist);
                                 int.TryParse(data[i++], out conf);
+                                float.TryParse(data[i++].Replace('.', ','), out x);
+                                float.TryParse(data[i++].Replace('.', ','), out y);
 
-                            //angle += 180 * 100;
-                            //angle /= 100f;
-                                if (angle >= 0 && angle < 360)// && dist>0 && dist<1500)
-                                {
-                                    Lidar[(int)angle].Radius = dist;
-                                    //OnPropertyChanged("Lidar");
-                                }
-                                else
-                                {
-                                    int m = 0;
-                                }
+                                angle /= 100f;
+                                Lidar[counter].AngleDeg = angle;
+                                Lidar[counter].Radius = dist;
+                                OnPropertyChanged("Lidar");
+                                counter++;
+                                if (counter >= Lidar.Count)
+                                { counter = 0; }
                             }
                         }
                     }
-                OnPropertyChanged("Lidar");
+                    OnPropertyChanged("Lidar");
                 }
             }
         }

@@ -394,7 +394,8 @@
             <local:ucRadarItem Distance="{Binding Lidar[	356	].Radius,ElementName=myApp}" Angle="{Binding Lidar[	356	].AngleDeg,ElementName=myApp}"/>
             <local:ucRadarItem Distance="{Binding Lidar[	357	].Radius,ElementName=myApp}" Angle="{Binding Lidar[	357	].AngleDeg,ElementName=myApp}"/>
             <local:ucRadarItem Distance="{Binding Lidar[	358	].Radius,ElementName=myApp}" Angle="{Binding Lidar[	358	].AngleDeg,ElementName=myApp}"/>
-
+            <local:ucRadarItem Distance="{Binding Lidar[	359	].Radius,ElementName=myApp}" Angle="{Binding Lidar[	359	].AngleDeg,ElementName=myApp}"/>
+            
         </Grid>
 
     </StackPanel>
