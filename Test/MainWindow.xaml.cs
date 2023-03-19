@@ -145,9 +145,6 @@ namespace Test
                                 counter++;
                                 if (counter >= Lidar.Count)
                                 { counter = 0; }
-                                }
-                                }
-                                }
                             }
                         }
                     }
@@ -155,6 +152,5 @@ namespace Test
                 }
             }
         }
-
     }
 }
