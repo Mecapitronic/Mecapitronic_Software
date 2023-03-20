@@ -1,8 +1,13 @@
 ﻿using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Drawing;
 using System.IO.Ports;
+using System.Linq;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Input;
 
 namespace Test
 {
@@ -21,27 +26,40 @@ namespace Test
         }
         #endregion
 
-        private ObservableCollection<string> mSerialPortList = new ObservableCollection<string>();
-        public ObservableCollection<string> SerialPortList
-        {
-            get { return mSerialPortList; }
-            set
-            {
-                mSerialPortList = value;
-                OnPropertyChanged("SerialPortList");
-            }
-        }
-
         private SerialPort portSerie = new SerialPort();
+
+        ucVertex[] vertexList = new ucVertex[30];
+        ucRadarItem[] radarList = new ucRadarItem[360];
+
         public MainWindow()
         {
-            for (int i = 0; i < 360; i++)
-            {
-                Lidar.Add(new PolarPoint(0, 0));
-                //Déclaration du DataContext
-                DataContext = this;
-            }
+            DataContext = this;
             InitializeComponent();
+
+            for (int i = 0; i < vertexList.Length; i++)
+            {
+                vertexList[i] = new ucVertex();
+                vertexList[i].ID = i;
+                myCanvas.Children.Add(vertexList[i]);
+                vertexList[i].Visibility = Visibility.Visible;
+            }
+
+            for (int i = 0; i < radarList.Length; i++)
+            {
+                radarList[i] = new ucRadarItem();
+                myCanvas.Children.Add(radarList[i]);
+                radarList[i].Visibility = Visibility.Visible;
+            }
+                color[0] = System.Windows.Media.Brushes.Blue;
+                color[1] = System.Windows.Media.Brushes.Green;
+                color[2] = System.Windows.Media.Brushes.Yellow;
+                color[3] = System.Windows.Media.Brushes.Red;
+                color[4] = System.Windows.Media.Brushes.Black;
+                color[5] = System.Windows.Media.Brushes.Azure;
+                color[6] = System.Windows.Media.Brushes.Violet;
+                color[7] = System.Windows.Media.Brushes.YellowGreen;
+                color[8] = System.Windows.Media.Brushes.Tomato;
+                color[9] = System.Windows.Media.Brushes.LightGray;
         }
 
         private void btSerialOpen_Click(object sender, RoutedEventArgs e)
@@ -85,24 +103,13 @@ namespace Test
         {
             portSerie.Close();
             data_received = "";
-            for (int i = 0; i < Lidar.Count; i++)
-            {
-                Lidar[i].Radius = 0;
-                OnPropertyChanged("Lidar");
-            }
         }
         private string data_received = "";
-        private ObservableCollection<PolarPoint> mlidar = new ObservableCollection<PolarPoint>();
-        public ObservableCollection<PolarPoint> Lidar
-        {
-            get { return mlidar; }
-            set
-            {
-                mlidar = value;
-                OnPropertyChanged("Lidar");
-            }
-        }
         int counter = 0;
+        int counter2 = 0;
+        float last = 0;
+        int counter3 = 0;
+        System.Windows.Media.Brush[] color = new System.Windows.Media.Brush[10];
         private void SerialDataReceived(object sender, SerialDataReceivedEventArgs e)
         {
             if (portSerie.IsOpen)
@@ -139,16 +146,32 @@ namespace Test
                                 float.TryParse(data[i++].Replace('.', ','), out y);
 
                                 angle /= 100f;
-                                Lidar[counter].AngleDeg = angle;
-                                Lidar[counter].Radius = dist;
-                                OnPropertyChanged("Lidar");
+                                Application.Current.Dispatcher.Invoke(new Action(() => {
+                                    radarList[counter].Angle = (int)angle;
+                                    radarList[counter].Distance = dist;
+                                    if (Math.Abs(last - angle) > 12)
+                                    {
+                                        counter3++;
+                                        if (counter3 >= color.Length)
+                                        { counter3 = 0; }
+                                    }
+                                    radarList[counter].Color = color[counter3];
+                                    last = angle;
+                                    vertexList[counter2].Xpixel = x + 500;
+                                    vertexList[counter2].Ypixel = y + 500;
+                                }));
+
                                 counter++;
-                                if (counter >= Lidar.Count)
+                                if (counter >= radarList.Length)
                                 { counter = 0; }
+
+                                counter2++;
+                                if (counter2 >= vertexList.Length)
+                                { counter2 = 0; }
+
                             }
                         }
                     }
-                    OnPropertyChanged("Lidar");
                 }
             }
         }
