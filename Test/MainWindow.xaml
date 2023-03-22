@@ -7,32 +7,31 @@
         xmlns:sys="clr-namespace:System;assembly=mscorlib"
         x:Class="Test.MainWindow"
         mc:Ignorable="d"
-        Title="MainWindow" Height="1200" MinWidth="1000">
-    <StackPanel>
-        <StackPanel x:Name="SerialConfig" Orientation="Vertical" Width="200" HorizontalAlignment="Left">
-            <StackPanel Orientation="Horizontal">
-                <Label Content="Port Série" Width="80"/>
-                <TextBox x:Name="tbPort" Width="80" TextAlignment="Center" VerticalAlignment="Center" IsEnabled="True">COM14</TextBox>
-                <Button x:Name="btSerialOpen" Content="Open" Width="40" Click="btSerialOpen_Click"/>
-            </StackPanel>
-            <StackPanel Orientation="Horizontal">
-                <Label Content="Baud Rate" Width="80"/>
-                <ComboBox x:Name="cbSerialBaudRate" Width="80" IsSynchronizedWithCurrentItem="True" SelectedIndex="5">
-                    <ComboBox.ItemsSource>
-                        <x:Array Type="{x:Type sys:Int32}">
-                            <sys:Int32>9600</sys:Int32>
-                            <sys:Int32>19200</sys:Int32>
-                            <sys:Int32>38400</sys:Int32>
-                            <sys:Int32>115200</sys:Int32>
-                            <sys:Int32>125000</sys:Int32>
-                            <sys:Int32>230400</sys:Int32>
-                            <sys:Int32>250000</sys:Int32>
-                            <sys:Int32>500000</sys:Int32>
-                        </x:Array>
-                    </ComboBox.ItemsSource>
-                </ComboBox>
-                <Button x:Name="btSerialClose" Content="Close" Width="40" Click="btSerialClose_Click"/>
-            </StackPanel>
+        Title="MainWindow" Height="1050" Width="1100">
+    <StackPanel Orientation="Horizontal" Width="auto" Height="auto">
+        <StackPanel x:Name="SerialConfig" Orientation="Vertical" Width="auto" HorizontalAlignment="Center">
+            <Label Content="Port Série" Width="80"/>
+            <TextBox x:Name="tbPort" Width="80" TextAlignment="Center" VerticalAlignment="Center" IsEnabled="True">COM14</TextBox>
+            <Separator Margin="5" />
+            <Label Content="Baud Rate" Width="80"/>
+            <ComboBox x:Name="cbSerialBaudRate" Width="80" IsSynchronizedWithCurrentItem="True" SelectedIndex="5">
+                <ComboBox.ItemsSource>
+                    <x:Array Type="{x:Type sys:Int32}">
+                        <sys:Int32>9600</sys:Int32>
+                        <sys:Int32>19200</sys:Int32>
+                        <sys:Int32>38400</sys:Int32>
+                        <sys:Int32>115200</sys:Int32>
+                        <sys:Int32>125000</sys:Int32>
+                        <sys:Int32>230400</sys:Int32>
+                        <sys:Int32>250000</sys:Int32>
+                        <sys:Int32>500000</sys:Int32>
+                    </x:Array>
+                </ComboBox.ItemsSource>
+            </ComboBox>
+            <Separator Margin="5"/>
+            <Button x:Name="btSerialOpen" Content="Open" Width="40" Click="btSerialOpen_Click"/>
+            <Separator Margin="5" />
+            <Button x:Name="btSerialClose" Content="Close" Width="40" Click="btSerialClose_Click"/>
         </StackPanel>
         <Canvas x:Name="myCanvas" Width="1000" Height="1000" Background="AliceBlue">
         </Canvas>
