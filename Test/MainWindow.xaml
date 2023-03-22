@@ -12,7 +12,7 @@
         <StackPanel x:Name="SerialConfig" Orientation="Vertical" Width="200" HorizontalAlignment="Left">
             <StackPanel Orientation="Horizontal">
                 <Label Content="Port Série" Width="80"/>
-                <TextBlock x:Name="tbPort" Width="80" TextAlignment="Center" VerticalAlignment="Center">COM6</TextBlock>
+                <TextBox x:Name="tbPort" Width="80" TextAlignment="Center" VerticalAlignment="Center" IsEnabled="True">COM14</TextBox>
                 <Button x:Name="btSerialOpen" Content="Open" Width="40" Click="btSerialOpen_Click"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal">

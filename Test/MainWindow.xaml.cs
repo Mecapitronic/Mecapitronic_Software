@@ -27,9 +27,10 @@ namespace Test
         #endregion
 
         private SerialPort portSerie = new SerialPort();
+        private const int LENGTH = 50;
 
-        ucVertex[] vertexList = new ucVertex[30];
-        ucRadarItem[] radarList = new ucRadarItem[360];
+        ucVertex[] vertexList = new ucVertex[LENGTH];
+        ucRadarItem[] radarList = new ucRadarItem[LENGTH];
 
         public MainWindow()
         {
@@ -133,7 +134,6 @@ namespace Test
                             if (data.Length == 5)
                             {
                                 int i = 0;
-                                int num = 0;
                                 float angle = 0;
                                 int dist = 0;
                                 int conf = 0;
