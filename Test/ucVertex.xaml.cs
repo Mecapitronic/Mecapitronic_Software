@@ -54,7 +54,7 @@ namespace Test
         public int ID
         {
             get { return id; }
-            set { id = value; text.Text = value.ToString(); OnPropertyChanged("ID"); }
+            set { id = value; OnPropertyChanged("ID"); }
         }
 
         private double _x = 0;
@@ -64,7 +64,7 @@ namespace Test
             set
             {
                 _x = value;
-                Canvas.SetLeft(this, Xpixel);
+                Canvas.SetLeft(this, Xpixel); textX.Text = ((int)value).ToString();
                 OnPropertyChanged("Xpixel");
                 OnPropertyChanged("Xmm");
             }
@@ -75,6 +75,7 @@ namespace Test
             set
             {
                 Xpixel = value * MapPixelHeight / 3000 - (double)this.Width / 2;
+                textX.Text = ((int)value).ToString();
                 OnPropertyChanged("Xmm");
             }
         }
@@ -86,7 +87,7 @@ namespace Test
             set
             {
                 _y = value;
-                Canvas.SetTop(this, Ypixel);
+                Canvas.SetTop(this, Ypixel); textY.Text = ((int)value).ToString();
                 OnPropertyChanged("Ypixel");
                 OnPropertyChanged("Ymm");
             }
@@ -97,6 +98,7 @@ namespace Test
             set
             {
                 Ypixel = MapPixelHeight - ((value * MapPixelHeight / 3000) + (double)this.Width / 2);
+                textY.Text = ((int)value).ToString();
                 OnPropertyChanged("Ymm");
             }
         }
