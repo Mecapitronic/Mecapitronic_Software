@@ -37,16 +37,16 @@
             </StackPanel>
             <StackPanel Orientation="Horizontal">
                 <Label Content="Baud Rate" Width="80"/>
-                <ComboBox x:Name="cbSerialBaudRate" Width="80" IsSynchronizedWithCurrentItem="True" SelectedIndex="6">
+                <ComboBox x:Name="cbSerialBaudRate" Width="80" IsSynchronizedWithCurrentItem="True" SelectedIndex="3">
                     <ComboBox.ItemsSource>
                         <x:Array Type="{x:Type sys:Int32}">
-                            <sys:Int32>2400</sys:Int32>
-                            <sys:Int32>4800</sys:Int32>
                             <sys:Int32>9600</sys:Int32>
                             <sys:Int32>19200</sys:Int32>
                             <sys:Int32>38400</sys:Int32>
+                            <sys:Int32>57600</sys:Int32>
                             <sys:Int32>115200</sys:Int32>
                             <sys:Int32>125000</sys:Int32>
+                            <sys:Int32>230400</sys:Int32>
                             <sys:Int32>250000</sys:Int32>
                         </x:Array>
                     </ComboBox.ItemsSource>
@@ -69,7 +69,7 @@
             <StackPanel Orientation="Horizontal">
                 <Label Content="Parity" Width="80"/>
                 <ComboBox x:Name="cbSerialParity" Width="80" IsSynchronizedWithCurrentItem="True"
-                          ItemsSource="{Binding Source={StaticResource EnumParity}}" SelectedIndex="1"/>
+                          ItemsSource="{Binding Source={StaticResource EnumParity}}" SelectedIndex="0"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal">
                 <Label Content="Stop Bits" Width="80"/>
