@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:Test"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
              xmlns:c="clr-namespace:CalcBinding;assembly=CalcBinding"
              mc:Ignorable="d"
              d:DesignHeight="100" d:DesignWidth="100"
@@ -25,10 +26,12 @@
                  Radius="{Binding Distance,FallbackValue=50}"
                  Stroke="Black"
                  StrokeThickness="1"
-                 DrawType="7"
+                 DrawType="3"
                  Opacity="1"
                  />
-        <TextBlock x:Name="lbl" Height="20" Width="50" Text="{Binding Radius, ElementName=arcII, FallbackValue=1500}" HorizontalAlignment="Right"
-               Background="Transparent" Foreground="Red" FontFamily="Consolas" FontSize="10" TextAlignment="Right" VerticalAlignment="Center"></TextBlock>
+        <TextBlock Height="20" Width="40" Text="{c:Binding Distance, StringFormat={}{0:n0}}" HorizontalAlignment="Right"
+               Background="Transparent" Foreground="Green" FontFamily="Consolas" FontSize="12" TextAlignment="Right" VerticalAlignment="Center"/>
+        <TextBlock Height="20" Width="40" Text="{c:Binding Angle, StringFormat={}{0:n0}}" HorizontalAlignment="Right"
+               Background="Transparent" Foreground="Red" FontFamily="Consolas" FontSize="12" TextAlignment="Right" VerticalAlignment="Center" Margin="0,0,40,0"/>
     </Grid>
 </UserControl>

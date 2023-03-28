@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.IO.Ports;
 using System.Linq;
+using System.Reflection.Metadata;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -27,7 +28,7 @@ namespace Test
         #endregion
 
         private SerialPort portSerie = new SerialPort();
-        private const int LENGTH = 50;
+        private const int LENGTH = 200;
 
         ucVertex[] vertexList = new ucVertex[LENGTH];
         ucRadarItem[] radarList = new ucRadarItem[LENGTH];
@@ -42,14 +43,14 @@ namespace Test
                 vertexList[i] = new ucVertex();
                 vertexList[i].ID = i;
                 myCanvas.Children.Add(vertexList[i]);
-                vertexList[i].Visibility = Visibility.Visible;
+                vertexList[i].Visibility = Visibility.Collapsed;
             }
 
             for (int i = 0; i < radarList.Length; i++)
             {
                 radarList[i] = new ucRadarItem();
                 myCanvas.Children.Add(radarList[i]);
-                radarList[i].Visibility = Visibility.Visible;
+                radarList[i].Visibility = Visibility.Collapsed;
             }
             color[0] = System.Windows.Media.Brushes.Blue;
             color[1] = System.Windows.Media.Brushes.Green;
@@ -106,11 +107,8 @@ namespace Test
             data_received = "";
         }
         private string data_received = "";
-        int counter = 0;
-        int counter2 = 0;
-        float last = 0;
-        int lastnum = 0;
-        int counter3 = 0;
+        int lastnum1 = 0;
+        int lastnum2 = 0;
         System.Windows.Media.Brush[] color = new System.Windows.Media.Brush[10];
         private void SerialDataReceived(object sender, SerialDataReceivedEventArgs e)
         {
@@ -132,57 +130,65 @@ namespace Test
                         if (dataSplited[0].Contains(';'))
                         {
                             String[] data = dataSplited[0].Split(';');
-                            if (data.Length >= 6)
+                            if (data.Length == 4)
                             {
                                 int i = 0;
                                 int num = 0;
                                 float angle = 0;
                                 int dist = 0;
                                 int conf = 0;
-                                float x, y = 0;
+                                int.TryParse(data[i++], out num);
                                 float.TryParse(data[i++].Replace('.', ','), out angle);
                                 int.TryParse(data[i++], out dist);
                                 int.TryParse(data[i++], out conf);
+
+                                angle /= 100f;
+                                angle = 360 - angle;
+                                Application.Current.Dispatcher.Invoke(new Action(() =>
+                                {
+                                    if (num == 0)
+                                    {
+                                        for (int j = 0; j < radarList.Length; j++)
+                                        {
+                                            if (radarList[j].Distance == 0 && radarList[j].Angle == 0) break;
+                                            radarList[j].Angle = 0;
+                                            radarList[j].Distance = 0;
+                                            //radarList[j].Visibility = Visibility.Collapsed;
+                                        }
+                                    }
+                                    radarList[num].Angle = angle;
+                                    radarList[num].Distance = dist;
+                                    radarList[num].Visibility = Visibility.Visible;
+                                    lastnum1 = num;
+                                }));
+
+                            }
+                            else if (data.Length == 3)
+                            {
+                                int i = 0;
+                                int num = 0;
+                                float x, y = 0;
                                 int.TryParse(data[i++], out num);
                                 float.TryParse(data[i++].Replace('.', ','), out x);
                                 float.TryParse(data[i++].Replace('.', ','), out y);
-
-                                angle /= 100f;
                                 Application.Current.Dispatcher.Invoke(new Action(() =>
-                                {          
-                                    if(num==0)
+                                {
+                                    if (num == 0)
                                     {
-                                        for (int j = 0; j < lastnum*2; j++)
+                                        for (int j = 0; j < vertexList.Length; j++)
                                         {
-
-                                            radarList[j].Angle = 0;
-                                            radarList[j].Distance = 0;
-                                            vertexList[j].Xpixel =0;
+                                            if (vertexList[j].Xpixel == 0 && vertexList[j].Ypixel == 0) break;
+                                            vertexList[j].Xpixel = 0;
                                             vertexList[j].Ypixel = 0;
+                                            //vertexList[j].Visibility = Visibility.Collapsed;
                                         }
                                     }
-                                    radarList[num].Angle = (int)angle;
-                                    radarList[num].Distance = dist;
-                                    if (Math.Abs(last - angle) > 12)
-                                    {
-                                        counter3++;
-                                        if (counter3 >= color.Length)
-                                        { counter3 = 0; }
-                                    }
-                                    radarList[num].Color = color[counter3];
-                                    last = angle;
-                                    vertexList[num].Xpixel = x + 500;
-                                    vertexList[num].Ypixel = y + 500;
+                                    vertexList[num].Xpixel = 500 + x;
+                                    vertexList[num].Ypixel = 500 + y;
+                                    vertexList[num].Visibility = Visibility.Visible;
+                                    lastnum2 = num;
+
                                 }));
-
-                                counter++;
-                                if (counter >= radarList.Length)
-                                { counter = 0; }
-
-                                counter2++;
-                                if (counter2 >= vertexList.Length)
-                                { counter2 = 0; }
-                                lastnum = num;
                             }
                         }
                     }

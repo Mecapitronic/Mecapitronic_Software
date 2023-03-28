@@ -5,7 +5,15 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:Test"
              mc:Ignorable="d" Width="20" Height="20" MouseLeftButtonDown="myVertex_MouseEnter" MouseRightButtonDown="myVertex_MouseLeave">
-    <Grid>
+    <Grid RenderTransformOrigin="0.5,0.5">
+        <Grid.RenderTransform>
+            <TransformGroup>
+                <ScaleTransform/>
+                <SkewTransform/>
+                <RotateTransform Angle="90"/>
+                <TranslateTransform/>
+            </TransformGroup>
+        </Grid.RenderTransform>
         <Rectangle x:Name="rect" Fill="Black" Opacity="0.3"
                    RadiusX="2" RadiusY="2" Margin="0" StrokeThickness="2" Stroke="Black"/>
         <TextBlock x:Name="textX" Text="0" FontSize="10" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="0,8,0,0" />
