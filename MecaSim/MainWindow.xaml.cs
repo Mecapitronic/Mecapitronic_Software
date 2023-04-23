@@ -116,82 +116,60 @@ namespace MecaSim
         private void FwInterface_UIEvent(object sender, MyEventArgs e)
         {
             int i = 0;
-
-            if (LidarForcing.IsChecked == true)
+            foreach (var vertex in vertexList)
             {
-                foreach (var vertex in vertexList)
+                FirmwareRobot.t_vertex vertexR = FirmwareRobot.GetVertex(i);
+                vertex.Xmm = vertexR.point.x;
+                vertex.Ymm = vertexR.point.y;
+                vertex.UpdateAdjacency(vertexR.adjacency);
+                i++;
+            }
+            i = 0;
+            foreach (var segment in adjacencySegmentList)
+            {
+                if (vertexList[0].IsAdjacentTo(i))
                 {
-                    FirmwareRobot.t_vertex vertexR = FirmwareRobot.GetVertex(i);
-                    vertex.Xmm = vertexR.point.x;
-                    vertex.Ymm = vertexR.point.y;
-                    vertex.UpdateAdjacency(vertexR.adjacency);
-                    i++;
+                    segment.X1mm = vertexList[0].Xmm;
+                    segment.Y1mm = vertexList[0].Ymm;
+                    segment.X2mm = vertexList[i].Xmm;
+                    segment.Y2mm = vertexList[i].Ymm;
+                    segment.Visibility = Visibility.Visible;
                 }
-                i = 0;
-                foreach (var segment in adjacencySegmentList)
+                else
                 {
-                    if (vertexList[0].IsAdjacentTo(i))
-                    {
-                        segment.X1mm = vertexList[0].Xmm;
-                        segment.Y1mm = vertexList[0].Ymm;
-                        segment.X2mm = vertexList[i].Xmm;
-                        segment.Y2mm = vertexList[i].Ymm;
-                        segment.Visibility = Visibility.Visible;
-                    }
-                    else
-                    {
-                        segment.Visibility = Visibility.Collapsed;
-                    }
-                    i++;
+                    segment.Visibility = Visibility.Collapsed;
                 }
-                foreach (var obstacle in obstacleList)
+                i++;
+            }
+            foreach (var obstacle in obstacleList)
+            {
+                if (obstacle.Radius == 0 && obstacle.Visibility == Visibility.Visible)
                 {
-                    if (obstacle.Radius == 0 && obstacle.Visibility == Visibility.Visible)
-                    {
-                        obstacle.Xmm = 0;
-                        obstacle.Ymm = 0;
-                        obstacle.Visibility = Visibility.Collapsed;
-                    }
+                    obstacle.Xmm = 0;
+                    obstacle.Ymm = 0;
+                    obstacle.Visibility = Visibility.Collapsed;
                 }
+            }
 
-                if (Robot != null && Robot_2 != null & (bool)Fake_Robot_2.IsChecked)
+            if (Robot != null && Robot_2 != null & (bool)Fake_Robot_2.IsChecked)
+            {
+                double dist = Math.Sqrt((Robot_2.Xmm - Robot.Xmm) * (Robot_2.Xmm - Robot.Xmm) + (Robot_2.Ymm - Robot.Ymm) * (Robot_2.Ymm - Robot.Ymm));
+
+                double angle;
+                angle = Math.Atan2(Robot_2.Ymm - Robot.Ymm, Robot_2.Xmm - Robot.Xmm) * 180 / Math.PI;
+                angle -= Robot.Angle;
+
+                while (angle > 180) angle -= 360;
+                while (angle < -180) angle += 360;
+                
+                if (FwInterface.threadIsRunning)
                 {
-                    double dist = Math.Sqrt((Robot_2.Xmm - Robot.Xmm) * (Robot_2.Xmm - Robot.Xmm) + (Robot_2.Ymm - Robot.Ymm) * (Robot_2.Ymm - Robot.Ymm));
-
-                    double angle;
-                    angle = Math.Atan2(Robot_2.Ymm - Robot.Ymm, Robot_2.Xmm - Robot.Xmm) * 180 / Math.PI;
-                    angle -= Robot.Angle;
-
-                    while (angle > 180) angle -= 360;
-                    while (angle < -180) angle += 360;
-
-                    //double delta_angle = Math.Atan2(80 / 2, dist) * 180 / Math.PI; //rayon du mat de balise
-                    for (int j = 0; j < Robot.LidarLength(); j++)
-                    {
-                        if (Robot.GetLidarAngle(j) - 12.5 < angle && angle < Robot.GetLidarAngle(j) + 12.5 && dist < 1500)
-                        {
-                            Robot.SetLidar(j, dist);
-                            if (FwInterface.threadIsRunning)
-                            {
                     //byte[] toSend = { 0x21, 0, 0, 0, 0, 0, 0xA0 };
                     //toSend[1] = (byte)(Robot_2.Xmm%256);
                     //toSend[2] = (byte)(Robot_2.Xmm << 8);
                     String toSend = "01"+";"+((int)Robot_2.Xmm).ToString()+";"+ ((int)Robot_2.Ymm).ToString()+'\n';
                     StringBuilder txMessage = new StringBuilder(toSend);
                     FirmwareRobot.SendUART2(txMessage);
-                        }
-                        else
-                        {
-                            Robot.SetLidar(j, 0);
-                            /*if (FwInterface.threadIsRunning)
-                            {
-                                byte[] toSend = { 0, 0 };
-                                toSend[0] = (byte)(j + 240);
-                                toSend[1] = (byte)(1500 / 10);
-                                FirmwareRobot.SendUART2(toSend, 2);
-                            }*/
-                        }
-                    }
                 }
             }
         }
@@ -255,14 +233,14 @@ namespace MecaSim
                         if (dataSplited.Length > 3 && dataSplited[3] != "")
                         {
                             double var_out1, var_out2, var_out3;
-                            String[] lidarSplited = dataSplited[3].Split(',');
-                            for (int j = 0; j < lidarSplited.Length; j += 3)
+                            String[] obstacleSplited = dataSplited[3].Split(',');
+                            for (int j = 0; j < obstacleSplited.Length; j += 3)
                             {
-                                if (double.TryParse(lidarSplited[j], out var_out1))
+                                if (double.TryParse(obstacleSplited[j], out var_out1))
                                 {
-                                    if (double.TryParse(lidarSplited[j + 1], out var_out2))
+                                    if (double.TryParse(obstacleSplited[j + 1], out var_out2))
                                     {
-                                        if (double.TryParse(lidarSplited[j + 2], out var_out3))
+                                        if (double.TryParse(obstacleSplited[j + 2], out var_out3))
                                         {
                                             Application.Current.Dispatcher.Invoke(new Action(() =>
                                             {
@@ -399,13 +377,13 @@ namespace MecaSim
             }
         }
 
-        private void LidarForcing_Checked(object sender, RoutedEventArgs e)
+        private void SensorsForcing_Checked(object sender, RoutedEventArgs e)
         {
-            spLidarForcing.IsEnabled = true;
+            spSensorsForcing.IsEnabled = true;
         }
-        private void LidarForcing_Unchecked(object sender, RoutedEventArgs e)
+        private void SensorsForcing_Unchecked(object sender, RoutedEventArgs e)
         {
-            spLidarForcing.IsEnabled = false;
+            spSensorsForcing.IsEnabled = false;
         }
 
         private void OnMouseEnterMapObject(object sender, MouseButtonEventArgs e)

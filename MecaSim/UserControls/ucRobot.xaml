@@ -20,15 +20,15 @@
         <Grid.Background>
             <ImageBrush Stretch="Uniform" ImageSource="{StaticResource RobotImg}"/>
         </Grid.Background>
-        <local:ucRadarItem Distance="{Binding Lidar[0].Radius, ElementName=myRobot}" Angle="{Binding Lidar[0].AngleDeg, ElementName=myRobot}" Color="Red" Visibility="{Binding IsLidarVisible, ElementName=myRobot}"/>
-        <local:ucRadarItem Distance="{Binding Lidar[1].Radius, ElementName=myRobot}" Angle="{Binding Lidar[1].AngleDeg, ElementName=myRobot}" Color="Green" Visibility="{Binding IsLidarVisible, ElementName=myRobot}"/>
-        <local:ucRadarItem Distance="{Binding Lidar[2].Radius, ElementName=myRobot}" Angle="{Binding Lidar[2].AngleDeg, ElementName=myRobot}" Color="Yellow" Visibility="{Binding IsLidarVisible, ElementName=myRobot}"/>
-        <local:ucRadarItem Distance="{Binding Lidar[3].Radius, ElementName=myRobot}" Angle="{Binding Lidar[3].AngleDeg, ElementName=myRobot}" Color="Blue" Visibility="{Binding IsLidarVisible, ElementName=myRobot}"/>
-        <local:ucRadarItem Distance="{Binding Lidar[4].Radius, ElementName=myRobot}" Angle="{Binding Lidar[4].AngleDeg, ElementName=myRobot}" Color="Red" Visibility="{Binding IsLidarVisible, ElementName=myRobot}"/>
-        <local:ucRadarItem Distance="{Binding Lidar[5].Radius, ElementName=myRobot}" Angle="{Binding Lidar[5].AngleDeg, ElementName=myRobot}" Color="Green" Visibility="{Binding IsLidarVisible, ElementName=myRobot}"/>
-        <local:ucRadarItem Distance="{Binding Lidar[6].Radius, ElementName=myRobot}" Angle="{Binding Lidar[6].AngleDeg, ElementName=myRobot}" Color="Yellow" Visibility="{Binding IsLidarVisible, ElementName=myRobot}"/>
-        <local:ucRadarItem Distance="{Binding Lidar[7].Radius, ElementName=myRobot}" Angle="{Binding Lidar[7].AngleDeg, ElementName=myRobot}" Color="Blue" Visibility="{Binding IsLidarVisible, ElementName=myRobot}"/>
-        <local:ucRadarItem Distance="{Binding Lidar[8].Radius, ElementName=myRobot}" Angle="{Binding Lidar[8].AngleDeg, ElementName=myRobot}" Color="Blue" Visibility="{Binding IsLidarVisible, ElementName=myRobot}"/>
-        <local:ucRadarItem Distance="{Binding Lidar[9].Radius, ElementName=myRobot}" Angle="{Binding Lidar[9].AngleDeg, ElementName=myRobot}" Color="Blue" Visibility="{Binding IsLidarVisible, ElementName=myRobot}"/>
+        <local:ucRadarItem Distance="{Binding Sensors[0].Radius, ElementName=myRobot}" Angle="{Binding Sensors[0].AngleDeg, ElementName=myRobot}" Color="Red" Visibility="{Binding IsSensorsVisible, ElementName=myRobot}"/>
+        <local:ucRadarItem Distance="{Binding Sensors[1].Radius, ElementName=myRobot}" Angle="{Binding Sensors[1].AngleDeg, ElementName=myRobot}" Color="Green" Visibility="{Binding IsSensorsVisible, ElementName=myRobot}"/>
+        <local:ucRadarItem Distance="{Binding Sensors[2].Radius, ElementName=myRobot}" Angle="{Binding Sensors[2].AngleDeg, ElementName=myRobot}" Color="Yellow" Visibility="{Binding IsSensorsVisible, ElementName=myRobot}"/>
+        <local:ucRadarItem Distance="{Binding Sensors[3].Radius, ElementName=myRobot}" Angle="{Binding Sensors[3].AngleDeg, ElementName=myRobot}" Color="Blue" Visibility="{Binding IsSensorsVisible, ElementName=myRobot}"/>
+        <local:ucRadarItem Distance="{Binding Sensors[4].Radius, ElementName=myRobot}" Angle="{Binding Sensors[4].AngleDeg, ElementName=myRobot}" Color="Red" Visibility="{Binding IsSensorsVisible, ElementName=myRobot}"/>
+        <local:ucRadarItem Distance="{Binding Sensors[5].Radius, ElementName=myRobot}" Angle="{Binding Sensors[5].AngleDeg, ElementName=myRobot}" Color="Green" Visibility="{Binding IsSensorsVisible, ElementName=myRobot}"/>
+        <local:ucRadarItem Distance="{Binding Sensors[6].Radius, ElementName=myRobot}" Angle="{Binding Sensors[6].AngleDeg, ElementName=myRobot}" Color="Yellow" Visibility="{Binding IsSensorsVisible, ElementName=myRobot}"/>
+        <local:ucRadarItem Distance="{Binding Sensors[7].Radius, ElementName=myRobot}" Angle="{Binding Sensors[7].AngleDeg, ElementName=myRobot}" Color="Blue" Visibility="{Binding IsSensorsVisible, ElementName=myRobot}"/>
+        <local:ucRadarItem Distance="{Binding Sensors[8].Radius, ElementName=myRobot}" Angle="{Binding Sensors[8].AngleDeg, ElementName=myRobot}" Color="Blue" Visibility="{Binding IsSensorsVisible, ElementName=myRobot}"/>
+        <local:ucRadarItem Distance="{Binding Sensors[9].Radius, ElementName=myRobot}" Angle="{Binding Sensors[9].AngleDeg, ElementName=myRobot}" Color="Blue" Visibility="{Binding IsSensorsVisible, ElementName=myRobot}"/>
     </Grid>
 </UserControl>

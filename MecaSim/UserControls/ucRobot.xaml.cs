@@ -26,7 +26,7 @@ namespace MecaSim.UserControls
         {
             for (int i = 0; i < 10; i++)
             {
-                Lidar.Add(new PolarPoint(0, i * 20 - 90));
+                Sensors.Add(new PolarPoint(0, i * 20 - 90));
             }
             InitializeComponent();
             //Déclaration du DataContext
@@ -128,41 +128,41 @@ namespace MecaSim.UserControls
             }
         }
 
-        #region Lidar Binding
-        private Visibility isLidarVisible = Visibility.Visible;
-        public Visibility IsLidarVisible
+        #region Sensors Binding
+        private Visibility isSensorsVisible = Visibility.Visible;
+        public Visibility IsSensorsVisible
         {
-            get { return isLidarVisible; }
-            set { isLidarVisible = value; OnPropertyChanged("IsLidarVisible"); }
+            get { return isSensorsVisible; }
+            set { isSensorsVisible = value; OnPropertyChanged("IsSensorsVisible"); }
         }
 
-        private List<PolarPoint> lidarList = new List<PolarPoint>();
+        private List<PolarPoint> sensorsList = new List<PolarPoint>();
         /// <summary>
         /// /!\ ONLY USED FOR XAML UI, USE METHOD TO ACCES IT /!\ 
         /// </summary>
-        public List<PolarPoint> Lidar
+        public List<PolarPoint> Sensors
         {
             // /!\ ONLY USED FOR XAML UI, USE METHOD TO ACCES IT /!\ 
-            get { return lidarList; }
-            set { lidarList = value; }
+            get { return sensorsList; }
+            set { sensorsList = value; }
         }
 
-        public int LidarLength() { return Lidar.Count; }
+        public int SensorsLength() { return Sensors.Count; }
 
-        public double GetLidarRadius(int index)
+        public double GetSensorsRadius(int index)
         {
-            return Lidar[index].Radius;
+            return Sensors[index].Radius;
         }
 
-        public double GetLidarAngle(int index)
+        public double GetSensorsAngle(int index)
         {
-            return Lidar[index].AngleDeg;
+            return Sensors[index].AngleDeg;
         }
 
-        public void SetLidar(int index, double radius)
+        public void SetSensors(int index, double radius)
         {
-            Lidar[index].Radius = radius;
-            OnPropertyChanged("Lidar");
+            Sensors[index].Radius = radius;
+            OnPropertyChanged("Sensors");
         }
         #endregion
 
