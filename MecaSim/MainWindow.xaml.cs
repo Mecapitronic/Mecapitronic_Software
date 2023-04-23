@@ -3,6 +3,7 @@ using MecaSim.UserControls;
 using Microsoft.Win32;
 using System;
 using System.Diagnostics;
+using System.Text;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -172,11 +173,12 @@ namespace MecaSim
                             Robot.SetLidar(j, dist);
                             if (FwInterface.threadIsRunning)
                             {
-                                byte[] toSend = { 0, 0 };
-                                toSend[0] = (byte)(j + 240);
-                                toSend[1] = (byte)(dist / 10);
-                                FirmwareRobot.SendUART2(toSend, 2);
-                            }
+                    //byte[] toSend = { 0x21, 0, 0, 0, 0, 0, 0xA0 };
+                    //toSend[1] = (byte)(Robot_2.Xmm%256);
+                    //toSend[2] = (byte)(Robot_2.Xmm << 8);
+                    String toSend = "01"+";"+((int)Robot_2.Xmm).ToString()+";"+ ((int)Robot_2.Ymm).ToString()+'\n';
+                    StringBuilder txMessage = new StringBuilder(toSend);
+                    FirmwareRobot.SendUART2(txMessage);
                         }
                         else
                         {
