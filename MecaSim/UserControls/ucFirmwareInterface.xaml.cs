@@ -83,23 +83,23 @@ namespace MecaSim.UserControls
                 int capacity = 128;
                 text = new StringBuilder(capacity);
                 FirmwareRobot.GetLCDText(0, text);
-                if (text.Length > 0)
-                    Ligne_1.Content = text.ToString(0, 20);
+                if (text.Length > 0 && text.Length <=20)
+                    Ligne_1.Content = text.ToString();
 
                 text = new StringBuilder(capacity);
                 FirmwareRobot.GetLCDText(1, text);
-                if (text.Length > 0)
-                    Ligne_2.Content = text.ToString(0, 20);
+                if (text.Length > 0 && text.Length <= 20)
+                    Ligne_2.Content = text.ToString();
 
                 text = new StringBuilder(capacity);
                 FirmwareRobot.GetLCDText(2, text);
-                if (text.Length > 0)
-                    Ligne_3.Content = text.ToString(0, 20);
+                if (text.Length > 0 && text.Length <= 20)
+                    Ligne_3.Content = text.ToString();
 
                 text = new StringBuilder(capacity);
                 FirmwareRobot.GetLCDText(3, text);
-                if (text.Length > 0)
-                    Ligne_4.Content = text.ToString(0, 20);
+                if (text.Length > 0 && text.Length <= 20)
+                    Ligne_4.Content = text.ToString();
 
                 int time = FirmwareRobot.GetTime();
 
