@@ -121,12 +121,15 @@ namespace MecaSim.UserControls
                 threadFirmware.Start();
                 threadIsRunning = true;
                 Thread.Sleep(1);
-                Start.IsEnabled = true;
-                Start.IsChecked = false;
+                //Start.IsEnabled = true;
+                //Start.IsChecked = false;
                 btTxUpdate.IsEnabled = true;
-                TeamColorA.IsEnabled = true;
-                TeamColorB.IsEnabled = true;
-                ModeTest.IsEnabled = true;
+                //TeamColorA.IsEnabled = true;
+                //TeamColorB.IsEnabled = true;
+                //ModeTest.IsEnabled = true;
+                FirmwareRobot.SetStartPin((bool)Start.IsChecked);
+                FirmwareRobot.SetModePin((bool)ModeTest.IsChecked);
+                FirmwareRobot.SetSelectPin(!(bool)TeamColorA.IsChecked);
             }
         }
         public void StopFirmwareRobot()
@@ -142,23 +145,23 @@ namespace MecaSim.UserControls
         private void OnOff_Unchecked(object sender, RoutedEventArgs e)
         {
             StopFirmwareRobot();
-            Start.IsChecked = false;
-            Start.IsEnabled = false;
+            //Start.IsChecked = false;
+            //Start.IsEnabled = false;
             btTxUpdate.IsEnabled = false;
-            TeamColorA.IsEnabled = false;
-            TeamColorB.IsEnabled = false;
-            ModeTest.IsChecked = false;
-            ModeTest.IsEnabled = false;
+            //TeamColorA.IsEnabled = false;
+            //TeamColorB.IsEnabled = false;
+            //ModeTest.IsChecked = false;
+            //ModeTest.IsEnabled = false;
         }
 
         private void Start_Checked(object sender, RoutedEventArgs e)
         {
             FirmwareRobot.SetStartPin(true);
-            Start.IsEnabled = false;
-            TeamColorA.IsEnabled = false;
-            TeamColorB.IsEnabled = false;
+            //Start.IsEnabled = false;
+            //TeamColorA.IsEnabled = false;
+            //TeamColorB.IsEnabled = false;
             //btTxUpdate.IsEnabled = false;
-            ModeTest.IsEnabled = false;
+            //ModeTest.IsEnabled = false;
         }
 
         private void Start_Unchecked(object sender, RoutedEventArgs e)
