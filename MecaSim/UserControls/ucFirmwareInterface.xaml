@@ -25,7 +25,7 @@
                           Style="{StaticResource ToggleButtonStyle}" IsEnabled="False"/>
             </StackPanel>
             <StackPanel Orientation="Vertical" Margin="10,0,0,0">
-                <RadioButton x:Name="TeamColorA" Content="Equipe Verte" Style="{StaticResource RadioButtonStyle}" Checked="TeamColorA_Checked" IsEnabled="False"/>
+                <RadioButton x:Name="TeamColorA" Content="Equipe Verte" Style="{StaticResource RadioButtonStyle}" Checked="TeamColorA_Checked" IsEnabled="False" IsChecked="True"/>
                 <RadioButton x:Name="TeamColorB" Content="Equipe Bleue" Style="{StaticResource RadioButtonStyle}" Checked="TeamColorB_Checked" IsEnabled="False"/>
             </StackPanel>
         </StackPanel>

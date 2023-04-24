@@ -185,13 +185,13 @@ namespace MecaSim.UserControls
         private void TeamColorA_Checked(object sender, RoutedEventArgs e)
         {
             FirmwareRobot.SetSelectPin(false);
-            TeamColorB.IsChecked = false;
+            if (TeamColorB != null) TeamColorB.IsChecked = false;
         }
 
         private void TeamColorB_Checked(object sender, RoutedEventArgs e)
         {
             FirmwareRobot.SetSelectPin(true);
-            TeamColorA.IsChecked = false;
+            if (TeamColorA != null) TeamColorA.IsChecked = false;
         }
 
         private void btTxUpdate_Click(object sender, RoutedEventArgs e)
