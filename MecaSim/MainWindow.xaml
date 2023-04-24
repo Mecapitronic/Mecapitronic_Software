@@ -21,14 +21,23 @@
                         <my:ucParam x:Name="A_Robot" Valeur="{Binding Angle, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  TxtApres="deg" TxtAvant="Angle 1" TxtAvantTop="False"/>
                     </StackPanel>
                     <Rectangle Fill="LightGray" Width="1" Margin="3"/>
+                    <TextBox x:Name="textBox_Mouse" Text="Map Mouse&#x0a;X:&#x0a;Y:" MinLines="3" MaxLines="3"/>
+                </StackPanel>
+                <Separator Margin="10"/>
+                <StackPanel Orientation="Horizontal" Margin="0">
                     <StackPanel Orientation="Vertical" Margin="0">
                         <ToggleButton x:Name="Fake_Robot_2" Content="Fake R2" IsChecked="False"
                           Style="{StaticResource ToggleButtonStyle}"/>
                         <my:ucParam x:Name="X_Robot_2" Valeur="{Binding Xmm, ElementName=Robot_2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Robot 2" TxtAvantTop="False"/>
                         <my:ucParam x:Name="Y_Robot_2" Valeur="{Binding Ymm, ElementName=Robot_2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot 2" TxtAvantTop="False"/>
                     </StackPanel>
+                    <StackPanel Orientation="Vertical" Margin="0">
+                        <ToggleButton x:Name="Fake_Robot_3" Content="Fake R3" IsChecked="False"
+                          Style="{StaticResource ToggleButtonStyle}"/>
+                        <my:ucParam x:Name="X_Robot_3" Valeur="{Binding Xmm, ElementName=Robot_3, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Robot 3" TxtAvantTop="False"/>
+                        <my:ucParam x:Name="Y_Robot_3" Valeur="{Binding Ymm, ElementName=Robot_3, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot 3" TxtAvantTop="False"/>
+                    </StackPanel>
                 </StackPanel>
-                <TextBox x:Name="textBox_Mouse" Text="Map Mouse&#x0a;X:&#x0a;Y:" MinLines="3" MaxLines="3"/>
                 <Separator Margin="10"/>
                 <ToggleButton x:Name="SensorsForcing" Content="Force Sensors" IsChecked="False"
                           Checked="SensorsForcing_Checked" Unchecked="SensorsForcing_Unchecked"
@@ -142,6 +151,8 @@
                     <my:ucRobot x:Name="Robot" Radiusmm="130" IsSensorsVisible="Visible" MoveEvent="Robot_MoveEvent" Xmm="225" Ymm="225" Angle="0" Panel.ZIndex="2"/>
                     <my:ucMapObject x:Name="Robot_2" HeightMM="200" WidthMM="200" MoveEvent="Robot_MoveEvent" Xmm="1775" Ymm="225" Angle="180" Background="Red" Opacity="0.5" Panel.ZIndex="2"
                                     Visibility="{c:Binding IsChecked, ElementName=Fake_Robot_2}"/>
+                    <my:ucMapObject x:Name="Robot_3" HeightMM="200" WidthMM="200" MoveEvent="Robot_MoveEvent" Xmm="1775" Ymm="1875" Angle="180" Background="Red" Opacity="0.5" Panel.ZIndex="2"
+                                    Visibility="{c:Binding IsChecked, ElementName=Fake_Robot_3}"/>
                 </Canvas>
             </ScrollViewer>
             <my:ucFirmwareInterface x:Name="FwInterface" Margin="3,0,3,0" UARTEvent="FwInterface_UARTEvent" UIEvent="FwInterface_UIEvent"/>

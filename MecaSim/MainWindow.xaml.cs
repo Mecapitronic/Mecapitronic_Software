@@ -151,23 +151,36 @@ namespace MecaSim
                 }
             }
 
-            if (Robot != null && Robot_2 != null & (bool)Fake_Robot_2.IsChecked)
+            if (Robot != null)
             {
-                double dist = Math.Sqrt((Robot_2.Xmm - Robot.Xmm) * (Robot_2.Xmm - Robot.Xmm) + (Robot_2.Ymm - Robot.Ymm) * (Robot_2.Ymm - Robot.Ymm));
-
-                double angle;
-                angle = Math.Atan2(Robot_2.Ymm - Robot.Ymm, Robot_2.Xmm - Robot.Xmm) * 180 / Math.PI;
-                angle -= Robot.Angle;
-
-                while (angle > 180) angle -= 360;
-                while (angle < -180) angle += 360;
-                
-                if (FwInterface.threadIsRunning)
+                String toSend = "";
+                if (Robot_2 != null & (bool)Fake_Robot_2.IsChecked)
                 {
-                    //byte[] toSend = { 0x21, 0, 0, 0, 0, 0, 0xA0 };
-                    //toSend[1] = (byte)(Robot_2.Xmm%256);
-                    //toSend[2] = (byte)(Robot_2.Xmm << 8);
-                    String toSend = "01"+";"+((int)Robot_2.Xmm).ToString()+";"+ ((int)Robot_2.Ymm).ToString()+'\n';
+                    double dist = Math.Sqrt((Robot_2.Xmm - Robot.Xmm) * (Robot_2.Xmm - Robot.Xmm) + (Robot_2.Ymm - Robot.Ymm) * (Robot_2.Ymm - Robot.Ymm));
+
+                    double angle;
+                    angle = Math.Atan2(Robot_2.Ymm - Robot.Ymm, Robot_2.Xmm - Robot.Xmm) * 180 / Math.PI;
+                    angle -= Robot.Angle;
+
+                    while (angle > 180) angle -= 360;
+                    while (angle < -180) angle += 360;
+                    toSend += "00" + ";" + ((int)Robot_2.Xmm).ToString() + ";" + ((int)Robot_2.Ymm).ToString() + '\n';
+                }
+                if (Robot_3 != null & (bool)Fake_Robot_3.IsChecked)
+                {
+                    double dist = Math.Sqrt((Robot_3.Xmm - Robot.Xmm) * (Robot_3.Xmm - Robot.Xmm) + (Robot_3.Ymm - Robot.Ymm) * (Robot_3.Ymm - Robot.Ymm));
+
+                    double angle;
+                    angle = Math.Atan2(Robot_3.Ymm - Robot.Ymm, Robot_3.Xmm - Robot.Xmm) * 180 / Math.PI;
+                    angle -= Robot.Angle;
+
+                    while (angle > 180) angle -= 360;
+                    while (angle < -180) angle += 360;
+                    toSend += "01" + ";" + ((int)Robot_3.Xmm).ToString() + ";" + ((int)Robot_3.Ymm).ToString() + '\n';
+                }
+
+                if (FwInterface.threadIsRunning && toSend != "")
+                {
                     StringBuilder txMessage = new StringBuilder(toSend);
                     FirmwareRobot.SendUART2(txMessage);
                 }
@@ -233,30 +246,54 @@ namespace MecaSim
                         if (dataSplited.Length > 3 && dataSplited[3] != "")
                         {
                             double var_out1, var_out2, var_out3;
-                            String[] obstacleSplited = dataSplited[3].Split(',');
-                            for (int j = 0; j < obstacleSplited.Length; j += 3)
+                            String[] lidarSplited = dataSplited[3].Split(',');
+                            if (lidarSplited.Length % 3 == 0)
                             {
-                                if (double.TryParse(obstacleSplited[j], out var_out1))
+                                for (int j = 0; j < lidarSplited.Length; j += 3)
                                 {
-                                    if (double.TryParse(obstacleSplited[j + 1], out var_out2))
+                                    if (double.TryParse(lidarSplited[j + 2], out var_out3))
                                     {
-                                        if (double.TryParse(obstacleSplited[j + 2], out var_out3))
+                                        //No need to continue, Radius of obstacle is 0 because there is no obstacle
+                                        if (var_out3 != 0)
+                                        {
+                                            if (double.TryParse(lidarSplited[j], out var_out1))
+                                            {
+                                                if (double.TryParse(lidarSplited[j + 1], out var_out2))
+                                                {
+
+                                                    Application.Current.Dispatcher.Invoke(new Action(() =>
+                                                    {
+                                                        obstacleList[j / 3].Radius = var_out3;
+
+                                                        obstacleList[j / 3].Xmm = (int)var_out1;
+                                                        obstacleList[j / 3].Ymm = (int)var_out2;
+                                                        obstacleList[j / 3].Radius = var_out3;
+                                                        obstacleList[j / 3].Visibility = Visibility.Visible;
+                                                    }));
+                                                }
+                                            }
+                                        }
+                                        else if (obstacleList[j / 3].Visibility == Visibility.Visible)
                                         {
                                             Application.Current.Dispatcher.Invoke(new Action(() =>
                                             {
-                                                obstacleList[j / 3].Radius = var_out3;
-                                                if (var_out3 != 0)
-                                                {
-                                                    obstacleList[j / 3].Xmm = (int)var_out1;
-                                                    obstacleList[j / 3].Ymm = (int)var_out2;
-                                                    obstacleList[j / 3].Radius = var_out3;
-                                                    obstacleList[j / 3].Visibility = Visibility.Visible;
-                                                }
+                                                obstacleList[j / 3].Visibility = Visibility.Collapsed;
                                             }));
                                         }
                                     }
                                 }
                             }
+                        }
+                        else
+                        {
+                            Application.Current.Dispatcher.Invoke(new Action(() =>
+                            {
+                                foreach (var item in obstacleList)
+                                {
+
+                                    item.Visibility = Visibility.Collapsed;
+                                }
+                            }));
                         }
 
                         /*
@@ -620,7 +657,7 @@ namespace MecaSim
 
         private void Robot_MoveEvent(object sender, MouseEventArgs e)
         {
-            if (Robot != null && Robot_2 != null)
+            /*if (Robot != null && Robot_2 != null)
             {
                 double dist = Math.Sqrt((Robot_2.Xmm - Robot.Xmm) * (Robot_2.Xmm - Robot.Xmm) + (Robot_2.Ymm - Robot.Ymm) * (Robot_2.Ymm - Robot.Ymm));
 
@@ -630,7 +667,7 @@ namespace MecaSim
 
                 while (angle > 180) angle -= 360;
                 while (angle < -180) angle += 360;
-            }
+            }*/
             if (vertexList != null && vertexList[0] != null)
             {
                 vertexList[0].Xmm = Robot.Xmm;
