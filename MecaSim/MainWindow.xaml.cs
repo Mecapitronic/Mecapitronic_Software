@@ -1,7 +1,10 @@
 ﻿using MecaSim.Classes;
 using MecaSim.UserControls;
 using Microsoft.Win32;
+using ScottPlot;
+using ScottPlot.Renderable;
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text;
 using System.Windows;
@@ -26,6 +29,7 @@ namespace MecaSim
             Robot.DataContext = this;
             SerialCom.DataContext = this;
             DataContext = this;
+            InitGraph();
 
             LogRecorder.Initialisation();
             timerLogRecorder = new DispatcherTimer();
@@ -242,7 +246,7 @@ namespace MecaSim
                             {
                                 Application.Current.Dispatcher.Invoke(new Action(() => { Robot.Angle = var_out; }));
                             }
-                        }
+                        }/*
                         if (dataSplited.Length > 3 && dataSplited[3] != "")
                         {
                             double var_out1, var_out2, var_out3;
@@ -270,6 +274,7 @@ namespace MecaSim
                                                         obstacleList[j / 3].Radius = var_out3;
                                                         obstacleList[j / 3].Visibility = Visibility.Visible;
                                                     }));
+                                                    addPoint(var_out1, var_out2);
                                                 }
                                             }
                                         }
@@ -294,25 +299,56 @@ namespace MecaSim
                                     item.Visibility = Visibility.Collapsed;
                                 }
                             }));
-                        }
-
-                        /*
+                        }*/
                         if (dataSplited.Length > 3 && dataSplited[3] != "")
                         {
-                            var startX = dataSplited[3];
+                            double var_out1;
+                            if (double.TryParse(dataSplited[3], out var_out1))
+                            {
+                                addPoint("Position1", var_out1);
+                            }
                         }
                         if (dataSplited.Length > 4 && dataSplited[4] != "")
                         {
-                            var startY = dataSplited[4];
+                            double var_out1;
+                            if (double.TryParse(dataSplited[4], out var_out1))
+                            {
+                                addPoint("Vitesse1", var_out1);
+                            }
                         }
                         if (dataSplited.Length > 5 && dataSplited[5] != "")
                         {
-                            var endX = dataSplited[5];
+                            double var_out1;
+                            if (double.TryParse(dataSplited[5], out var_out1))
+                            {
+                                addPoint("Acceleration1", var_out1);
+                            }
                         }
                         if (dataSplited.Length > 6 && dataSplited[6] != "")
                         {
-                            var endY = dataSplited[6];
-                        }*/
+                            double var_out1;
+                            if (double.TryParse(dataSplited[6], out var_out1))
+                            {
+                                addPoint("Position2", var_out1);
+                            }
+
+                        }
+                        if (dataSplited.Length > 7 && dataSplited[7] != "")
+                        {
+                            double var_out1; if (double.TryParse(dataSplited[7], out var_out1))
+                            { addPoint("Vitesse2", var_out1); }
+                        }
+                        if (dataSplited.Length > 8 && dataSplited[8] != "")
+                        {
+                            double var_out1;
+
+                            if (double.TryParse(dataSplited[8], out var_out1))
+                            {
+                                addPoint("Acceleration2", var_out1);
+                            }
+
+                        }
+                        plotX++;
                     }
                 }
             }
@@ -673,14 +709,9 @@ namespace MecaSim
                 vertexList[0].Xmm = Robot.Xmm;
                 vertexList[0].Ymm = Robot.Ymm;
             }
-            plt.AddPoint(Robot.Xmm, Robot.Ymm);
-            if(plt.GetPlottables().Length>250)
-                plt.RemoveAt(0);
-            if(pltViewer!=null)
-                pltViewer.wpfPlot1.Refresh();
         }
 
-        ScottPlot.Plot plt = new ScottPlot.Plot(2000, 3000);
+        Dictionary<String, ScottPlot.Plot> pltList = new Dictionary<String, ScottPlot.Plot>();
         ScottPlot.WpfPlotViewer pltViewer;
         private void btGraph_Click(object sender, RoutedEventArgs e)
         {/*
@@ -710,8 +741,46 @@ namespace MecaSim
             //plt.AxisScaleLock(true);
             */
 
-            pltViewer = new ScottPlot.WpfPlotViewer(plt);
             pltViewer.Show();
+        }
+        private int plotX;
+        private void InitGraph()
+        {
+            plotX = 0;
+            pltList.Clear();
+            pltList.Add("Name", new ScottPlot.Plot(2000, 3000));
+            pltViewer = new ScottPlot.WpfPlotViewer(pltList["Name"]);
+            pltList["Name"].AxisAuto();
+        }
+        /*
+        private void addPoints(string plotName, double x, double y)
+        {
+            if (!pltList.ContainsKey(plotName))
+            {
+                pltList.Add(plotName, new ScottPlot.Plot(2000, 3000));
+                pltViewer.wpfPlot1.ad
+            }
+            pltList[plotName].AddPoint(x, y);
+            //if (plt.GetPlottables().Length > 250)
+            //    plt.RemoveAt(0);
+            pltViewer.wpfPlot1.Refresh();
+        }
+        */
+        private void addPoint(string plotName, double p)
+        {
+            if (!pltList.ContainsKey(plotName))
+            {
+                pltList.Add(plotName, new ScottPlot.Plot(2000, 3000));
+                var sigSmall = pltList[plotName].AddPoint(plotX, p);
+                var yAxis3 = pltList[plotName].AddAxis(ScottPlot.Renderable.Edge.Left);
+                sigSmall.YAxisIndex = yAxis3.AxisIndex;
+                yAxis3.Label("Additional Axis");
+            }
+            else
+                pltList[plotName].AddPoint(plotX, p);
+            //if (plt.GetPlottables().Length > 250)
+            //    plt.RemoveAt(0);
+            pltViewer.wpfPlot1.Refresh();
         }
     }
 }
