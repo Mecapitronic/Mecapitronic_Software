@@ -135,6 +135,12 @@
                     </StackPanel>
                 </Button>
 
+                <Button x:Name="btGraph" Click="btGraph_Click" Margin="0,3,0,0">
+                    <StackPanel Orientation="Horizontal" >
+                        <Image Width="20" Height="20" Stretch="Uniform"/>
+                        <Label Content="Graph"/>
+                    </StackPanel>
+                </Button>
             </StackPanel>
             <ScrollViewer x:Name="MainScrollViewer"
                       CanContentScroll="False"

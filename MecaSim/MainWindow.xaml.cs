@@ -673,6 +673,45 @@ namespace MecaSim
                 vertexList[0].Xmm = Robot.Xmm;
                 vertexList[0].Ymm = Robot.Ymm;
             }
+            plt.AddPoint(Robot.Xmm, Robot.Ymm);
+            if(plt.GetPlottables().Length>250)
+                plt.RemoveAt(0);
+            if(pltViewer!=null)
+                pltViewer.wpfPlot1.Refresh();
+        }
+
+        ScottPlot.Plot plt = new ScottPlot.Plot(2000, 3000);
+        ScottPlot.WpfPlotViewer pltViewer;
+        private void btGraph_Click(object sender, RoutedEventArgs e)
+        {/*
+            //var plt = new ScottPlot.Plot(600, 400);
+
+            // create data with polar coordinates
+            int count = 400;
+            double step = 0.01;
+
+            double[] rs = new double[count];
+            double[] thetas = new double[count];
+
+            for (int i = 0; i < rs.Length; i++)
+            {
+                rs[i] = 1 + i * step;
+                thetas[i] = i * 2 * Math.PI * step;
+            }
+
+            // convert polar data to Cartesian data
+            (double[] xs, double[] ys) = ScottPlot.Tools.ConvertPolarCoordinates(rs, thetas);
+
+            // plot the Cartesian data
+            //plt.AddScatter(xs, ys);
+
+            // decorate the plot
+            plt.Title("Plot of Data");
+            //plt.AxisScaleLock(true);
+            */
+
+            pltViewer = new ScottPlot.WpfPlotViewer(plt);
+            pltViewer.Show();
         }
     }
 }
