@@ -711,10 +711,17 @@ namespace MecaSim
             }
         }
 
-        Dictionary<String, ScottPlot.Plot> pltList = new Dictionary<String, ScottPlot.Plot>();
-        ScottPlot.WpfPlotViewer pltViewer;
+        //Dictionary<String, ScottPlot.Plot> pltList;
+        //ScottPlot.WpfPlotViewer pltViewer;
+        ucPlots mecaPlot = new ucPlots();
         private void btGraph_Click(object sender, RoutedEventArgs e)
-        {/*
+        {
+            Window ownedWindow = new Window();
+            ownedWindow.Owner = this;
+            ownedWindow.Content = mecaPlot;
+            ownedWindow.Show();
+
+            /*
             //var plt = new ScottPlot.Plot(600, 400);
 
             // create data with polar coordinates
@@ -740,17 +747,27 @@ namespace MecaSim
             plt.Title("Plot of Data");
             //plt.AxisScaleLock(true);
             */
+            //mecaPlot = new myPlots();
+            //mecaPlot.Owner = this;
+            //mecaPlot.Show();
 
-            pltViewer.Show();
+            //pltViewer.Show();
         }
         private int plotX;
         private void InitGraph()
         {
+            //pltList = new Dictionary<String, ScottPlot.Plot>();
             plotX = 0;
+            /*
             pltList.Clear();
             pltList.Add("Name", new ScottPlot.Plot(2000, 3000));
             pltViewer = new ScottPlot.WpfPlotViewer(pltList["Name"]);
-            pltList["Name"].AxisAuto();
+            pltList["Name"].AxisAuto();*/
+            foreach (var plot in mecaPlot.wpfPlotList)
+            {
+                plot.Value.Plot.Clear();
+                plot.Value.Plot.AxisAuto();
+            }
         }
         /*
         private void addPoints(string plotName, double x, double y)
@@ -768,19 +785,21 @@ namespace MecaSim
         */
         private void addPoint(string plotName, double p)
         {
-            if (!pltList.ContainsKey(plotName))
+            /*if (!mecaPlot.wpfPlotList.ContainsKey(plotName))
             {
                 pltList.Add(plotName, new ScottPlot.Plot(2000, 3000));
                 var sigSmall = pltList[plotName].AddPoint(plotX, p);
                 var yAxis3 = pltList[plotName].AddAxis(ScottPlot.Renderable.Edge.Left);
                 sigSmall.YAxisIndex = yAxis3.AxisIndex;
                 yAxis3.Label("Additional Axis");
-            }
-            else
-                pltList[plotName].AddPoint(plotX, p);
-            //if (plt.GetPlottables().Length > 250)
-            //    plt.RemoveAt(0);
-            pltViewer.wpfPlot1.Refresh();
+            }*/
+            //else
+            mecaPlot.wpfPlotList[plotName].Plot.AddPoint(plotX, p);
+            if (mecaPlot.wpfPlotList[plotName].Plot.GetPlottables().Length > 250)
+                mecaPlot.wpfPlotList[plotName].Plot.RemoveAt(0);
+            mecaPlot.wpfPlotList[plotName].Refresh();
+
+            mecaPlot.wpfPlotList[plotName].Plot.AxisAuto();
         }
     }
 }
