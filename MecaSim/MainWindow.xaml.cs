@@ -29,7 +29,6 @@ namespace MecaSim
             Robot.DataContext = this;
             SerialCom.DataContext = this;
             DataContext = this;
-            InitGraph();
 
             LogRecorder.Initialisation();
             timerLogRecorder = new DispatcherTimer();
@@ -305,7 +304,7 @@ namespace MecaSim
                             double var_out1;
                             if (double.TryParse(dataSplited[3], out var_out1))
                             {
-                                addPoint("Position1", var_out1);
+                                mecaPlot.addPoint("Position1", var_out1);
                             }
                         }
                         if (dataSplited.Length > 4 && dataSplited[4] != "")
@@ -313,7 +312,7 @@ namespace MecaSim
                             double var_out1;
                             if (double.TryParse(dataSplited[4], out var_out1))
                             {
-                                addPoint("Vitesse1", var_out1);
+                                mecaPlot.addPoint("Vitesse1", var_out1);
                             }
                         }
                         if (dataSplited.Length > 5 && dataSplited[5] != "")
@@ -321,7 +320,7 @@ namespace MecaSim
                             double var_out1;
                             if (double.TryParse(dataSplited[5], out var_out1))
                             {
-                                addPoint("Acceleration1", var_out1);
+                                mecaPlot.addPoint("Acceleration1", var_out1);
                             }
                         }
                         if (dataSplited.Length > 6 && dataSplited[6] != "")
@@ -329,14 +328,14 @@ namespace MecaSim
                             double var_out1;
                             if (double.TryParse(dataSplited[6], out var_out1))
                             {
-                                addPoint("Position2", var_out1);
+                                mecaPlot.addPoint("Position2", var_out1);
                             }
 
                         }
                         if (dataSplited.Length > 7 && dataSplited[7] != "")
                         {
                             double var_out1; if (double.TryParse(dataSplited[7], out var_out1))
-                            { addPoint("Vitesse2", var_out1); }
+                            { mecaPlot.addPoint("Vitesse2", var_out1); }
                         }
                         if (dataSplited.Length > 8 && dataSplited[8] != "")
                         {
@@ -344,11 +343,10 @@ namespace MecaSim
 
                             if (double.TryParse(dataSplited[8], out var_out1))
                             {
-                                addPoint("Acceleration2", var_out1);
+                                mecaPlot.addPoint("Acceleration2", var_out1);
                             }
 
                         }
-                        plotX++;
                     }
                 }
             }
@@ -711,8 +709,6 @@ namespace MecaSim
             }
         }
 
-        //Dictionary<String, ScottPlot.Plot> pltList;
-        //ScottPlot.WpfPlotViewer pltViewer;
         ucPlots mecaPlot = new ucPlots();
         private void btGraph_Click(object sender, RoutedEventArgs e)
         {
@@ -720,86 +716,6 @@ namespace MecaSim
             ownedWindow.Owner = this;
             ownedWindow.Content = mecaPlot;
             ownedWindow.Show();
-
-            /*
-            //var plt = new ScottPlot.Plot(600, 400);
-
-            // create data with polar coordinates
-            int count = 400;
-            double step = 0.01;
-
-            double[] rs = new double[count];
-            double[] thetas = new double[count];
-
-            for (int i = 0; i < rs.Length; i++)
-            {
-                rs[i] = 1 + i * step;
-                thetas[i] = i * 2 * Math.PI * step;
-            }
-
-            // convert polar data to Cartesian data
-            (double[] xs, double[] ys) = ScottPlot.Tools.ConvertPolarCoordinates(rs, thetas);
-
-            // plot the Cartesian data
-            //plt.AddScatter(xs, ys);
-
-            // decorate the plot
-            plt.Title("Plot of Data");
-            //plt.AxisScaleLock(true);
-            */
-            //mecaPlot = new myPlots();
-            //mecaPlot.Owner = this;
-            //mecaPlot.Show();
-
-            //pltViewer.Show();
-        }
-        private int plotX;
-        private void InitGraph()
-        {
-            //pltList = new Dictionary<String, ScottPlot.Plot>();
-            plotX = 0;
-            /*
-            pltList.Clear();
-            pltList.Add("Name", new ScottPlot.Plot(2000, 3000));
-            pltViewer = new ScottPlot.WpfPlotViewer(pltList["Name"]);
-            pltList["Name"].AxisAuto();*/
-            foreach (var plot in mecaPlot.wpfPlotList)
-            {
-                plot.Value.Plot.Clear();
-                plot.Value.Plot.AxisAuto();
-            }
-        }
-        /*
-        private void addPoints(string plotName, double x, double y)
-        {
-            if (!pltList.ContainsKey(plotName))
-            {
-                pltList.Add(plotName, new ScottPlot.Plot(2000, 3000));
-                pltViewer.wpfPlot1.ad
-            }
-            pltList[plotName].AddPoint(x, y);
-            //if (plt.GetPlottables().Length > 250)
-            //    plt.RemoveAt(0);
-            pltViewer.wpfPlot1.Refresh();
-        }
-        */
-        private void addPoint(string plotName, double p)
-        {
-            /*if (!mecaPlot.wpfPlotList.ContainsKey(plotName))
-            {
-                pltList.Add(plotName, new ScottPlot.Plot(2000, 3000));
-                var sigSmall = pltList[plotName].AddPoint(plotX, p);
-                var yAxis3 = pltList[plotName].AddAxis(ScottPlot.Renderable.Edge.Left);
-                sigSmall.YAxisIndex = yAxis3.AxisIndex;
-                yAxis3.Label("Additional Axis");
-            }*/
-            //else
-            mecaPlot.wpfPlotList[plotName].Plot.AddPoint(plotX, p);
-            if (mecaPlot.wpfPlotList[plotName].Plot.GetPlottables().Length > 250)
-                mecaPlot.wpfPlotList[plotName].Plot.RemoveAt(0);
-            mecaPlot.wpfPlotList[plotName].Refresh();
-
-            mecaPlot.wpfPlotList[plotName].Plot.AxisAuto();
         }
     }
 }
