@@ -64,13 +64,33 @@ namespace LidarLD06
             color[9] = System.Windows.Media.Brushes.LightGray;
         }
 
+        private ObservableCollection<string> mSerialPortList = new ObservableCollection<string>();
+        public ObservableCollection<string> SerialPortList
+        {
+            get { return mSerialPortList; }
+            set
+            {
+                mSerialPortList = value;
+                OnPropertyChanged("SerialPortList");
+            }
+        }
+
+        private void cbSerialPort_PreviewMouseDown(object sender, MouseButtonEventArgs e)
+        {
+            SerialPortList.Clear();
+            foreach (var item in SerialPort.GetPortNames())
+            {
+                SerialPortList.Add(item);
+            }
+        }
+
         private void btSerialOpen_Click(object sender, RoutedEventArgs e)
         {
             if (!portSerie.IsOpen)
             {
                 try
                 {
-                    portSerie.PortName = tbPort.Text;
+                    portSerie.PortName = (string)cbSerialPort.SelectedValue;
                     portSerie.BaudRate = (int)cbSerialBaudRate.SelectedValue;
                     portSerie.Parity = Parity.None;
                     portSerie.DataBits = 8;
@@ -125,6 +145,14 @@ namespace LidarLD06
                     data_received = data_received.Substring(dataSplited[0].Length + 1);
                     if (dataSplited[0].Length > 1)
                     {
+                        Application.Current.Dispatcher.Invoke(new Action(() =>
+                        {
+                            lbConsole.Items.Add(dataSplited[0]);
+                            if (lbConsole.Items.Count > 35)
+                            {
+                                lbConsole.Items.RemoveAt(0);
+                            }
+                        }));
                         dataSplited[0] = dataSplited[0].Remove(dataSplited[0].Length - 1, 1);
 
                         if (dataSplited[0].Contains(';'))

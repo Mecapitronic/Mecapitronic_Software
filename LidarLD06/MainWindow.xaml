@@ -7,33 +7,49 @@
         xmlns:sys="clr-namespace:System;assembly=mscorlib"
         x:Class="LidarLD06.MainWindow"
         mc:Ignorable="d"
-        Title="MainWindow" Height="1050" Width="1100">
+        Title="MainWindow" Height="850" Width="1100">
     <StackPanel Orientation="Horizontal" Width="auto" Height="auto">
-        <StackPanel x:Name="SerialConfig" Orientation="Vertical" Width="auto" HorizontalAlignment="Center">
-            <Label Content="Port Série" Width="80"/>
-            <TextBox x:Name="tbPort" Width="80" TextAlignment="Center" VerticalAlignment="Center" IsEnabled="True">COM14</TextBox>
-            <Separator Margin="5" />
-            <Label Content="Baud Rate" Width="80"/>
-            <ComboBox x:Name="cbSerialBaudRate" Width="80" IsSynchronizedWithCurrentItem="True" SelectedIndex="7">
-                <ComboBox.ItemsSource>
-                    <x:Array Type="{x:Type sys:Int32}">
-                        <sys:Int32>9600</sys:Int32>
-                        <sys:Int32>19200</sys:Int32>
-                        <sys:Int32>38400</sys:Int32>
-                        <sys:Int32>115200</sys:Int32>
-                        <sys:Int32>125000</sys:Int32>
-                        <sys:Int32>230400</sys:Int32>
-                        <sys:Int32>250000</sys:Int32>
-                        <sys:Int32>500000</sys:Int32>
-                    </x:Array>
-                </ComboBox.ItemsSource>
-            </ComboBox>
+        <StackPanel Orientation="Vertical" Width="auto" HorizontalAlignment="Center">
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Port Série" Width="100"/>
+                <ComboBox x:Name="cbSerialPort" Width="100" PreviewMouseDown="cbSerialPort_PreviewMouseDown"
+                      ItemsSource="{Binding SerialPortList}"
+                      IsSynchronizedWithCurrentItem="True"/>
+                <Label Content="Baud Rate" Width="100"/>
+                <ComboBox x:Name="cbSerialBaudRate" Width="100" IsSynchronizedWithCurrentItem="True" SelectedIndex="5">
+                    <ComboBox.ItemsSource>
+                        <x:Array Type="{x:Type sys:Int32}">
+                            <sys:Int32>9600</sys:Int32>
+                            <sys:Int32>19200</sys:Int32>
+                            <sys:Int32>38400</sys:Int32>
+                            <sys:Int32>115200</sys:Int32>
+                            <sys:Int32>125000</sys:Int32>
+                            <sys:Int32>230400</sys:Int32>
+                            <sys:Int32>250000</sys:Int32>
+                            <sys:Int32>500000</sys:Int32>
+                        </x:Array>
+                    </ComboBox.ItemsSource>
+                </ComboBox>
+            </StackPanel>
             <Separator Margin="5"/>
-            <Button x:Name="btSerialOpen" Content="Open" Width="40" Click="btSerialOpen_Click"/>
-            <Separator Margin="5" />
-            <Button x:Name="btSerialClose" Content="Close" Width="40" Click="btSerialClose_Click"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Separator Margin="0,0,100,0" />
+                <Button x:Name="btSerialOpen" Content="Open" Width="100" Click="btSerialOpen_Click"/>
+                <Separator Margin="0,0,100,0" />
+                <Button x:Name="btSerialClose" Content="Close" Width="100" Click="btSerialClose_Click"/>
+            </StackPanel>
+            <Separator Margin="5"/>
+            <Border BorderThickness="1" BorderBrush="Black">
+                <ListBox x:Name="lbConsole" MinHeight="50" MinWidth="300">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Height" Value="20" />
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                </ListBox>
+            </Border>
         </StackPanel>
-        <Canvas x:Name="myCanvas" Width="1000" Height="1000" Background="AliceBlue" RenderTransformOrigin="0.5,0.5">
+        <Canvas x:Name="myCanvas" Width="800" Height="800" Background="AliceBlue" RenderTransformOrigin="0.5,0.5">
             <Canvas.RenderTransform>
                 <TransformGroup>
                     <ScaleTransform/>
