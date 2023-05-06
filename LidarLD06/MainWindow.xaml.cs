@@ -10,7 +10,7 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 
-namespace Test
+namespace LidarLD06
 {
     /// <summary>
     /// Interaction logic for MainWindow.xaml

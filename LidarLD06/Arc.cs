@@ -5,7 +5,7 @@ using System.Windows.Shapes;
 using System.ComponentModel;
 using System;
 
-namespace Test
+namespace LidarLD06
 {
     class ArcII : FrameworkElement
     {

@@ -14,7 +14,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace Test
+namespace LidarLD06
 {
     /// <summary>
     /// Logique d'interaction pour ucVertex.xaml

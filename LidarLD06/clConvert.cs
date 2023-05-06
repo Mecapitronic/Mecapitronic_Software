@@ -3,7 +3,7 @@ using System.Globalization;
 using System.Windows.Controls;
 using System.Windows.Data;
 
-namespace Test
+namespace LidarLD06
 {
     /// <summary>
     /// Convertisseur boolean vers Orientation
