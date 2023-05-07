@@ -75,6 +75,14 @@ namespace LidarLD06
             }
         }
 
+        private void cbSerialPort_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (cbSerialPort.SelectedItem != null)
+            {
+                btSerialOpen.IsEnabled = true;
+            }
+        }
+
         private void cbSerialPort_PreviewMouseDown(object sender, MouseButtonEventArgs e)
         {
             SerialPortList.Clear();
@@ -99,6 +107,8 @@ namespace LidarLD06
                     portSerie.Close();
                     portSerie.Open();
                     this.portSerie.DataReceived += new SerialDataReceivedEventHandler(SerialDataReceived);
+                    btSerialClose.IsEnabled = true;
+                    btSerialOpen.IsEnabled = false;
                 }
                 catch (UnauthorizedAccessException ex)
                 {
@@ -125,6 +135,8 @@ namespace LidarLD06
         {
             portSerie.Close();
             data_received = "";
+            btSerialOpen.IsEnabled = true;
+            btSerialClose.IsEnabled = false;
         }
         private string data_received = "";
         int lastnum1 = 0;

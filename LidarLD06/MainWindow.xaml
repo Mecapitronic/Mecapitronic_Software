@@ -12,7 +12,8 @@
         <StackPanel Orientation="Vertical" Width="auto" HorizontalAlignment="Center">
             <StackPanel Orientation="Horizontal">
                 <Label Content="Port Série" Width="100"/>
-                <ComboBox x:Name="cbSerialPort" Width="100" PreviewMouseDown="cbSerialPort_PreviewMouseDown"
+                <ComboBox x:Name="cbSerialPort" SelectionChanged="cbSerialPort_SelectionChanged" 
+                      Width="100" PreviewMouseDown="cbSerialPort_PreviewMouseDown"
                       ItemsSource="{Binding SerialPortList}"
                       IsSynchronizedWithCurrentItem="True"/>
                 <Label Content="Baud Rate" Width="100"/>
@@ -34,9 +35,9 @@
             <Separator Margin="5"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                 <Separator Margin="0,0,100,0" />
-                <Button x:Name="btSerialOpen" Content="Open" Width="100" Click="btSerialOpen_Click"/>
+                <Button x:Name="btSerialOpen" Content="Open" Width="100" Click="btSerialOpen_Click" IsEnabled="False"/>
                 <Separator Margin="0,0,100,0" />
-                <Button x:Name="btSerialClose" Content="Close" Width="100" Click="btSerialClose_Click"/>
+                <Button x:Name="btSerialClose" Content="Close" Width="100" Click="btSerialClose_Click" IsEnabled="False"/>
             </StackPanel>
             <Separator Margin="5"/>
             <Border BorderThickness="1" BorderBrush="Black">
