@@ -26,7 +26,7 @@
                  Radius="{Binding Distance,FallbackValue=50}"
                  Stroke="Black"
                  StrokeThickness="1"
-                 DrawType="3"
+                 DrawType="1"
                  Opacity="1"
                  />
         <TextBlock Height="20" Width="40" Text="{c:Binding Distance, StringFormat={}{0:n0}}" HorizontalAlignment="Right"

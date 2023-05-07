@@ -28,7 +28,7 @@ namespace LidarLD06
         #endregion
 
         private SerialPort portSerie = new SerialPort();
-        private const int LENGTH = 200;
+        private const int LENGTH = 25;
 
         ucVertex[] vertexList = new ucVertex[LENGTH];
         ucRadarItem[] radarList = new ucRadarItem[LENGTH];
@@ -139,7 +139,7 @@ namespace LidarLD06
             btSerialClose.IsEnabled = false;
         }
         private string data_received = "";
-        private char[] delimiters = { ':', '|' };
+        private char[] delimiters = { ':', '|' , ';'};
         int lastnum1 = 0;
         int lastnum2 = 0;
         System.Windows.Media.Brush[] color = new System.Windows.Media.Brush[10];
@@ -171,16 +171,36 @@ namespace LidarLD06
                         if (dataSplited[0].StartsWith('>'))
                         {
                             String[] data = dataSplited[0].Split(delimiters);
-                            int x, y; 
-                            int.TryParse(data[1], out x);
-                            int.TryParse(data[2], out y);
-                            Application.Current.Dispatcher.Invoke(new Action(() =>
-                            {                                
-                                vertexList[0].Xpixel = x;
-                                vertexList[0].Ypixel = y;
-                                vertexList[0].Visibility = Visibility.Visible;
 
-                            }));
+                            if (data[0] == ">obs")
+                            {
+                                int x, y;
+                                int.TryParse(data[1], out x);
+                                int.TryParse(data[2], out y);
+                                Application.Current.Dispatcher.Invoke(new Action(() =>
+                                {
+                                    vertexList[0].Xpixel = 500+x;
+                                    vertexList[0].Ypixel = 500+y;
+                                    vertexList[0].Visibility = Visibility.Visible;
+                                }));
+                            }
+                            if (data[0] == ">points")
+                            {
+                                Application.Current.Dispatcher.Invoke(new Action(() =>
+                                {
+                                    int r = 0;
+                                    int angle, distance = 0;
+                                    for (int i = 1; i < data.Length-1; i += 2)
+                                    {
+                                        int.TryParse(data[i], out angle);
+                                        int.TryParse(data[i + 1], out distance);
+                                        radarList[r].Angle = angle/100;
+                                        radarList[r].Distance = distance;
+                                        radarList[r++].Visibility = Visibility.Visible;
+                                    }
+                                }));
+
+                            }
                             /*
                             if (data.Length == 4)
                             {
