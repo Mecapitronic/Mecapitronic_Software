@@ -139,6 +139,7 @@ namespace LidarLD06
             btSerialClose.IsEnabled = false;
         }
         private string data_received = "";
+        private char[] delimiters = { ':', '|' };
         int lastnum1 = 0;
         int lastnum2 = 0;
         System.Windows.Media.Brush[] color = new System.Windows.Media.Brush[10];
@@ -167,9 +168,20 @@ namespace LidarLD06
                         }));
                         dataSplited[0] = dataSplited[0].Remove(dataSplited[0].Length - 1, 1);
 
-                        if (dataSplited[0].Contains(';'))
+                        if (dataSplited[0].StartsWith('>'))
                         {
-                            String[] data = dataSplited[0].Split(';');
+                            String[] data = dataSplited[0].Split(delimiters);
+                            int x, y; 
+                            int.TryParse(data[1], out x);
+                            int.TryParse(data[2], out y);
+                            Application.Current.Dispatcher.Invoke(new Action(() =>
+                            {                                
+                                vertexList[0].Xpixel = x;
+                                vertexList[0].Ypixel = y;
+                                vertexList[0].Visibility = Visibility.Visible;
+
+                            }));
+                            /*
                             if (data.Length == 4)
                             {
                                 int i = 0;
@@ -230,6 +242,7 @@ namespace LidarLD06
 
                                 }));
                             }
+                            */
                         }
                     }
                 }
