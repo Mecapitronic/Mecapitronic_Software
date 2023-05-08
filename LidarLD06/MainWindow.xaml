@@ -7,7 +7,7 @@
         xmlns:sys="clr-namespace:System;assembly=mscorlib"
         x:Class="LidarLD06.MainWindow"
         mc:Ignorable="d"
-        Title="MainWindow" Height="1050" Width="1300">
+        Title="MainWindow" Height="1050" Width="1500">
     <StackPanel Orientation="Horizontal" Width="auto" Height="auto">
         <StackPanel Orientation="Vertical" Width="auto" HorizontalAlignment="Center">
             <StackPanel Orientation="Horizontal">
@@ -56,10 +56,13 @@
                 <TransformGroup>
                     <ScaleTransform/>
                     <SkewTransform/>
-                    <RotateTransform Angle="-90"/>
+                    <RotateTransform Angle="0"/>
                     <TranslateTransform/>
                 </TransformGroup>
             </Canvas.RenderTransform>
+            <Ellipse Width="1000" Height="1000" Stroke="Black" StrokeThickness="1" Canvas.Left="0" Canvas.Top="0" />
+            <Line X1="500" Y1="500" X2="1000" Y2="500" Stroke="Black" StrokeThickness="1" Canvas.Left="0" Canvas.Top="0"/>
+            <TextBlock Text="0°" Canvas.Left="1000" Canvas.Top="500" Margin="-15,0,0,0"/>
         </Canvas>
 
     </StackPanel>
