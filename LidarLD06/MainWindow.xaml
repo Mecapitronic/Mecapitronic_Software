@@ -34,9 +34,10 @@
             </StackPanel>
             <Separator Margin="5"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <Separator Margin="0,0,100,0" />
+                <Button x:Name="btSerialClear" Content="Clear" Width="100" Click="btSerialClear_Click"/>
+                <Separator Margin="0,0,50,0" />
                 <Button x:Name="btSerialOpen" Content="Open" Width="100" Click="btSerialOpen_Click" IsEnabled="False"/>
-                <Separator Margin="0,0,100,0" />
+                <Separator Margin="0,0,50,0" />
                 <Button x:Name="btSerialClose" Content="Close" Width="100" Click="btSerialClose_Click" IsEnabled="False"/>
             </StackPanel>
             <Separator Margin="5"/>
@@ -56,13 +57,16 @@
                 <TransformGroup>
                     <ScaleTransform/>
                     <SkewTransform/>
-                    <RotateTransform Angle="0"/>
+                    <RotateTransform Angle="-90"/>
                     <TranslateTransform/>
                 </TransformGroup>
             </Canvas.RenderTransform>
             <Ellipse Width="1000" Height="1000" Stroke="Black" StrokeThickness="1" Canvas.Left="0" Canvas.Top="0" />
             <Line X1="500" Y1="500" X2="1000" Y2="500" Stroke="Black" StrokeThickness="1" Canvas.Left="0" Canvas.Top="0"/>
-            <TextBlock Text="0°" Canvas.Left="1000" Canvas.Top="500" Margin="-15,0,0,0"/>
+            <Line X1="500" Y1="500" X2="500" Y2="0" Stroke="Black" StrokeThickness="1" Canvas.Left="0" Canvas.Top="0"/>
+            <TextBlock Text="0°" Canvas.Left="1000" Canvas.Top="500" Margin="-15,-20,0,0"/>
+            <TextBlock Text="X-->" Canvas.Left="1000" Canvas.Top="500" Margin="-30,0,0,0"/>
+            <TextBlock Text="Y Î" Canvas.Left="500" Canvas.Top="0" Margin="5,5,0,0"/>
         </Canvas>
 
     </StackPanel>

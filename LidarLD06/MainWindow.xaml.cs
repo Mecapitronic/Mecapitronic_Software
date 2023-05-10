@@ -28,7 +28,7 @@ namespace LidarLD06
         #endregion
 
         private SerialPort portSerie = new SerialPort();
-        private const int LENGTH = 25;
+        private const int LENGTH = 26;
 
         ucVertex[] vertexList = new ucVertex[LENGTH];
         ucRadarItem[] radarList = new ucRadarItem[LENGTH];
@@ -138,6 +138,12 @@ namespace LidarLD06
             btSerialOpen.IsEnabled = true;
             btSerialClose.IsEnabled = false;
         }
+
+        private void btSerialClear_Click(object sender, RoutedEventArgs e)
+        {
+            lbConsole.Items.Clear();
+        }
+
         private string data_received = "";
         private char[] delimiters = { ':', '|' , ';'};
         int lastnum1 = 0;
@@ -179,8 +185,8 @@ namespace LidarLD06
                                 int.TryParse(data[2], out y);
                                 Application.Current.Dispatcher.Invoke(new Action(() =>
                                 {
-                                    vertexList[0].Xpixel = 500+x;
-                                    vertexList[0].Ypixel = 500+y;
+                                    vertexList[0].Xpixel = x;
+                                    vertexList[0].Ypixel = y;
                                     vertexList[0].Visibility = Visibility.Visible;
                                 }));
                             }
@@ -200,6 +206,17 @@ namespace LidarLD06
                                     }
                                 }));
 
+                            }
+                            if (data[0] == ">robot")
+                            {
+                                int x, y;
+                                int.TryParse(data[1], out x);
+                                int.TryParse(data[2], out y);
+                                Application.Current.Dispatcher.Invoke(new Action(() =>
+                                {
+                                    vertexList[0].Xrobot = x;
+                                    vertexList[0].Yrobot = y;
+                                }));
                             }
                             /*
                             if (data.Length == 4)

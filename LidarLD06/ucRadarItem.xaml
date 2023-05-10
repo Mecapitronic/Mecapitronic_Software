@@ -22,7 +22,7 @@
                  CenterX="{c:Binding ElementName=myRadarItem, Path=ActualHeight/2}"
                  CenterY="{c:Binding ElementName=myRadarItem, Path=ActualWidth/2}"
                  StartAngle="{c:Binding -SweepAngle/2}"
-                 SweepAngle="1"
+                 SweepAngle="0.8"
                  Radius="{Binding Distance,FallbackValue=50}"
                  Stroke="Black"
                  StrokeThickness="1"

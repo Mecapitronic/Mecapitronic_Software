@@ -64,7 +64,7 @@ namespace LidarLD06
             set
             {
                 _x = value;
-                Canvas.SetLeft(this, Xpixel); textX.Text = ((int)value).ToString();
+                Canvas.SetLeft(this, 500+Xpixel-Xrobot); textX.Text = ((int)value).ToString();
                 OnPropertyChanged("Xpixel");
                 OnPropertyChanged("Xmm");
             }
@@ -87,7 +87,7 @@ namespace LidarLD06
             set
             {
                 _y = value;
-                Canvas.SetTop(this, Ypixel); textY.Text = ((int)value).ToString();
+                Canvas.SetTop(this, 500-Ypixel+Yrobot); textY.Text = ((int)value).ToString();
                 OnPropertyChanged("Ypixel");
                 OnPropertyChanged("Ymm");
             }
@@ -102,6 +102,27 @@ namespace LidarLD06
                 OnPropertyChanged("Ymm");
             }
         }
+        private double _xR = 0;
+        public double Xrobot
+        {
+            get { return _xR; }
+            set
+            {
+                _xR = value;
+                OnPropertyChanged("Xrobot");
+            }
+        }
+        private double _yR = 0;
+        public double Yrobot
+        {
+            get { return _yR; }
+            set
+            {
+                _yR = value;
+                OnPropertyChanged("Yrobot");
+            }
+        }
+
 
         private void myVertex_MouseEnter(object sender, MouseButtonEventArgs e)
         {
