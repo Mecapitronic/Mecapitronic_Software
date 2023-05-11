@@ -29,7 +29,7 @@ namespace LidarLD06
 
         private SerialPort portSerie = new SerialPort();
         private const int LENGTH = 26;
-
+        private Boolean IsOpen = false;
         ucVertex[] vertexList = new ucVertex[LENGTH];
         ucRadarItem[] radarList = new ucRadarItem[LENGTH];
 
@@ -105,6 +105,7 @@ namespace LidarLD06
                     portSerie.StopBits = StopBits.One;
                     portSerie.Handshake = Handshake.None;
                     portSerie.Close();
+                    IsOpen = true;
                     portSerie.Open();
                     this.portSerie.DataReceived += new SerialDataReceivedEventHandler(SerialDataReceived);
                     btSerialClose.IsEnabled = true;
@@ -133,6 +134,7 @@ namespace LidarLD06
         }
         private void btSerialClose_Click(object sender, RoutedEventArgs e)
         {
+            IsOpen = false;
             portSerie.Close();
             data_received = "";
             btSerialOpen.IsEnabled = true;
@@ -165,7 +167,7 @@ namespace LidarLD06
         System.Windows.Media.Brush[] color = new System.Windows.Media.Brush[10];
         private void SerialDataReceived(object sender, SerialDataReceivedEventArgs e)
         {
-            if (portSerie.IsOpen)
+            if (portSerie.IsOpen && IsOpen)
             {
                 int btr = portSerie.BytesToRead;
                 string buffer = portSerie.ReadExisting();
@@ -194,10 +196,11 @@ namespace LidarLD06
 
                             if (data[0].StartsWith(">obs"))
                             {
-                                int num, x, y;
+                                int num = 0;
+                                double x, y;
                                 int.TryParse(data[0].Remove(0,4), out num);
-                                int.TryParse(data[1], out x);
-                                int.TryParse(data[2], out y);
+                                double.TryParse(data[1], out x);
+                                double.TryParse(data[2], out y);
                                 Application.Current.Dispatcher.Invoke(new Action(() =>
                                 {
                                     vertexList[num].Xpixel = x;
@@ -210,11 +213,11 @@ namespace LidarLD06
                                 Application.Current.Dispatcher.Invoke(new Action(() =>
                                 {
                                     int r = 0;
-                                    int angle, distance = 0;
+                                    double angle, distance = 0;
                                     for (int i = 1; i < data.Length-1; i += 2)
                                     {
-                                        int.TryParse(data[i], out angle);
-                                        int.TryParse(data[i + 1], out distance);
+                                        double.TryParse(data[i], out angle);
+                                        double.TryParse(data[i + 1], out distance);
                                         radarList[r].Angle = angle/100;
                                         radarList[r].Distance = distance;
                                         radarList[r++].Visibility = Visibility.Visible;

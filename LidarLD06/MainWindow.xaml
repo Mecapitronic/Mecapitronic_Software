@@ -17,7 +17,7 @@
                       ItemsSource="{Binding SerialPortList}"
                       IsSynchronizedWithCurrentItem="True"/>
                 <Label Content="Baud Rate" Width="100"/>
-                <ComboBox x:Name="cbSerialBaudRate" Width="100" IsSynchronizedWithCurrentItem="True" SelectedIndex="5">
+                <ComboBox x:Name="cbSerialBaudRate" Width="100" IsSynchronizedWithCurrentItem="True" SelectedIndex="7">
                     <ComboBox.ItemsSource>
                         <x:Array Type="{x:Type sys:Int32}">
                             <sys:Int32>9600</sys:Int32>
