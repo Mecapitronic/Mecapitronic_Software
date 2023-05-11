@@ -42,7 +42,7 @@
             </StackPanel>
             <Separator Margin="5"/>
             <Border BorderThickness="1" BorderBrush="Black">
-                <ListBox x:Name="lbConsole" MinHeight="50" MinWidth="300">
+                <ListBox x:Name="lbConsole" MinHeight="50" MinWidth="300" MaxHeight="950" ScrollViewer.CanContentScroll="True" ScrollViewer.VerticalScrollBarVisibility="Visible">
                     <ListBox.ItemContainerStyle>
                         <Style TargetType="ListBoxItem">
                             <Setter Property="Height" Value="20" />

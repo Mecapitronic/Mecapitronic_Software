@@ -142,6 +142,20 @@ namespace LidarLD06
         private void btSerialClear_Click(object sender, RoutedEventArgs e)
         {
             lbConsole.Items.Clear();
+            foreach (var item in vertexList)
+            {
+                item.Visibility = Visibility.Collapsed;
+                item.Xpixel = 0;
+                item.Ypixel = 0;
+                item.Xrobot = 0;
+                item.Yrobot = 0;
+            }
+            foreach (var item in radarList)
+            {
+                item.Visibility = Visibility.Collapsed;
+                item.Angle = 0;
+                item.Distance = 0;
+            }
         }
 
         private string data_received = "";
@@ -167,7 +181,7 @@ namespace LidarLD06
                         Application.Current.Dispatcher.Invoke(new Action(() =>
                         {
                             lbConsole.Items.Add(dataSplited[0]);
-                            if (lbConsole.Items.Count > 35)
+                            if (lbConsole.Items.Count > 250)
                             {
                                 lbConsole.Items.RemoveAt(0);
                             }
@@ -178,16 +192,17 @@ namespace LidarLD06
                         {
                             String[] data = dataSplited[0].Split(delimiters);
 
-                            if (data[0] == ">obs")
+                            if (data[0].StartsWith(">obs"))
                             {
-                                int x, y;
+                                int num, x, y;
+                                int.TryParse(data[0].Remove(0,4), out num);
                                 int.TryParse(data[1], out x);
                                 int.TryParse(data[2], out y);
                                 Application.Current.Dispatcher.Invoke(new Action(() =>
                                 {
-                                    vertexList[0].Xpixel = x;
-                                    vertexList[0].Ypixel = y;
-                                    vertexList[0].Visibility = Visibility.Visible;
+                                    vertexList[num].Xpixel = x;
+                                    vertexList[num].Ypixel = y;
+                                    vertexList[num].Visibility = Visibility.Visible;
                                 }));
                             }
                             if (data[0] == ">points")
