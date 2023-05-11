@@ -1,13 +1,9 @@
 ﻿using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Drawing;
 using System.IO.Ports;
-using System.Linq;
-using System.Reflection.Metadata;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
 using System.Windows.Input;
 
 namespace LidarLD06
@@ -19,7 +15,7 @@ namespace LidarLD06
     {
 
         #region INotifyPropertyChanged members
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
         private void OnPropertyChanged(string propertyName)
         {
             if (PropertyChanged != null)
@@ -139,9 +135,7 @@ namespace LidarLD06
             btSerialClose.IsEnabled = false;
         }
         private string data_received = "";
-        private char[] delimiters = { ':', '|' , ';'};
-        int lastnum1 = 0;
-        int lastnum2 = 0;
+        private char[] delimiters = { ':', '|', ';' };
         System.Windows.Media.Brush[] color = new System.Windows.Media.Brush[10];
         private void SerialDataReceived(object sender, SerialDataReceivedEventArgs e)
         {
@@ -154,23 +148,23 @@ namespace LidarLD06
                 string txt = data_received.ReplaceLineEndings();
                 while (data_received.Contains('\n'))
                 {
-                    String[] dataSplited = data_received.Split('\n');
-                    data_received = data_received.Substring(dataSplited[0].Length + 1);
-                    if (dataSplited[0].Length > 1)
+                    String[] dataSplit = data_received.Split('\n');
+                    data_received = data_received.Substring(dataSplit[0].Length + 1);
+                    if (dataSplit[0].Length > 1)
                     {
                         Application.Current.Dispatcher.Invoke(new Action(() =>
                         {
-                            lbConsole.Items.Add(dataSplited[0]);
+                            lbConsole.Items.Add(dataSplit[0]);
                             if (lbConsole.Items.Count > 35)
                             {
                                 lbConsole.Items.RemoveAt(0);
                             }
                         }));
-                        dataSplited[0] = dataSplited[0].Remove(dataSplited[0].Length - 1, 1);
+                        dataSplit[0] = dataSplit[0].Remove(dataSplit[0].Length - 1, 1);
 
-                        if (dataSplited[0].StartsWith('>'))
+                        if (dataSplit[0].StartsWith('>'))
                         {
-                            String[] data = dataSplited[0].Split(delimiters);
+                            String[] data = dataSplit[0].Split(delimiters);
 
                             if (data[0] == ">obs")
                             {
@@ -179,8 +173,8 @@ namespace LidarLD06
                                 int.TryParse(data[2], out y);
                                 Application.Current.Dispatcher.Invoke(new Action(() =>
                                 {
-                                    vertexList[0].Xpixel = 500+x;
-                                    vertexList[0].Ypixel = 500+y;
+                                    vertexList[0].Xpixel = 500 + x;
+                                    vertexList[0].Ypixel = 500 + y;
                                     vertexList[0].Visibility = Visibility.Visible;
                                 }));
                             }
@@ -190,79 +184,17 @@ namespace LidarLD06
                                 {
                                     int r = 0;
                                     int angle, distance = 0;
-                                    for (int i = 1; i < data.Length-1; i += 2)
+                                    for (int i = 1; i < data.Length - 1; i += 2)
                                     {
                                         int.TryParse(data[i], out angle);
                                         int.TryParse(data[i + 1], out distance);
-                                        radarList[r].Angle = angle/100;
+                                        radarList[r].Angle = angle / 100;
                                         radarList[r].Distance = distance;
                                         radarList[r++].Visibility = Visibility.Visible;
                                     }
                                 }));
 
                             }
-                            /*
-                            if (data.Length == 4)
-                            {
-                                int i = 0;
-                                int num = 0;
-                                float angle = 0;
-                                int dist = 0;
-                                int conf = 0;
-                                int.TryParse(data[i++], out num);
-                                float.TryParse(data[i++].Replace('.', ','), out angle);
-                                int.TryParse(data[i++], out dist);
-                                int.TryParse(data[i++], out conf);
-
-                                angle /= 100f;
-                                angle = 360 - angle;
-                                Application.Current.Dispatcher.Invoke(new Action(() =>
-                                {
-                                    if (num == 0)
-                                    {
-                                        for (int j = 0; j < radarList.Length; j++)
-                                        {
-                                            if (radarList[j].Distance == 0 && radarList[j].Angle == 0) break;
-                                            radarList[j].Angle = 0;
-                                            radarList[j].Distance = 0;
-                                            //radarList[j].Visibility = Visibility.Collapsed;
-                                        }
-                                    }
-                                    radarList[num].Angle = angle;
-                                    radarList[num].Distance = dist;
-                                    radarList[num].Visibility = Visibility.Visible;
-                                    lastnum1 = num;
-                                }));
-
-                            }
-                            else if (data.Length == 3)
-                            {
-                                int i = 0;
-                                int num = 0;
-                                float x, y = 0;
-                                int.TryParse(data[i++], out num);
-                                float.TryParse(data[i++].Replace('.', ','), out x);
-                                float.TryParse(data[i++].Replace('.', ','), out y);
-                                Application.Current.Dispatcher.Invoke(new Action(() =>
-                                {
-                                    if (num == 0)
-                                    {
-                                        for (int j = 0; j < vertexList.Length; j++)
-                                        {
-                                            if (vertexList[j].Xpixel == 0 && vertexList[j].Ypixel == 0) break;
-                                            vertexList[j].Xpixel = 0;
-                                            vertexList[j].Ypixel = 0;
-                                            //vertexList[j].Visibility = Visibility.Collapsed;
-                                        }
-                                    }
-                                    vertexList[num].Xpixel = 500 + x;
-                                    vertexList[num].Ypixel = 500 + y;
-                                    vertexList[num].Visibility = Visibility.Visible;
-                                    lastnum2 = num;
-
-                                }));
-                            }
-                            */
                         }
                     }
                 }

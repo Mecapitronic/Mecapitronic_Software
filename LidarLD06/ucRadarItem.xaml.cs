@@ -11,7 +11,7 @@ namespace LidarLD06
     public partial class ucRadarItem : UserControl, INotifyPropertyChanged
     {
         #region INotifyPropertyChanged members
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler ?PropertyChanged;
         private void OnPropertyChanged(string propertyName)
         {
             if (PropertyChanged != null)
