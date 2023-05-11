@@ -1,0 +1,56 @@
+{
+  "id": "86471fea-2905-49f8-9796-325f0cec352a",
+  "name": "My Visual Studio extensions",
+  "description": "A collection of my Visual Studio extensions",
+  "version": "1.0",
+  "extensions": [
+    {
+      "name": "Better Comments VS2022",
+      "vsixId": "BetterComments.Omar Rwemi.646f2284-7979-4af0-a676-4f2d7693df8e"
+    },
+    {
+      "name": "Extension Manager 2022",
+      "vsixId": "4a196712-2c3f-4730-ad1d-e7cda4185eb3"
+    },
+    {
+      "name": "File Differ",
+      "vsixId": "ea5c68d6-cdae-4e79-bd46-2a39e95bb256"
+    },
+    {
+      "name": "File Icons",
+      "vsixId": "3a7b4930-a5fb-46ec-a9b8-9610c8f953b8"
+    },
+    {
+      "name": "Git Extensions",
+      "vsixId": "GitExtensions..555013F5-337C-4750-8967-DDEEEC2EB497"
+    },
+    {
+      "name": "GitAutoFetch VS2022",
+      "vsixId": "ca8e6794-e60f-460f-9abd-c10f926deb98"
+    },
+    {
+      "name": "Open in Visual Studio Code",
+      "vsixId": "e99dde0e-e023-410d-bc5d-3f76db71e3f0"
+    },
+    {
+      "name": "Output enhancer",
+      "vsixId": "VSOutputEnhancer.Nikolay Balakin.a06be4c3-f97e-425c-8a0d-bdef08ac2abb"
+    },
+    {
+      "name": "Serial Monitor 2",
+      "vsixId": "SerialMonitor2_VS2022.701d3376-d53e-4ffc-8029-78d8b2d9f66a"
+    },
+    {
+      "name": "Viasfora",
+      "vsixId": "Winterdom.Viasfora.f7a33795-2b40-4125-856c-89b0bd8cd5ab"
+    },
+    {
+      "name": "Visual Studio Spell Checker (VS2022 and Later)",
+      "vsixId": "E1019027-EE37-4B1A-AD4C-25CAA92CA2D5"
+    },
+    {
+      "name": "VSColorOutput64",
+      "vsixId": "65dd734b-180a-4c67-b245-56de889637e1"
+    }
+  ]
+}

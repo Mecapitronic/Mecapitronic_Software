@@ -1,27 +1,36 @@
 # Mecapitronic_Software
 
-Logiciel de :
+Logiciels de :
  - communication avec le robot
- - simulation du firmeware robot PILOT
+ - simulation du firmware robot PILOT
  - affichage des données Lidar LD06
 
 ## Projets
 La solution est composées de 4 projets
- - `Firmware` le code du robot qui peut être compilé en tant que bibliothèque pour le simulateur (submodule git)
- - `LidarLD06` une interface pour visualiser les données en sortie du Lidar (nuage de points)
- - `MecAppli` [DEPRECATED] Le simulateur du robot Legacy
- - `MecaSim` le simulateur de robot avec interface graphique et communication avec le robot
+ - `Firmware` le code du robot qui peut être compilé en tant que bibliothèque pour le simulateur (Interface en C++, Robot en C)
+ - `LidarLD06` une interface pour visualiser les données en sortie du Lidar : nuage de points et point suivi (WPF)
+ - `MecAppli` [DEPRECATED] Le simulateur du robot Legacy (C# Winform)
+ - `MecaSim` le simulateur de robot avec interface graphique et communication avec le robot (C# WPF)
 
 
 ## Démarrer
-Pour commencer à developper vous devez installer Visual Studio sur un Poste Windows.
-Importez le fichier vsconfig dans Visual Studio Installer afin d'installer tous les composants nécessaires à ce projet.
 
+### Configuration de l'environnement et composants
+Pour commencer à développer vous devez installer Visual Studio sur un Poste Windows.
+Importez le fichier .vsconfig dans Visual Studio Installer afin d'installer tous les composants nécessaires à ce projet.
+
+### Extensions
+Vous pouvez télécharger et installer cette extension : Extension Manager 2022
+https://marketplace.visualstudio.com/items?itemName=MadsKristensen.ExtensionManager2022
+Elle permet d'importer (et d'exporter) une liste d'extensions utiles via le fichier extensions.vsext
+
+### Lancement
 Vous pouvez lancer le simulateur du robot sur votre poste:
- * clique droit sur le projet `Firmware` dans l'explorateur à droite
- * sélectionnez "Propritétés"
+ * clique droit sur le projet `Firmware` dans l'explorateur de solution
+ * sélectionnez "Propriétés"
  * sélectionnez "Propriétés de configuration / Général"
  * changer l'option "Type de configuration" en "Bibliothèque Dynamique (.dll)"
  * appliquez
- * vous pouvez générer et exectuer le projet `MecaSim`
- 
+ * clique droit sur le projet `Firmware` dans l'explorateur de solution
+ * générer le projet
+ * vous pouvez générer et executer le projet `MecaSim`
