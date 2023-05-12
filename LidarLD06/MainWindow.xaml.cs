@@ -29,7 +29,7 @@ namespace LidarLD06
 
         private SerialPort portSerie = new SerialPort();
         private const int LENGTH = 26;
-
+        private Boolean IsOpen = false;
         ucVertex[] vertexList = new ucVertex[LENGTH];
         ucRadarItem[] radarList = new ucRadarItem[LENGTH];
 
@@ -105,6 +105,7 @@ namespace LidarLD06
                     portSerie.StopBits = StopBits.One;
                     portSerie.Handshake = Handshake.None;
                     portSerie.Close();
+                    IsOpen = true;
                     portSerie.Open();
                     this.portSerie.DataReceived += new SerialDataReceivedEventHandler(SerialDataReceived);
                     btSerialClose.IsEnabled = true;
@@ -133,6 +134,7 @@ namespace LidarLD06
         }
         private void btSerialClose_Click(object sender, RoutedEventArgs e)
         {
+            IsOpen = false;
             portSerie.Close();
             data_received = "";
             btSerialOpen.IsEnabled = true;
@@ -165,7 +167,7 @@ namespace LidarLD06
         System.Windows.Media.Brush[] color = new System.Windows.Media.Brush[10];
         private void SerialDataReceived(object sender, SerialDataReceivedEventArgs e)
         {
-            if (portSerie.IsOpen)
+            if (portSerie.IsOpen && IsOpen)
             {
                 int btr = portSerie.BytesToRead;
                 string buffer = portSerie.ReadExisting();
