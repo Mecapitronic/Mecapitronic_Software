@@ -194,14 +194,15 @@ namespace LidarLD06
 
                             if (data[0].StartsWith(">obs"))
                             {
-                                int num, x, y;
-                                int.TryParse(data[0].Remove(0,4), out num);
-                                int.TryParse(data[1], out x);
-                                int.TryParse(data[2], out y);
+                                int num = 0;
+                                double x, y;
+                                int.TryParse(data[0].Remove(0, 4), out num);
+                                double.TryParse(data[1], out x);
+                                double.TryParse(data[2], out y);
                                 Application.Current.Dispatcher.Invoke(new Action(() =>
                                 {
-                                    vertexList[num].Xpixel = x;
-                                    vertexList[num].Ypixel = y;
+                                    vertexList[num].Xpixel = x / 2;
+                                    vertexList[num].Ypixel = y / 2;
                                     vertexList[num].Visibility = Visibility.Visible;
                                 }));
                             }
@@ -210,13 +211,13 @@ namespace LidarLD06
                                 Application.Current.Dispatcher.Invoke(new Action(() =>
                                 {
                                     int r = 0;
-                                    int angle, distance = 0;
-                                    for (int i = 1; i < data.Length-1; i += 2)
+                                    double angle, distance = 0;
+                                    for (int i = 1; i < data.Length - 1; i += 2)
                                     {
-                                        int.TryParse(data[i], out angle);
-                                        int.TryParse(data[i + 1], out distance);
-                                        radarList[r].Angle = angle/100;
-                                        radarList[r].Distance = distance;
+                                        double.TryParse(data[i], out angle);
+                                        double.TryParse(data[i + 1], out distance);
+                                        radarList[r].Angle = angle / 100;
+                                        radarList[r].Distance = distance / 2;
                                         radarList[r++].Visibility = Visibility.Visible;
                                     }
                                 }));
