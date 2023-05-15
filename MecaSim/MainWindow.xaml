@@ -154,7 +154,7 @@
                     <Canvas.Background>
                         <ImageBrush ImageSource="{StaticResource MapImg}" Stretch="Uniform"/>
                     </Canvas.Background>
-                    <my:ucRobot x:Name="Robot" Radiusmm="130" IsSensorsVisible="Visible" MoveEvent="Robot_MoveEvent" Xmm="225" Ymm="225" Angle="0" Panel.ZIndex="2"/>
+                    <my:ucRobot x:Name="Robot" Radiusmm="150" IsSensorsVisible="Visible" MoveEvent="Robot_MoveEvent" Xmm="225" Ymm="2775" Angle="90" Panel.ZIndex="2"/>
                     <my:ucMapObject x:Name="Robot_2" HeightMM="200" WidthMM="200" MoveEvent="Robot_MoveEvent" Xmm="1775" Ymm="225" Angle="180" Background="Red" Opacity="0.5" Panel.ZIndex="2"
                                     Visibility="{c:Binding IsChecked, ElementName=Fake_Robot_2}"/>
                     <my:ucMapObject x:Name="Robot_3" HeightMM="200" WidthMM="200" MoveEvent="Robot_MoveEvent" Xmm="1775" Ymm="1875" Angle="180" Background="Red" Opacity="0.5" Panel.ZIndex="2"
