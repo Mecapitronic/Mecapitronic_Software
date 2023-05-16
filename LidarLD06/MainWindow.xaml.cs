@@ -203,8 +203,8 @@ namespace LidarLD06
                                 double.TryParse(data[2], out y);
                                 Application.Current.Dispatcher.Invoke(new Action(() =>
                                 {
-                                    vertexList[num].Xpixel = x / 2;
-                                    vertexList[num].Ypixel = y / 2;
+                                    vertexList[num].Xpixel = x;
+                                    vertexList[num].Ypixel = y;
                                     vertexList[num].Visibility = Visibility.Visible;
                                 }));
                             }
@@ -219,7 +219,7 @@ namespace LidarLD06
                                         double.TryParse(data[i], out angle);
                                         double.TryParse(data[i + 1], out distance);
                                         radarList[r].Angle = angle / 100;
-                                        radarList[r].Distance = distance / 2;
+                                        radarList[r].Distance = distance / 4;
                                         radarList[r++].Visibility = Visibility.Visible;
                                     }
                                 }));
@@ -232,8 +232,11 @@ namespace LidarLD06
                                 int.TryParse(data[2], out y);
                                 Application.Current.Dispatcher.Invoke(new Action(() =>
                                 {
-                                    vertexList[0].Xrobot = x;
-                                    vertexList[0].Yrobot = y;
+                                    foreach (var item in vertexList)
+                                    {
+                                        item.Xrobot = x;
+                                        item.Yrobot = y;
+                                    }
                                 }));
                             }
                             /*
