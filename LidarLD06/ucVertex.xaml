@@ -16,7 +16,7 @@
         </Grid.RenderTransform>
         <Rectangle x:Name="rect" Fill="Black" Opacity="0.3"
                    RadiusX="2" RadiusY="2" Margin="0" StrokeThickness="2" Stroke="Black"/>
-        <TextBlock x:Name="textX" Text="0" FontSize="10" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="0,8,0,0" />
-        <TextBlock x:Name="textY" Text="0" FontSize="10" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="0,-3,0,0" />
+        <TextBlock x:Name="textX" Text="0" FontSize="10" Foreground="red" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="0,-3,0,0" />
+        <TextBlock x:Name="textY" Text="0" FontSize="10" Foreground="Blue" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="0,8,0,0" />
     </Grid>
 </UserControl>

@@ -39,6 +39,11 @@ namespace LidarLD06
             InitializeComponent();
             myVertex.DataContext = this;
             adjacency = new bool[MAX_VERTEX];
+            this.Visibility = Visibility.Collapsed;
+            this.Xpixel = 0;
+            this.Ypixel = 0;
+            this.Xrobot = 1000;
+            this.Yrobot = 1000;
         }
 
         //Déclaration variables pour databinding
@@ -64,11 +69,12 @@ namespace LidarLD06
             set
             {
                 _x = value;
-                Canvas.SetLeft(this, 500+Xpixel-Xrobot); textX.Text = ((int)value).ToString();
+                Canvas.SetLeft(this, 500+ (value-this.Xrobot)/4);
+                textX.Text = ((int)value).ToString();
                 OnPropertyChanged("Xpixel");
-                OnPropertyChanged("Xmm");
+                //OnPropertyChanged("Xmm");
             }
-        }
+        }/*
         public double Xmm
         {
             get { return (Xpixel + (double)this.Width / 2) * 3000 / MapPixelHeight; }
@@ -79,7 +85,7 @@ namespace LidarLD06
                 OnPropertyChanged("Xmm");
             }
         }
-
+        */
         private double _y = 0;
         public double Ypixel
         {
@@ -87,11 +93,12 @@ namespace LidarLD06
             set
             {
                 _y = value;
-                Canvas.SetTop(this, 500-Ypixel+Yrobot); textY.Text = ((int)value).ToString();
+                Canvas.SetTop(this, 500- (value - this.Yrobot) /4);
+                textY.Text = ((int)value).ToString();
                 OnPropertyChanged("Ypixel");
-                OnPropertyChanged("Ymm");
+                //OnPropertyChanged("Ymm");
             }
-        }
+        }/*
         public double Ymm
         {
             get { return (MapPixelHeight - Ypixel - (double)this.Width / 2) * 3000 / MapPixelHeight; }
@@ -101,7 +108,7 @@ namespace LidarLD06
                 textY.Text = ((int)value).ToString();
                 OnPropertyChanged("Ymm");
             }
-        }
+        }*/
         private double _xR = 0;
         public double Xrobot
         {
