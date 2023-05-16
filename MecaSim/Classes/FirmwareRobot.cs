@@ -91,6 +91,8 @@ namespace MecaSim.Classes
         [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern void SetSelectPin(boolean state);
         [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern boolean GetModePin();
         [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern void SetModePin(boolean state);
+        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern boolean GetRecalagePin();
+        [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern void SetRecalagePin(boolean state);
         [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern void SendUART(StringBuilder strBuffer);
         [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern void SendUART2(StringBuilder strBuffer);
         [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] public static extern t_robot GetRobot();

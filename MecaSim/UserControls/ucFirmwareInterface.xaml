@@ -23,6 +23,9 @@
                 <ToggleButton x:Name="ModeTest" Content="Mode Test" IsChecked="False"
                           Checked="ModeTest_Checked" Unchecked="ModeTest_Unchecked"
                           Style="{StaticResource ToggleButtonStyle}" IsEnabled="True"/>
+                <ToggleButton x:Name="Recalage" Content="Recalage" IsChecked="False"
+                          Checked="Recalage_Checked" Unchecked="Recalage_Unchecked"
+                          Style="{StaticResource ToggleButtonStyle}" IsEnabled="True"/>
             </StackPanel>
             <StackPanel Orientation="Vertical" Margin="10,0,0,0">
                 <RadioButton x:Name="TeamColorA" Content="Equipe Verte" Style="{StaticResource RadioButtonStyle}" Checked="TeamColorA_Checked" IsEnabled="True" IsChecked="True"/>

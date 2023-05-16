@@ -178,6 +178,16 @@ namespace MecaSim.UserControls
             FirmwareRobot.SetModePin(false);
         }
 
+        private void Recalage_Checked(object sender, RoutedEventArgs e)
+        {
+            FirmwareRobot.SetRecalagePin(true);
+        }
+
+        private void Recalage_Unchecked(object sender, RoutedEventArgs e)
+        {
+            FirmwareRobot.SetRecalagePin(false);
+        }
+
         private void FirmwarePILOT()
         {
             int fw = FirmwareRobot.Firmware();
