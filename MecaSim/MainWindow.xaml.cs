@@ -245,7 +245,7 @@ namespace MecaSim
                             {
                                 Application.Current.Dispatcher.Invoke(new Action(() => { Robot.Angle = var_out; }));
                             }
-                        }/*
+                        }
                         if (dataSplited.Length > 3 && dataSplited[3] != "")
                         {
                             double var_out1, var_out2, var_out3;
@@ -273,7 +273,7 @@ namespace MecaSim
                                                         obstacleList[j / 3].Radius = var_out3;
                                                         obstacleList[j / 3].Visibility = Visibility.Visible;
                                                     }));
-                                                    addPoint(var_out1, var_out2);
+                                                    //addPoint(var_out1, var_out2);
                                                 }
                                             }
                                         }
@@ -298,7 +298,7 @@ namespace MecaSim
                                     item.Visibility = Visibility.Collapsed;
                                 }
                             }));
-                        }*/
+                        }/*
                         if (dataSplited.Length > 3 && dataSplited[3] != "")
                         {
                             double var_out1;
@@ -346,7 +346,7 @@ namespace MecaSim
                                 mecaPlot.addPoint("Acceleration2", var_out1);
                             }
 
-                        }
+                        }*/
                     }
                 }
             }
