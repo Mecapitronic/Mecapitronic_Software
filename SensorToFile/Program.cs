@@ -7,8 +7,8 @@ namespace SensorToFile
         public static void Main(string[] args)
         {
             SerialPort serialPort;
-            string port = "COM5";//"/dev/ttyUSB0";
-            int baudRate = 230400;
+            string port = "COM21";//"/dev/ttyUSB0";
+            int baudRate = 115200;
 
             int READ_BUFFER_SIZE = 64;
 
@@ -67,15 +67,15 @@ namespace SensorToFile
                         byte dataByte = readQueue.Dequeue();
 
                         /*
-                         * starting character：Length 1 Byte, fixed value 0x54, means the beginning of data packet;
+                         * starting character：Length 1 Byte, fixed value 0x00 means the beginning of data packet;
                          */
-                        if (dataByte == 0x54 && frameCounter == 0)
+                        if (dataByte == 0x00 && frameCounter == 0)
                         {
                             //Console.WriteLine("\n\nstart byte received");
                             frameCounter = 1;                                               //go to data length                            
 
-                            lidarPacket = new LidarPacket { header = 0x54 };
-                            lidarPacket.packetRaw.Add(0x54);
+                            lidarPacket = new LidarPacket { header = 0x00 };
+                            lidarPacket.packetRaw.Add(0x00);
                         }
 
                         /*
@@ -84,9 +84,8 @@ namespace SensorToFile
                         //data length
                         else if (frameCounter == 1)
                         {
-                            if (dataByte == 0x2C)
-                            {
-                                lidarPacket.dataLength = dataByte & 0x0F;
+                            if (dataByte == 0xFF)
+                            {                                
                                 lidarPacket.packetRaw.Add(dataByte);
                                 frameCounter++;
                             }
@@ -102,7 +101,7 @@ namespace SensorToFile
                         //Radar Speed /LSB
                         else if (frameCounter == 2)
                         {
-                            lidarPacket.radarSpeed |= dataByte;
+                            lidarPacket.dataLength |= dataByte;
                             lidarPacket.packetRaw.Add(dataByte);
                             frameCounter++;
                         }
@@ -110,7 +109,7 @@ namespace SensorToFile
                         //Radar Speed /MSB
                         else if (frameCounter == 3)
                         {
-                            lidarPacket.radarSpeed |= dataByte << 8;
+                            lidarPacket.dataLength |= dataByte << 8;
                             lidarPacket.packetRaw.Add(dataByte);
                             frameCounter++;
                         }
@@ -119,129 +118,17 @@ namespace SensorToFile
                          * Start angle: Length: 2 Byte; unit: 0.01 degree;
                          */
                         //Start angle /LSB
-                        else if (frameCounter == 4)
+                        else if (frameCounter > 3)
                         {
-                            lidarPacket.startAngle |= dataByte;
                             lidarPacket.packetRaw.Add(dataByte);
                             frameCounter++;
-                        }
 
-                        //Start angle /MSB
-                        else if (frameCounter == 5)
-                        {
-                            lidarPacket.startAngle |= dataByte << 8;
-                            lidarPacket.packetRaw.Add(dataByte);
-                            frameCounter++;
-                        }
-
-                        /*
-                         * A measurement data length is 3 bytes
-                         */
-                        //Data
-                        else if (frameCounter == 6)
-                        {
-                            //Add raw data to the lidar packet
-                            for (int j = 0; j < lidarPacket.dataLength * 3; j++) // 3 bytes in each data bin
+                            if (frameCounter == lidarPacket.dataLength + 4 + 2) // length count from Byte4 to the Byte before Checksum
                             {
-                                lidarPacket.data.Add(dataByte);                           //read angle data character
-                                lidarPacket.packetRaw.Add(dataByte);
-
-                                if (j != lidarPacket.dataLength * 3 - 1)                //do not extract byte from the string on the last iteration
-                                {
-                                    dataByte = readQueue.Dequeue();
-                                }
+                                packetToFile.Add(Program.ToHex(lidarPacket.packetRaw.ToArray()));
+                                frameCounter = 0;
                             }
-
-                            frameCounter++;
-                        }
-
-                        /*
-                         * End Angle: Length: 2 Byte; unit: 0.01 degree
-                         */
-                        //End angle /LSB
-                        else if (frameCounter == 7)
-                        {
-                            lidarPacket.endAngle |= dataByte;
-                            lidarPacket.packetRaw.Add(dataByte);
-                            frameCounter++;
-                        }
-
-                        //End angle /MSB
-                        else if (frameCounter == 8)
-                        {
-                            lidarPacket.endAngle |= dataByte << 8;
-                            lidarPacket.packetRaw.Add(dataByte);
-                            frameCounter++;
-                        }
-
-                        /*
-                         * Timestamp: Length 2 Bytes in ms, recount if reaching to MAX 30000
-                         */
-                        //Timesamp /LSB
-                        else if (frameCounter == 9)
-                        {
-                            lidarPacket.timestamp |= dataByte;
-                            lidarPacket.packetRaw.Add(dataByte);
-                            frameCounter++;
-                        }
-
-                        //Timestamp /MSB
-                        else if (frameCounter == 10)
-                        {
-                            lidarPacket.timestamp |= dataByte << 8;
-                            lidarPacket.packetRaw.Add(dataByte);
-                            frameCounter++;
-                        }
-
-                        /*
-                         * CRC check：Checksum of all previous data
-                         */
-                        //CRC Check
-                        else if (frameCounter == 11)
-                        {
-                            lidarPacket.crcCheck = dataByte;
-                            lidarPacket.packetRaw.Add(dataByte);
-
-                            frameCounter = 0;                               //Reset frame counter
-
-                            var crcCalculated = lidarPacket.CalCRC8();
-                            /*
-                            for (int i = 0; i < lidarPacket.packetRaw.Count; i++)
-                            {
-                                Console.Write("0x");
-                                Console.Write(lidarPacket.packetRaw[i] < 16 ? "0" : "");
-                                Console.Write(lidarPacket.packetRaw[i].ToString("X"));
-                                Console.Write(", ");
-                            }
-                            Console.WriteLine(); ;
-                            */
-                            /*
-                            //Debug output
-                            if (lidarPacket != null && crcCalculated == lidarPacket.crcCheck)
-                            {
-                                lidarPacket.CalculateAngles();
-
-                                Console.WriteLine("Data Length: " + lidarPacket.dataLength);
-                                Console.WriteLine("Speed deg/sec: " + lidarPacket.radarSpeed);
-                                Console.WriteLine("Start Angle: " + (double)lidarPacket.startAngle / 100);
-                                Console.WriteLine("End Angle: " + (double)lidarPacket.endAngle / 100);
-                                Console.WriteLine("Timestamp: " + lidarPacket.timestamp);
-                                Console.WriteLine("CRC Check: " + lidarPacket.crcCheck);
-                                Console.WriteLine("CRC Calc: " + crcCalculated);
-                            }
-                            else
-                            {
-                                Console.WriteLine("CRC Error!");
-                            }*/
-                            int delta = lidarPacket.startAngle - lastLidarPacket.endAngle;
-                            if (lidarPacket.startAngle < lastLidarPacket.endAngle)
-                                delta += 36000;
-                            if (delta > 160)
-                                Console.WriteLine("delta: " + delta);
-
-                            packetToFile.Add(Program.ToHex(lidarPacket.packetRaw.ToArray()));
-
-                            if (packetToFile.Count > 4000)
+                            if (packetToFile.Count > 1000)
                             {
                                 try
                                 {
@@ -249,7 +136,7 @@ namespace SensorToFile
                                     // Make sure to change this folder to your own folder
                                     string folder = @"D:\";
                                     // Filename
-                                    string fileName = "ld06_.txt";
+                                    string fileName = "a010_.txt";
                                     // Fullpath. You can direct hardcode it if you like.
                                     string fullPath = folder + fileName;
                                     // If the file does not exists, it will create a new file.
