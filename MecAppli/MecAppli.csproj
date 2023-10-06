@@ -179,6 +179,7 @@
     <Content Include="Ressources\terrain_2023.png" />
     <Content Include="Ressources\terrain_2023_Full.png" />
     <Content Include="Ressources\terrain_2023_Img.png" />
+    <None Include="Ressources\terrain_2024.png" />
     <Content Include="ZedGraph.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

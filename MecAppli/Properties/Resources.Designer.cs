@@ -283,6 +283,16 @@ namespace Space_Name_Mecapitronic.Properties {
         /// <summary>
         ///   Recherche une ressource localisée de type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap terrain_2024 {
+            get {
+                object obj = ResourceManager.GetObject("terrain_2024", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Recherche une ressource localisée de type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap terrain_cls {
             get {
                 object obj = ResourceManager.GetObject("terrain_cls", resourceCulture);

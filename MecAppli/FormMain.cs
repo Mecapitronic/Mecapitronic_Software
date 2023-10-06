@@ -33,7 +33,7 @@ namespace Space_Name_Mecapitronic
         Vertex[] falseObstacleList = new Vertex[Vertex.MAX_OBSTACLE];
         //FirmwareRobot.t_robot robotF;
 
-        //----------------------------------------- Méthodes ------------------------------------------
+        //----------------------------------------- Mï¿½thodes ------------------------------------------
         //Constructeur
         public Form_Mecapi()
         {
@@ -83,7 +83,7 @@ namespace Space_Name_Mecapitronic
         }
 
 
-        #region Communication_Série
+        #region Communication_Sï¿½rie
 
         private void button_open_uart_Click(object sender, EventArgs e)
         {
@@ -207,7 +207,7 @@ namespace Space_Name_Mecapitronic
             }
         }
 
-        // Parsing des données
+        // Parsing des donnï¿½es
         private int _erreur_count = 0;
         private char[] separator_line = new char[] { '\n', '?' };
         private char separator_data = ';';
@@ -249,7 +249,7 @@ namespace Space_Name_Mecapitronic
                                     case 1: // Coord Y (mm)
                                         MAJ_Robot_Y(dataSplited[i]);
                                         break;
-                                    case 2: // Angle (degré)
+                                    case 2: // Angle (degrï¿½)
                                         MAJ_Robot_A(dataSplited[i]);
                                         break;
                                     case 3: // Objectif X,Y (mm)
@@ -285,11 +285,11 @@ namespace Space_Name_Mecapitronic
                         else
                         {
                             _erreur_count++;
-                            //Erreur du nombre de données reçues 
-                            // avec nombre de données parametré dans config_com
+                            //Erreur du nombre de donnï¿½es reï¿½ues 
+                            // avec nombre de donnï¿½es parametrï¿½ dans config_com
                             label_erreurData.Visible = true;
                             label_erreurData.Text = _erreur_count + " Erreur de data : " + lineSplited[0] + '\n'
-                                + dataSplited.Length + " data reçues au lieu de " + serialdatatmp.Count;
+                                + dataSplited.Length + " data reï¿½ues au lieu de " + serialdatatmp.Count;
                         }
                     }
                 }
@@ -1036,6 +1036,9 @@ namespace Space_Name_Mecapitronic
                     break;
                 case 10:
                     pictureBox_Map.Image = Resources.terrain_2023_Img;
+                    break;
+                case 11:
+                    pictureBox_Map.Image = Resources.terrain_2024;
                     break;
                 default:
                     break;

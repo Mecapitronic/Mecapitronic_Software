@@ -149,7 +149,7 @@ namespace Space_Name_Mecapitronic
             this.label_Aide1.Name = "label_Aide1";
             this.label_Aide1.Size = new System.Drawing.Size(133, 13);
             this.label_Aide1.TabIndex = 158;
-            this.label_Aide1.Text = "Clic Gauche pour déplacer";
+            this.label_Aide1.Text = "Clic Gauche pour dï¿½placer";
             // 
             // label_Aide2
             // 
@@ -220,7 +220,7 @@ namespace Space_Name_Mecapitronic
             this.label_diametre_robot.Name = "label_diametre_robot";
             this.label_diametre_robot.Size = new System.Drawing.Size(76, 13);
             this.label_diametre_robot.TabIndex = 138;
-            this.label_diametre_robot.Text = "Diamètre robot";
+            this.label_diametre_robot.Text = "Diamï¿½tre robot";
             // 
             // textBox_diametre_robot
             // 
@@ -317,7 +317,7 @@ namespace Space_Name_Mecapitronic
             this.label_RX.Name = "label_RX";
             this.label_RX.Size = new System.Drawing.Size(84, 20);
             this.label_RX.TabIndex = 151;
-            this.label_RX.Text = "Réception";
+            this.label_RX.Text = "Rï¿½ception";
             // 
             // label_Port_Serie
             // 
@@ -327,7 +327,7 @@ namespace Space_Name_Mecapitronic
             this.label_Port_Serie.Name = "label_Port_Serie";
             this.label_Port_Serie.Size = new System.Drawing.Size(84, 20);
             this.label_Port_Serie.TabIndex = 140;
-            this.label_Port_Serie.Text = "Port Série";
+            this.label_Port_Serie.Text = "Port Sï¿½rie";
             // 
             // label_TX
             // 
@@ -421,7 +421,7 @@ namespace Space_Name_Mecapitronic
             this.menuItem_COM.Name = "menuItem_COM";
             this.menuItem_COM.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.D1)));
             this.menuItem_COM.Size = new System.Drawing.Size(185, 22);
-            this.menuItem_COM.Text = "Com Série";
+            this.menuItem_COM.Text = "Com Sï¿½rie";
             this.menuItem_COM.Click += new System.EventHandler(this.menuItem_COM_Click);
             // 
             // menuItem_MAP_Param
@@ -651,7 +651,9 @@ namespace Space_Name_Mecapitronic
             "terrain_2017",
             "terrain_2017_grid",
             "terrain_2023",
-            "terrain_2023_2"});
+            "terrain_2023_2",
+            "terrain_2023_color",
+            "terrain_2024"});
             this.comboBox_Map.Location = new System.Drawing.Point(6, 355);
             this.comboBox_Map.Name = "comboBox_Map";
             this.comboBox_Map.Size = new System.Drawing.Size(135, 21);
@@ -797,7 +799,7 @@ namespace Space_Name_Mecapitronic
             this.checkBox_Parity.Name = "checkBox_Parity";
             this.checkBox_Parity.Size = new System.Drawing.Size(53, 17);
             this.checkBox_Parity.TabIndex = 174;
-            this.checkBox_Parity.Text = "Parité";
+            this.checkBox_Parity.Text = "Paritï¿½";
             this.checkBox_Parity.UseVisualStyleBackColor = true;
             // 
             // button_Manual_Receive
