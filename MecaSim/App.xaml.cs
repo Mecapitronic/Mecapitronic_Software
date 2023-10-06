@@ -18,12 +18,16 @@ namespace MecaSim
         public static string PATHLOG = @"Log\";
         public static string LOG = @"Log.xml";
 
-        private static double MapHeight = 900;
-        private static double MapWidth = 600;
+        // Need the exact size of Map to show element at the correct place in design view
+        private static readonly double _MapHeight = 800;
+        private static readonly double _MapWidth = 1200;
 
-        public static double PixelToMM() { return 3000/ MapHeight ; }
-        public static double MMToPixel() { return MapHeight / 3000 ; }
-        public static void MapSize(double Height, double Width) { MapHeight = Height; MapWidth = Width; }
+        public static double MapHeight() { return _MapHeight; }
+        public static double MapWidth() { return _MapWidth; }
+
+        public static double PixelToMM() { return 3000/ _MapWidth; }
+        public static double MMToPixel() { return _MapWidth / 3000 ; }
+
         #endregion
     }
 }

@@ -8,7 +8,7 @@
         xmlns:classes="clr-namespace:MecaSim.Classes"
         xmlns:my="clr-namespace:MecaSim.UserControls"             
         mc:Ignorable="d"
-        Title="Mecapitronic Simulation Software" MinWidth="1200" Width="auto" MinHeight="1050" Height="auto"
+        Title="Mecapitronic Simulation Software" MinWidth="2150" Width="auto" MinHeight="1000" Height="auto"
         Closing="Window_Closing" WindowStartupLocation="CenterScreen" Icon="{DynamicResource Icone}">
 
     <StackPanel Orientation="Vertical">
@@ -145,20 +145,20 @@
             </StackPanel>
             <ScrollViewer x:Name="MainScrollViewer"
                       CanContentScroll="False"
-                      Width="620" Height="920"
+                      Width="{c:Binding Width+20, ElementName=Map}" Height="{c:Binding Height+20, ElementName=Map}"
                       VerticalScrollBarVisibility="Visible"
                       HorizontalScrollBarVisibility="Visible">
-                <Canvas x:Name="Map" Width="600" Height="900" MouseMove="Map_MouseMove" Margin="0" VerticalAlignment="Top" HorizontalAlignment="Left"                                
+                <Canvas x:Name="Map" Width="{Binding MapWidth, Mode=OneWay, Source={StaticResource MapSize}}" Height="{Binding MapHeight, Mode=OneWay, Source={StaticResource MapSize}}" MouseMove="Map_MouseMove" Margin="0" VerticalAlignment="Top" HorizontalAlignment="Left"                                
                           classes:ZoomBehavior.IsEnabled="True"
                           classes:ZoomBehavior.ZoomFactor="0.3"
                           classes:ZoomBehavior.ScrollViewer="{Binding ElementName=MainScrollViewer}">
                     <Canvas.Background>
-                        <ImageBrush ImageSource="{StaticResource MapImg}" Stretch="Uniform"/>
+                        <ImageBrush ImageSource="{StaticResource Map2024}" Stretch="Uniform"/>
                     </Canvas.Background>
-                    <my:ucRobot x:Name="Robot" Radiusmm="150" IsSensorsVisible="Visible" MoveEvent="Robot_MoveEvent" Xmm="225" Ymm="2775" Angle="90" Panel.ZIndex="2"/>
-                    <my:ucMapObject x:Name="Robot_2" HeightMM="200" WidthMM="200" MoveEvent="Robot_MoveEvent" Xmm="1775" Ymm="225" Angle="180" Background="Red" Opacity="0.5" Panel.ZIndex="2"
+                    <my:ucRobot x:Name="Robot" Radiusmm="150" IsSensorsVisible="Visible" MoveEvent="Robot_MoveEvent" Xmm="225" Ymm="225" Angle="0" Panel.ZIndex="2"/>
+                    <my:ucMapObject x:Name="Robot_2" HeightMM="200" WidthMM="200" MoveEvent="Robot_MoveEvent" Xmm="2725" Ymm="225" Angle="180" Background="Yellow" Opacity="0.7" Panel.ZIndex="2"
                                     Visibility="{c:Binding IsChecked, ElementName=Fake_Robot_2}"/>
-                    <my:ucMapObject x:Name="Robot_3" HeightMM="200" WidthMM="200" MoveEvent="Robot_MoveEvent" Xmm="1775" Ymm="1875" Angle="180" Background="Red" Opacity="0.5" Panel.ZIndex="2"
+                    <my:ucMapObject x:Name="Robot_3" HeightMM="200" WidthMM="200" MoveEvent="Robot_MoveEvent" Xmm="275" Ymm="1000" Angle="180" Background="Yellow" Opacity="0.7" Panel.ZIndex="2"
                                     Visibility="{c:Binding IsChecked, ElementName=Fake_Robot_3}"/>
                 </Canvas>
             </ScrollViewer>

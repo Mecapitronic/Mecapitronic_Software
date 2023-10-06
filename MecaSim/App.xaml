@@ -10,6 +10,7 @@
         <Classes:DivideBy2 x:Key="DivideBy2" />
         <Classes:MultiplyBy2 x:Key="MultiplyBy2" />
         <Classes:PixelToMM x:Key="PixelToMM" />
+        <Classes:MapSize x:Key="MapSize" />
 
         <ImageSource x:Key="RobotImg">/Ressources/robot.png</ImageSource>
         <ImageSource x:Key="MapImg">/Ressources/terrain_2023_couleur_2.png</ImageSource>
@@ -19,6 +20,7 @@
         <ImageSource x:Key="Stop">/Ressources/stop.png</ImageSource>
         <ImageSource x:Key="Record">/Ressources/record.png</ImageSource>
         <ImageSource x:Key="Icone">/Ressources/logo_mecapi.ico</ImageSource>
+        <ImageSource x:Key="Map2024">/Ressources/terrain_2024.png</ImageSource>
 
         <Style x:Key="ToggleButtonStyle" TargetType="{x:Type ToggleButton}">
             <Setter Property="Template">

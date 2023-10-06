@@ -76,7 +76,7 @@ namespace MecaSim.Classes
 
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            double param;            
+            double param;
             if (parameter == null || !double.TryParse(parameter.ToString(), out param))
                 param = 900;
             if (value != null)
@@ -97,7 +97,13 @@ namespace MecaSim.Classes
             }
             return 0;
         }
-    }    
+    }
+
+    public class MapSize
+    {
+        public static double MapHeight { get { return GlobalFunctions.MapHeight(); } }
+        public static double MapWidth { get { return GlobalFunctions.MapWidth(); } }
+    }
 
     public static class MathExt
     {
