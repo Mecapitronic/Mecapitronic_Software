@@ -8,7 +8,8 @@
         xmlns:classes="clr-namespace:MecaSim.Classes"
         xmlns:my="clr-namespace:MecaSim.UserControls"             
         mc:Ignorable="d"
-        Title="MecaSim" MinWidth="1200" Width="auto" MinHeight="1050" Height="auto" Closing="Window_Closing" WindowStartupLocation="CenterScreen">
+        Title="Mecapitronic Simulation Software" MinWidth="1200" Width="auto" MinHeight="1050" Height="auto"
+        Closing="Window_Closing" WindowStartupLocation="CenterScreen" Icon="{DynamicResource Icone}">
 
     <StackPanel Orientation="Vertical">
         <StackPanel Orientation="Horizontal">

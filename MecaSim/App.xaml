@@ -18,6 +18,7 @@
         <ImageSource x:Key="Start">/Ressources/start.png</ImageSource>
         <ImageSource x:Key="Stop">/Ressources/stop.png</ImageSource>
         <ImageSource x:Key="Record">/Ressources/record.png</ImageSource>
+        <ImageSource x:Key="Icone">/Ressources/logo_mecapi.ico</ImageSource>
 
         <Style x:Key="ToggleButtonStyle" TargetType="{x:Type ToggleButton}">
             <Setter Property="Template">

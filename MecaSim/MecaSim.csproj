@@ -13,7 +13,6 @@
 	<Configurations>Debug</Configurations>
 	<Platforms>x86</Platforms>
 	<BaseOutputPath>..\Debug\</BaseOutputPath>
-	<ApplicationIcon>Ressources\logo_mecapi.ico</ApplicationIcon>
 </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x86'">
@@ -22,7 +21,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Include="Ressources\logo_mecapi.ico" />
+    <Resource Include="Ressources\logo_mecapi.ico" />
   </ItemGroup>
 	
   <ItemGroup>
