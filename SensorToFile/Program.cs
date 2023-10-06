@@ -1,4 +1,5 @@
 ﻿using SensorToFile;
+using System.Diagnostics;
 using System.IO.Ports;
 namespace SensorToFile
 {
@@ -8,9 +9,9 @@ namespace SensorToFile
         {
             SerialPort serialPort;
             string port = "COM21";//"/dev/ttyUSB0";
-            int baudRate = 115200;
+            int baudRate = 921600;
 
-            int READ_BUFFER_SIZE = 64;
+            int READ_BUFFER_SIZE = 16384;
 
             int frameCounter = 0;
 
@@ -72,7 +73,7 @@ namespace SensorToFile
                         if (dataByte == 0x00 && frameCounter == 0)
                         {
                             //Console.WriteLine("\n\nstart byte received");
-                            frameCounter = 1;                                               //go to data length                            
+                            frameCounter = 1;                                               //go to data length
 
                             lidarPacket = new LidarPacket { header = 0x00 };
                             lidarPacket.packetRaw.Add(0x00);
@@ -85,7 +86,7 @@ namespace SensorToFile
                         else if (frameCounter == 1)
                         {
                             if (dataByte == 0xFF)
-                            {                                
+                            {
                                 lidarPacket.packetRaw.Add(dataByte);
                                 frameCounter++;
                             }
@@ -150,7 +151,7 @@ namespace SensorToFile
                                 {
 
                                 }
-                                int i = 0;
+                                Debugger.Break();
                             }
 
 
