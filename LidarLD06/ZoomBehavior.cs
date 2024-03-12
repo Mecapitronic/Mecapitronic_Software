@@ -75,8 +75,8 @@ namespace LidarLD06.Classes
             }
         }
 
-        private static double scaleFactorMin = -5.1;
-        private static double scaleFactorMax = 5;
+        private static double scaleFactorMin = 0;
+        private static double scaleFactorMax = 2;
         private static double scaleFactorActual = 0;
 
         private static void Zoom_OnMouseWheel(object sender, MouseWheelEventArgs e)
@@ -89,15 +89,17 @@ namespace LidarLD06.Classes
               : -1 * ZoomBehavior.GetZoomFactor(zoomTargetElement);
 
             if (scaleFactorActual + scaleFactor > scaleFactorMax)
-            { scaleFactor = 0; }
+            { 
+                scaleFactor = scaleFactorMax - scaleFactorActual;
+            }
             else
             {
                 if (scaleFactorActual + scaleFactor < scaleFactorMin)
-                { scaleFactor = 0; }
-                else
-                { scaleFactorActual += scaleFactor; }
+                {
+                    scaleFactor = scaleFactorMin - scaleFactorActual;
+                }
             }
-
+            scaleFactorActual += scaleFactor;
             ZoomBehavior.ApplyZoomToAttachedElement(mouseCanvasPosition, scaleFactor, zoomTargetElement);
 
             ZoomBehavior.AdjustScrollViewer(mouseCanvasPosition, scaleFactor, zoomTargetElement);

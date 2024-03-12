@@ -56,20 +56,20 @@
         </StackPanel>
         <ScrollViewer x:Name="MainScrollViewer"
                       CanContentScroll="False"
-                      Width="1000" Height="1000"
+                      Width="1018" Height="1018"
                       VerticalScrollBarVisibility="Visible"
                       HorizontalScrollBarVisibility="Visible"
                        Margin="0" VerticalAlignment="Top" HorizontalAlignment="Left">
             <Canvas x:Name="myCanvas" Width="1000" Height="1000" Background="AliceBlue" RenderTransformOrigin="0.5,0.5"
                 Margin="0" VerticalAlignment="Top" HorizontalAlignment="Left"
                 classes:ZoomBehavior.IsEnabled="True"
-                classes:ZoomBehavior.ZoomFactor="0.5"
+                classes:ZoomBehavior.ZoomFactor="0.2"
                 classes:ZoomBehavior.ScrollViewer="{Binding ElementName=MainScrollViewer}">
                 <Canvas.RenderTransform>
                     <TransformGroup>
                         <ScaleTransform/>
                         <SkewTransform/>
-                        <RotateTransform Angle="-90"/>
+                        <RotateTransform Angle="0"/>
                         <TranslateTransform/>
                     </TransformGroup>
                 </Canvas.RenderTransform>
