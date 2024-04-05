@@ -27,7 +27,8 @@ namespace MecaSim
             FwInterface.DataContext = this;
             Map.DataContext = this;
             Robot.DataContext = this;
-            SerialCom.DataContext = this;
+            SerialComRobot.DataContext = this;
+            SerialComEsp32Lidar.DataContext = this;
             DataContext = this;
 
             LogRecorder.Initialisation();
@@ -106,14 +107,19 @@ namespace MecaSim
             return (int)_tmp;
         }
 
-        private void SerialCom_MyEvent(object sender, MyEventArgs e)
+        private void SerialComEsp32Lidar_MyEvent(object sender, MyEventArgs e)
         {
-            FormatDataReceived(e.Data);
+            FormatDataReceivedEsp32Lidar(e.Data);
+        }
+
+        private void SerialComRobot_MyEvent(object sender, MyEventArgs e)
+        {
+            FormatDataReceivedRobot(e.Data);
         }
 
         private void FwInterface_UARTEvent(object sender, MyEventArgs e)
         {
-            FormatDataReceived(e.Data);
+            FormatDataReceivedRobot(e.Data);
         }
 
         private void FwInterface_UIEvent(object sender, MyEventArgs e)
@@ -192,7 +198,7 @@ namespace MecaSim
 
         private char separator_line = '\n';
         private char separator_data = ';';
-        public void FormatDataReceived(string buffer)
+        public void FormatDataReceivedRobot(string buffer)
         {
             buffer = buffer.Replace("\r", "");
             // Data frame :
@@ -347,6 +353,65 @@ namespace MecaSim
                             }
 
                         }*/
+                    }
+                }
+            }
+        }
+
+        // Used for reading Esp32Lidar datas
+        public void FormatDataReceivedEsp32Lidar(string buffer)
+        {
+            buffer = buffer.Replace("\r", "");
+            // Data frame :
+            // [sync byte][data length byte][data bytes][checksum byte]
+            // [data bytes] = X;Y;AngleDeg;StartX;StartY;EndX;EndY\n
+            if (buffer != String.Empty)
+            {
+                while (buffer.Contains(separator_line))
+                {
+                    String[] lineSplited = buffer.Split(separator_line);
+                    //+ 1 to include the '\n' to remove
+                    buffer = buffer.Substring(lineSplited[0].Length + 1);
+                    string detectStart = ">obs:";
+                    string detectEnd = "|xy";
+                    if (lineSplited[0] != string.Empty && lineSplited[0].StartsWith(detectStart) && lineSplited[0].EndsWith(detectEnd))
+                    {
+                        String[] dataSplited = lineSplited[0].Remove(lineSplited[0].Length - detectEnd.Length - 1, detectEnd.Length).Remove(0, detectStart.Length).Split(':');
+
+                        if (dataSplited.Length > 0)
+                        {
+                            double var_out1, var_out2, var_out3;
+
+                            if (double.TryParse(dataSplited[0], out var_out1))
+                            {
+
+                                Application.Current.Dispatcher.Invoke(new Action(() =>
+                                {
+                                    //obstacleList[j / 3].Radius = var_out3;
+
+                                    //obstacleList[j / 3].Xmm = (int)var_out1;
+                                    //obstacleList[j / 3].Ymm = (int)var_out2;
+                                    //obstacleList[j / 3].Radius = var_out3;
+                                    //obstacleList[j / 3].Visibility = Visibility.Visible;
+                                }));
+
+                            }
+
+
+
+
+                        }
+                        else
+                        {
+                            Application.Current.Dispatcher.Invoke(new Action(() =>
+                            {
+                                foreach (var item in obstacleList)
+                                {
+
+                                    item.Visibility = Visibility.Collapsed;
+                                }
+                            }));
+                        }
                     }
                 }
             }
@@ -628,7 +693,7 @@ namespace MecaSim
         {
             textLog.Content = "Log N°" + ((int)sliderLog.Value).ToString() + " : " + (LogRecorder.GetTimeDT((int)sliderLog.Value) - LogRecorder.Start).TotalSeconds.ToString() + "s => " + LogRecorder.GetData((int)sliderLog.Value).Replace('\n', ' ');
 
-            FormatDataReceived(LogRecorder.GetData((int)sliderLog.Value));
+            FormatDataReceivedRobot(LogRecorder.GetData((int)sliderLog.Value));
 
             if (LogRecorder.Simulation)
             {

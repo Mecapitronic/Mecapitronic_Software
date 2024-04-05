@@ -32,8 +32,8 @@ namespace MecaSim.UserControls
         private SerialPort portSerie = new SerialPort();
         public ucSerialCom()
         {
+            DataContext = this;
             InitializeComponent();
-            mySerialCom.DataContext = this;
         }
 
         private ObservableCollection<string> mSerialPortList = new ObservableCollection<string>();
@@ -47,7 +47,18 @@ namespace MecaSim.UserControls
             }
         }
 
-        private void cbSerialPort_PreviewMouseDown(object sender, MouseButtonEventArgs e)
+        private string title = "Title";
+        public string Title
+        {
+            get { return title; }
+            set
+            {
+                title = value;
+                OnPropertyChanged("Title");
+            }
+        }
+
+private void cbSerialPort_PreviewMouseDown(object sender, MouseButtonEventArgs e)
         {
             SerialPortList.Clear();
             if (cbSerialPort.SelectedItem == null)

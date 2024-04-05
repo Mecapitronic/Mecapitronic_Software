@@ -13,7 +13,10 @@
 
     <StackPanel Orientation="Vertical">
         <StackPanel Orientation="Horizontal">
-            <my:ucSerialCom x:Name="SerialCom" Margin="0" MyEvent="SerialCom_MyEvent"/>
+            <StackPanel Orientation="Vertical">
+                <my:ucSerialCom x:Name="SerialComRobot" Title="Robot" Margin="0" MyEvent="SerialComRobot_MyEvent" VerticalAlignment="Top"/>
+                <my:ucSerialCom x:Name="SerialComEsp32Lidar" Title="Esp32Lidar" Margin="0" MyEvent="SerialComEsp32Lidar_MyEvent" VerticalAlignment="Top"/>
+            </StackPanel>
             <StackPanel Orientation="Vertical" Margin="0">
                 <StackPanel Orientation="Horizontal" Margin="0">
                     <StackPanel Orientation="Vertical" Margin="0">

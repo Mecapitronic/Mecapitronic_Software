@@ -7,8 +7,7 @@
              xmlns:sys="clr-namespace:System;assembly=mscorlib" 
              xmlns:io="clr-namespace:System.IO.Ports;assembly=System"
              xmlns:Configuration="clr-namespace:System.Configuration;assembly=System.Configuration.ConfigurationManager" x:Name="mySerialCom" x:Class="MecaSim.UserControls.ucSerialCom"
-             mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="200">
+             mc:Ignorable="d">
     <UserControl.Resources>
         <ObjectDataProvider x:Key="EnumParity"
                         ObjectType="{x:Type sys:Enum}"
@@ -27,6 +26,7 @@
     </UserControl.Resources>
     <Grid>
         <StackPanel x:Name="SerialConfig" Orientation="Vertical" Width="200" HorizontalAlignment="Left">
+            <Label Content="{Binding Title, FallbackValue=Title,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:ucSerialCom}}}" Padding="0"  FontSize="15" HorizontalContentAlignment="Center" BorderBrush="Black" BorderThickness="1" Width="200"></Label>
             <StackPanel Orientation="Horizontal">
                 <Label Content="Port Série" Width="80"/>
                 <ComboBox x:Name="cbSerialPort" Width="80"
@@ -48,6 +48,7 @@
                             <sys:Int32>125000</sys:Int32>
                             <sys:Int32>230400</sys:Int32>
                             <sys:Int32>250000</sys:Int32>
+                            <sys:Int32>921600</sys:Int32>
                         </x:Array>
                     </ComboBox.ItemsSource>
                 </ComboBox>
