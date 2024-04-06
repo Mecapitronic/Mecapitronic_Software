@@ -376,7 +376,7 @@ namespace MecaSim
                     string detectEnd = "|xy";
                     if (lineSplited[0] != string.Empty && lineSplited[0].StartsWith(detectStart) && lineSplited[0].EndsWith(detectEnd))
                     {
-                        String[] dataSplited = lineSplited[0].Remove(lineSplited[0].Length - detectEnd.Length - 1, detectEnd.Length).Remove(0, detectStart.Length).Split(':');
+                        String[] dataSplited = lineSplited[0].Remove(lineSplited[0].Length - detectEnd.Length, detectEnd.Length).Remove(0, detectStart.Length).Split(':');
 
                         if (dataSplited.Length > 0)
                         {
@@ -385,22 +385,18 @@ namespace MecaSim
                             if (double.TryParse(dataSplited[0], out var_out1))
                             {
 
-                                Application.Current.Dispatcher.Invoke(new Action(() =>
+                                if (double.TryParse(dataSplited[1], out var_out2))
                                 {
-                                    //obstacleList[j / 3].Radius = var_out3;
-
-                                    //obstacleList[j / 3].Xmm = (int)var_out1;
-                                    //obstacleList[j / 3].Ymm = (int)var_out2;
-                                    //obstacleList[j / 3].Radius = var_out3;
-                                    //obstacleList[j / 3].Visibility = Visibility.Visible;
+                                    Application.Current.Dispatcher.Invoke(new Action(() =>
+                                {
+                                    obstacleList[0].Radius = 20;
+                                    obstacleList[0].Xmm = (int)var_out1;
+                                    obstacleList[0].Ymm = (int)var_out2;
+                                    obstacleList[0].Visibility = Visibility.Visible;
                                 }));
-
+                                }
                             }
-
-
-
-
-                        }
+                        }/*
                         else
                         {
                             Application.Current.Dispatcher.Invoke(new Action(() =>
@@ -411,7 +407,7 @@ namespace MecaSim
                                     item.Visibility = Visibility.Collapsed;
                                 }
                             }));
-                        }
+                        }*/
                     }
                 }
             }
