@@ -21,6 +21,9 @@
         <ImageSource x:Key="Record">/Ressources/record.png</ImageSource>
         <ImageSource x:Key="Icone">/Ressources/logo_mecapi.ico</ImageSource>
         <ImageSource x:Key="Map2024">/Ressources/terrain_2024.png</ImageSource>
+        <ImageSource x:Key="MapGrid">/Ressources/terrain_grid.png</ImageSource>
+        <ImageSource x:Key="SerialCom">/Ressources/serial.png</ImageSource>
+        <ImageSource x:Key="dsPic33F">/Ressources/dsPic33F.png</ImageSource>
 
         <Style x:Key="ToggleButtonStyle" TargetType="{x:Type ToggleButton}">
             <Setter Property="Template">

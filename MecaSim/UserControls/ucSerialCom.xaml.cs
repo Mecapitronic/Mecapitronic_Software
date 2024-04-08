@@ -58,7 +58,18 @@ namespace MecaSim.UserControls
             }
         }
 
-private void cbSerialPort_PreviewMouseDown(object sender, MouseButtonEventArgs e)
+        private int baudRate = 0;
+        public int BaudRate
+        {
+            get { return baudRate; }
+            set
+            {
+                baudRate = value;
+                OnPropertyChanged("BaudRate");
+            }
+        }        
+
+        private void cbSerialPort_PreviewMouseDown(object sender, MouseButtonEventArgs e)
         {
             SerialPortList.Clear();
             if (cbSerialPort.SelectedItem == null)

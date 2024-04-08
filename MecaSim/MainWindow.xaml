@@ -8,106 +8,37 @@
         xmlns:classes="clr-namespace:MecaSim.Classes"
         xmlns:my="clr-namespace:MecaSim.UserControls"             
         mc:Ignorable="d"
-        Title="Mecapitronic Simulation Software" MinWidth="2150" Width="auto" MinHeight="1000" Height="auto"
-        Closing="Window_Closing" WindowStartupLocation="CenterScreen" Icon="{DynamicResource Icone}">
-
-    <StackPanel Orientation="Vertical">
-        <StackPanel Orientation="Horizontal">
-            <StackPanel Orientation="Vertical">
-                <my:ucSerialCom x:Name="SerialComRobot" Title="Robot" Margin="0" MyEvent="SerialComRobot_MyEvent" VerticalAlignment="Top"/>
-                <my:ucSerialCom x:Name="SerialComEsp32Lidar" Title="Esp32Lidar" Margin="0" MyEvent="SerialComEsp32Lidar_MyEvent" VerticalAlignment="Top"/>
-            </StackPanel>
-            <StackPanel Orientation="Vertical" Margin="0">
-                <StackPanel Orientation="Horizontal" Margin="0">
-                    <StackPanel Orientation="Vertical" Margin="0">
-                        <my:ucParam x:Name="X_Robot" Valeur="{Binding Xmm, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Robot 1" TxtAvantTop="False"/>
-                        <my:ucParam x:Name="Y_Robot" Valeur="{Binding Ymm, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot 1" TxtAvantTop="False"/>
-                        <my:ucParam x:Name="A_Robot" Valeur="{Binding Angle, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  TxtApres="deg" TxtAvant="Angle 1" TxtAvantTop="False"/>
+        Title="Mecapitronic Simulation Software" 
+        Closing="Window_Closing" WindowStartupLocation="CenterScreen" Icon="{DynamicResource Icone}" SizeToContent="WidthAndHeight" ResizeMode="NoResize">
+    <DockPanel >
+        <ToolBarTray DockPanel.Dock="Top">
+            <ToolBar x:Name="ToolBarPanelVisibility">
+                <ToggleButton x:Name="ToggleSerialCom" IsChecked="True">
+                    <StackPanel Orientation="Horizontal" >
+                        <Image Source="{StaticResource SerialCom}" Height="20" />
+                        <Label Content="Serial"/>
                     </StackPanel>
-                    <Rectangle Fill="LightGray" Width="1" Margin="3"/>
-                    <TextBox x:Name="textBox_Mouse" Text="Map Mouse&#x0a;X:&#x0a;Y:" MinLines="3" MaxLines="3"/>
-                </StackPanel>
-                <Separator Margin="10"/>
-                <StackPanel Orientation="Horizontal" Margin="0">
-                    <StackPanel Orientation="Vertical" Margin="0">
-                        <ToggleButton x:Name="Fake_Robot_2" Content="Fake R2" IsChecked="False"
-                          Style="{StaticResource ToggleButtonStyle}"/>
-                        <my:ucParam x:Name="X_Robot_2" Valeur="{Binding Xmm, ElementName=Robot_2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Robot 2" TxtAvantTop="False"/>
-                        <my:ucParam x:Name="Y_Robot_2" Valeur="{Binding Ymm, ElementName=Robot_2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot 2" TxtAvantTop="False"/>
+                </ToggleButton>
+                <ToggleButton x:Name="ToggleRobotsCoord" IsChecked="True">
+                    <StackPanel Orientation="Horizontal" >
+                        <Image Source="{StaticResource RobotImg}" Height="20" />
+                        <Label Content="Robot Coord"/>
                     </StackPanel>
-                    <StackPanel Orientation="Vertical" Margin="0">
-                        <ToggleButton x:Name="Fake_Robot_3" Content="Fake R3" IsChecked="False"
-                          Style="{StaticResource ToggleButtonStyle}"/>
-                        <my:ucParam x:Name="X_Robot_3" Valeur="{Binding Xmm, ElementName=Robot_3, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Robot 3" TxtAvantTop="False"/>
-                        <my:ucParam x:Name="Y_Robot_3" Valeur="{Binding Ymm, ElementName=Robot_3, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot 3" TxtAvantTop="False"/>
+                </ToggleButton>
+                <ToggleButton x:Name="ToggleMap" IsChecked="True">
+                    <StackPanel Orientation="Horizontal" >
+                        <Image Source="{StaticResource Map2024}" Height="20" />
+                        <Label Content="Coord"/>
                     </StackPanel>
-                </StackPanel>
-                <Separator Margin="10"/>
-                <ToggleButton x:Name="SensorsForcing" Content="Force Sensors" IsChecked="False"
-                          Checked="SensorsForcing_Checked" Unchecked="SensorsForcing_Unchecked"
-                          Style="{StaticResource ToggleButtonStyle}"/>
-                <Expander Header="Sensors Forcing" IsExpanded="False">
-                    <StackPanel x:Name="spSensorsForcing" IsEnabled="False">
-
-                        <my:ucParam Valeur="{Binding Sensors[0].Radius, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="{Binding Sensors[0].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
-                        <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
-                                    Value="{Binding Sensors[0].Radius, ElementName=Robot}"/>
-
-                        <my:ucParam Valeur="{Binding Sensors[1].Radius, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="{Binding Sensors[1].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
-                        <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
-                                    Value="{Binding Sensors[1].Radius, ElementName=Robot}"/>
-
-                        <my:ucParam Valeur="{Binding Sensors[2].Radius, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="{Binding Sensors[2].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
-                        <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
-                                    Value="{Binding Sensors[2].Radius, ElementName=Robot}"/>
-
-                        <my:ucParam Valeur="{Binding Sensors[3].Radius, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="{Binding Sensors[3].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
-                        <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
-                                    Value="{Binding Sensors[3].Radius, ElementName=Robot}"/>
-
-                        <my:ucParam Valeur="{Binding Sensors[4].Radius, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="{Binding Sensors[4].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
-                        <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
-                                    Value="{Binding Sensors[4].Radius, ElementName=Robot}"/>
-
-                        <my:ucParam Valeur="{Binding Sensors[5].Radius, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="{Binding Sensors[5].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
-                        <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
-                                    Value="{Binding Sensors[5].Radius, ElementName=Robot}"/>
-
-                        <my:ucParam Valeur="{Binding Sensors[6].Radius, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="{Binding Sensors[6].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
-                        <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
-                                    Value="{Binding Sensors[6].Radius, ElementName=Robot}"/>
-
-                        <my:ucParam Valeur="{Binding Sensors[7].Radius, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="{Binding Sensors[7].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
-                        <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
-                                    Value="{Binding Sensors[7].Radius, ElementName=Robot}"/>
-
-                        <my:ucParam Valeur="{Binding Sensors[8].Radius, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="{Binding Sensors[8].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
-                        <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
-                                    Value="{Binding Sensors[8].Radius, ElementName=Robot}"/>
-
-                        <my:ucParam Valeur="{Binding Sensors[9].Radius, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="{Binding Sensors[9].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
-                        <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
-                                    Value="{Binding Sensors[9].Radius, ElementName=Robot}"/>
-
+                </ToggleButton>
+                <ToggleButton x:Name="ToggleFirmware" IsChecked="False">
+                    <StackPanel Orientation="Horizontal" >
+                        <Image Source="{StaticResource dsPic33F}" Height="20" />
+                        <Label Content="Firmware"/>
                     </StackPanel>
-                </Expander>
-                <ToggleButton x:Name="VisiGraph" Content="VisiGraph" IsChecked="False"
-                                Checked="VisiGraph_Checked" Unchecked="VisiGraph_Unchecked"
-                                Style="{StaticResource ToggleButtonStyle}"/>
-                <Label x:Name="test" Content="Label"/>
-
-                <Separator Margin="10"/>
-
+                </ToggleButton>
+            </ToolBar>
+            <ToolBar x:Name="ToolBarLog">
                 <Button x:Name="btOpenLog" Click="btOpenLog_Click" Margin="0,3,0,0">
                     <StackPanel Orientation="Horizontal" >
                         <Image Source="{StaticResource Folder}" Width="20" Height="20" Stretch="Uniform"/>
@@ -145,36 +76,144 @@
                         <Label Content="Graph"/>
                     </StackPanel>
                 </Button>
-            </StackPanel>
-            <ScrollViewer x:Name="MainScrollViewer"
-                      CanContentScroll="False"
-                      Width="{c:Binding Width+20, ElementName=Map}" Height="{c:Binding Height+20, ElementName=Map}"
-                      VerticalScrollBarVisibility="Visible"
-                      HorizontalScrollBarVisibility="Visible">
-                <Canvas x:Name="Map" Width="{Binding MapWidth, Mode=OneWay, Source={StaticResource MapSize}}" Height="{Binding MapHeight, Mode=OneWay, Source={StaticResource MapSize}}" MouseMove="Map_MouseMove" Margin="0" VerticalAlignment="Top" HorizontalAlignment="Left"                                
-                          classes:ZoomBehavior.IsEnabled="True"
-                          classes:ZoomBehavior.ZoomFactor="0.3"
-                          classes:ZoomBehavior.ScrollViewer="{Binding ElementName=MainScrollViewer}">
-                    <Canvas.Background>
-                        <ImageBrush ImageSource="{StaticResource Map2024}" Stretch="Uniform"/>
-                    </Canvas.Background>
-                    <my:ucRobot x:Name="Robot" Radiusmm="150" IsSensorsVisible="Visible" MoveEvent="Robot_MoveEvent" Xmm="225" Ymm="225" Angle="0" Panel.ZIndex="2"/>
-                    <my:ucMapObject x:Name="Robot_2" HeightMM="200" WidthMM="200" MoveEvent="Robot_MoveEvent" Xmm="2725" Ymm="225" Angle="180" Background="Yellow" Opacity="0.7" Panel.ZIndex="2"
-                                    Visibility="{c:Binding IsChecked, ElementName=Fake_Robot_2}"/>
-                    <my:ucMapObject x:Name="Robot_3" HeightMM="200" WidthMM="200" MoveEvent="Robot_MoveEvent" Xmm="275" Ymm="1000" Angle="180" Background="Yellow" Opacity="0.7" Panel.ZIndex="2"
-                                    Visibility="{c:Binding IsChecked, ElementName=Fake_Robot_3}"/>
-                </Canvas>
-            </ScrollViewer>
-            <my:ucFirmwareInterface x:Name="FwInterface" Margin="3,0,3,0" UARTEvent="FwInterface_UARTEvent" UIEvent="FwInterface_UIEvent"/>
-        </StackPanel>
-        <Grid>
+
+                <Button Command="Cut" ToolTip="Cut selection to Windows Clipboard.">
+
+                </Button>
+                <Button Command="Copy" ToolTip="Copy selection to Windows Clipboard.">
+
+                </Button>
+                <Button Command="Paste" ToolTip="Paste from Windows Clipboard.">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Margin="3,0,0,0">Paste</TextBlock>
+                    </StackPanel>
+                </Button>
+            </ToolBar>
+        </ToolBarTray>
+        <Grid DockPanel.Dock="Bottom">
             <Label x:Name="textLogStart" Content="Start" VerticalAlignment="Center" HorizontalAlignment="Left"/>
             <Label x:Name="textLog" Content="Log" VerticalAlignment="Center" HorizontalAlignment="Center"/>
             <Label x:Name="textLogStop" Content="Stop" VerticalAlignment="Center" HorizontalAlignment="Right"/>
         </Grid>
-        <Slider x:Name="sliderLog" Minimum="0" Maximum="500" Interval="1" ValueChanged="sliderLog_ValueChanged"
+        <Slider x:Name="sliderLog" DockPanel.Dock="Bottom" Minimum="0" Maximum="500" Interval="1" ValueChanged="sliderLog_ValueChanged"
                         IsEnabled="False" AutoToolTipPlacement="TopLeft" AutoToolTipPrecision="0"/>
-    </StackPanel>
 
+        <StackPanel Orientation="Vertical" VerticalAlignment="Top" DockPanel.Dock="Left" Visibility="{c:Binding IsChecked, ElementName=ToggleSerialCom}">
+            <my:ucSerialCom x:Name="SerialComRobot" Title="Robot" MyEvent="SerialComRobot_MyEvent" BaudRate="230400" />
+            <my:ucSerialCom x:Name="SerialComEsp32Lidar" Title="Esp32Lidar" MyEvent="SerialComEsp32Lidar_MyEvent" BaudRate="921600" />
+        </StackPanel>
+        <StackPanel Orientation="Vertical" DockPanel.Dock="Left" Visibility="{c:Binding IsChecked, ElementName=ToggleRobotsCoord}">
+            <StackPanel Orientation="Horizontal" Margin="0">
+                <StackPanel Orientation="Vertical" Margin="0">
+                    <my:ucParam x:Name="X_Robot" Valeur="{Binding Xmm, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Robot 1" TxtAvantTop="False"/>
+                    <my:ucParam x:Name="Y_Robot" Valeur="{Binding Ymm, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot 1" TxtAvantTop="False"/>
+                    <my:ucParam x:Name="A_Robot" Valeur="{Binding Angle, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  TxtApres="deg" TxtAvant="Angle 1" TxtAvantTop="False"/>
+                </StackPanel>
+                <Rectangle Fill="LightGray" Width="1" Margin="3"/>
+                <TextBox x:Name="textBox_Mouse" Text="Map Mouse&#x0a;X:&#x0a;Y:" MinLines="3" MaxLines="3"/>
+            </StackPanel>
+            <Separator Margin="10"/>
+            <StackPanel Orientation="Horizontal" Margin="0">
+                <StackPanel Orientation="Vertical" Margin="0">
+                    <ToggleButton x:Name="Fake_Robot_2" Content="Fake R2" IsChecked="False"
+                          Style="{StaticResource ToggleButtonStyle}"/>
+                    <my:ucParam x:Name="X_Robot_2" Valeur="{Binding Xmm, ElementName=Robot_2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Robot 2" TxtAvantTop="False"/>
+                    <my:ucParam x:Name="Y_Robot_2" Valeur="{Binding Ymm, ElementName=Robot_2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot 2" TxtAvantTop="False"/>
+                </StackPanel>
+                <StackPanel Orientation="Vertical" Margin="0">
+                    <ToggleButton x:Name="Fake_Robot_3" Content="Fake R3" IsChecked="False"
+                          Style="{StaticResource ToggleButtonStyle}"/>
+                    <my:ucParam x:Name="X_Robot_3" Valeur="{Binding Xmm, ElementName=Robot_3, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Robot 3" TxtAvantTop="False"/>
+                    <my:ucParam x:Name="Y_Robot_3" Valeur="{Binding Ymm, ElementName=Robot_3, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot 3" TxtAvantTop="False"/>
+                </StackPanel>
+            </StackPanel>
+            <Separator Margin="10"/>
+            <ToggleButton x:Name="SensorsForcing" Content="Force Sensors" IsChecked="False"
+                          Checked="SensorsForcing_Checked" Unchecked="SensorsForcing_Unchecked"
+                          Style="{StaticResource ToggleButtonStyle}"/>
+            <Expander Header="Sensors Forcing" IsExpanded="False">
+                <StackPanel x:Name="spSensorsForcing" IsEnabled="False">
+
+                    <my:ucParam Valeur="{Binding Sensors[0].Radius, ElementName=Robot}"
+                                        TxtApres="mm" TxtAvant="{Binding Sensors[0].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
+                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
+                                    Value="{Binding Sensors[0].Radius, ElementName=Robot}"/>
+
+                    <my:ucParam Valeur="{Binding Sensors[1].Radius, ElementName=Robot}"
+                                        TxtApres="mm" TxtAvant="{Binding Sensors[1].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
+                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
+                                    Value="{Binding Sensors[1].Radius, ElementName=Robot}"/>
+
+                    <my:ucParam Valeur="{Binding Sensors[2].Radius, ElementName=Robot}"
+                                        TxtApres="mm" TxtAvant="{Binding Sensors[2].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
+                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
+                                    Value="{Binding Sensors[2].Radius, ElementName=Robot}"/>
+
+                    <my:ucParam Valeur="{Binding Sensors[3].Radius, ElementName=Robot}"
+                                        TxtApres="mm" TxtAvant="{Binding Sensors[3].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
+                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
+                                    Value="{Binding Sensors[3].Radius, ElementName=Robot}"/>
+
+                    <my:ucParam Valeur="{Binding Sensors[4].Radius, ElementName=Robot}"
+                                        TxtApres="mm" TxtAvant="{Binding Sensors[4].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
+                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
+                                    Value="{Binding Sensors[4].Radius, ElementName=Robot}"/>
+
+                    <my:ucParam Valeur="{Binding Sensors[5].Radius, ElementName=Robot}"
+                                        TxtApres="mm" TxtAvant="{Binding Sensors[5].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
+                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
+                                    Value="{Binding Sensors[5].Radius, ElementName=Robot}"/>
+
+                    <my:ucParam Valeur="{Binding Sensors[6].Radius, ElementName=Robot}"
+                                        TxtApres="mm" TxtAvant="{Binding Sensors[6].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
+                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
+                                    Value="{Binding Sensors[6].Radius, ElementName=Robot}"/>
+
+                    <my:ucParam Valeur="{Binding Sensors[7].Radius, ElementName=Robot}"
+                                        TxtApres="mm" TxtAvant="{Binding Sensors[7].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
+                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
+                                    Value="{Binding Sensors[7].Radius, ElementName=Robot}"/>
+
+                    <my:ucParam Valeur="{Binding Sensors[8].Radius, ElementName=Robot}"
+                                        TxtApres="mm" TxtAvant="{Binding Sensors[8].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
+                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
+                                    Value="{Binding Sensors[8].Radius, ElementName=Robot}"/>
+
+                    <my:ucParam Valeur="{Binding Sensors[9].Radius, ElementName=Robot}"
+                                        TxtApres="mm" TxtAvant="{Binding Sensors[9].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
+                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
+                                    Value="{Binding Sensors[9].Radius, ElementName=Robot}"/>
+
+                </StackPanel>
+            </Expander>
+            <ToggleButton x:Name="VisiGraph" Content="VisiGraph" IsChecked="False"
+                                Checked="VisiGraph_Checked" Unchecked="VisiGraph_Unchecked"
+                                Style="{StaticResource ToggleButtonStyle}"/>
+            <Label x:Name="test" Content="Label"/>
+        </StackPanel>
+
+        <my:ucFirmwareInterface x:Name="FwInterface" Margin="3,0,3,0" UARTEvent="FwInterface_UARTEvent" UIEvent="FwInterface_UIEvent" DockPanel.Dock="Right" Visibility="{c:Binding IsChecked, ElementName=ToggleFirmware}"/>
+
+        <ScrollViewer x:Name="MainScrollViewer" Visibility="{c:Binding IsChecked, ElementName=ToggleMap}"
+                      CanContentScroll="False"
+                      Width="{c:Binding Width+20, ElementName=Map}" Height="{c:Binding Height+20, ElementName=Map}"
+                      VerticalScrollBarVisibility="Visible"
+                      HorizontalScrollBarVisibility="Visible">
+            <Canvas x:Name="Map" Width="{Binding MapWidth, Mode=OneWay, Source={StaticResource MapSize}}" Height="{Binding MapHeight, Mode=OneWay, Source={StaticResource MapSize}}" MouseMove="Map_MouseMove" Margin="0" VerticalAlignment="Top" HorizontalAlignment="Left"                                
+                          classes:ZoomBehavior.IsEnabled="True"
+                          classes:ZoomBehavior.ZoomFactor="0.3"
+                          classes:ZoomBehavior.ScrollViewer="{Binding ElementName=MainScrollViewer}">
+                <Canvas.Background>
+                    <ImageBrush ImageSource="{StaticResource MapGrid}" Stretch="Uniform"/>
+                </Canvas.Background>
+                <my:ucRobot x:Name="Robot" Radiusmm="150" IsSensorsVisible="Visible" MoveEvent="Robot_MoveEvent" Xmm="225" Ymm="225" Angle="0" Panel.ZIndex="2"/>
+                <my:ucMapObject x:Name="Robot_2" HeightMM="200" WidthMM="200" MoveEvent="Robot_MoveEvent" Xmm="2725" Ymm="225" Angle="180" Background="Yellow" Opacity="0.7" Panel.ZIndex="2"
+                                    Visibility="{c:Binding IsChecked, ElementName=Fake_Robot_2}"/>
+                <my:ucMapObject x:Name="Robot_3" HeightMM="200" WidthMM="200" MoveEvent="Robot_MoveEvent" Xmm="275" Ymm="1000" Angle="180" Background="Yellow" Opacity="0.7" Panel.ZIndex="2"
+                                    Visibility="{c:Binding IsChecked, ElementName=Fake_Robot_3}"/>
+            </Canvas>
+        </ScrollViewer>
+
+    </DockPanel>
 
 </Window>
