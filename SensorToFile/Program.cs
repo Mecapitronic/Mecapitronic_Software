@@ -8,8 +8,8 @@ namespace SensorToFile
         public static void Main(string[] args)
         {
             SerialPort serialPort;
-            string port = "COM21";//"/dev/ttyUSB0";
-            int baudRate = 921600;
+            string port = "COM10";//"/dev/ttyUSB0";
+            int baudRate = 230400;
 
             int READ_BUFFER_SIZE = 16384;
 
@@ -68,15 +68,15 @@ namespace SensorToFile
                         byte dataByte = readQueue.Dequeue();
 
                         /*
-                         * starting character：Length 1 Byte, fixed value 0x00 means the beginning of data packet;
+                         * starting character：Length 1 Byte, fixed value 0x54 means the beginning of data packet;
                          */
-                        if (dataByte == 0x00 && frameCounter == 0)
+                        if (dataByte == 0x54 && frameCounter == 0)
                         {
                             //Console.WriteLine("\n\nstart byte received");
                             frameCounter = 1;                                               //go to data length
 
-                            lidarPacket = new LidarPacket { header = 0x00 };
-                            lidarPacket.packetRaw.Add(0x00);
+                            lidarPacket = new LidarPacket { header = 0x54 };
+                            lidarPacket.packetRaw.Add(0x54);
                         }
 
                         /*
@@ -85,7 +85,7 @@ namespace SensorToFile
                         //data length
                         else if (frameCounter == 1)
                         {
-                            if (dataByte == 0xFF)
+                            if (dataByte == 0x2C)
                             {
                                 lidarPacket.packetRaw.Add(dataByte);
                                 frameCounter++;
@@ -124,12 +124,12 @@ namespace SensorToFile
                             lidarPacket.packetRaw.Add(dataByte);
                             frameCounter++;
 
-                            if (frameCounter == lidarPacket.dataLength + 4 + 2) // length count from Byte4 to the Byte before Checksum
+                            if (frameCounter == 47) //lidarPacket.dataLength + 4 + 2) // length count from Byte4 to the Byte before Checksum
                             {
                                 packetToFile.Add(Program.ToHex(lidarPacket.packetRaw.ToArray()));
                                 frameCounter = 0;
                             }
-                            if (packetToFile.Count > 1000)
+                            if (packetToFile.Count > 5000)
                             {
                                 try
                                 {
