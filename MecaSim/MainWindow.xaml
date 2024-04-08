@@ -101,6 +101,21 @@
         <StackPanel Orientation="Vertical" VerticalAlignment="Top" DockPanel.Dock="Left" Visibility="{c:Binding IsChecked, ElementName=ToggleSerialCom}">
             <my:ucSerialCom x:Name="SerialComRobot" Title="Robot" MyEvent="SerialComRobot_MyEvent" BaudRate="230400" />
             <my:ucSerialCom x:Name="SerialComEsp32Lidar" Title="Esp32Lidar" MyEvent="SerialComEsp32Lidar_MyEvent" BaudRate="921600" />
+            <TextBox x:Name="tbCMD" MinLines="3" IsEnabled="True" Width="200" IsReadOnly="True" FontFamily="Consolas"
+                 Text="Esp32 UART Command List
+                 &#x0a;[cmd]:[datas];\n
+                 &#x0a;RobotXYA:1000;1500;00000
+                &#x0a;| ----------- | :----------:
+                &#x0a;| Commande    |     Type 
+                &#x0a;| ----------- | :----------:
+                &#x0a;| PrintEnable |     int      
+                &#x0a;| PrintLevel  |     int      
+                &#x0a;| DebugEnable |     int      
+                &#x0a;| DebugSteps  |     int      
+                &#x0a;| LD06PWM     |     int      
+                &#x0a;| RobotXYA    | int;int;int  
+                &#x0a;| ----------- | :----------:
+                "/>
         </StackPanel>
         <StackPanel Orientation="Vertical" DockPanel.Dock="Left" Visibility="{c:Binding IsChecked, ElementName=ToggleRobotsCoord}">
             <StackPanel Orientation="Horizontal" Margin="0">
