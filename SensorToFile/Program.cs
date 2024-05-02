@@ -11,6 +11,9 @@ namespace SensorToFile
             string port = "COM10";//"/dev/ttyUSB0";
             int baudRate = 230400;
 
+			byte startByte = 0x54;
+			byte secondByte = 0x2C;
+			
             int READ_BUFFER_SIZE = 16384;
 
             int frameCounter = 0;
@@ -68,24 +71,19 @@ namespace SensorToFile
                         byte dataByte = readQueue.Dequeue();
 
                         /*
-                         * starting character：Length 1 Byte, fixed value 0x54 means the beginning of data packet;
+                         * starting character：Length 1 Byte, fixed value means the beginning of data packet;
                          */
-                        if (dataByte == 0x54 && frameCounter == 0)
+                        if (dataByte == startByte && frameCounter == 0)
                         {
                             //Console.WriteLine("\n\nstart byte received");
                             frameCounter = 1;                                               //go to data length
 
-                            lidarPacket = new LidarPacket { header = 0x54 };
-                            lidarPacket.packetRaw.Add(0x54);
+                            lidarPacket = new LidarPacket { header = startByte };
+                            lidarPacket.packetRaw.Add(startByte);
                         }
-
-                        /*
-                         * Data Length: Length 1 Byte, the first three digits reserved, the last five digits represent the number of measured points in a packet, currently fixed value 12;
-                         */
-                        //data length
                         else if (frameCounter == 1)
                         {
-                            if (dataByte == 0x2C)
+                            if (dataByte == secondByte)
                             {
                                 lidarPacket.packetRaw.Add(dataByte);
                                 frameCounter++;
@@ -97,34 +95,26 @@ namespace SensorToFile
                         }
 
                         /*
-                         * Radar speed：Length 2 Byte, in degrees per second;
+                         * Data Length: Length 2 Bytes, the first three digits reserved, the last five digits represent the number of measured points in a packet, currently fixed value 12;
                          */
-                        //Radar Speed /LSB
                         else if (frameCounter == 2)
                         {
                             lidarPacket.dataLength |= dataByte;
                             lidarPacket.packetRaw.Add(dataByte);
                             frameCounter++;
                         }
-
-                        //Radar Speed /MSB
                         else if (frameCounter == 3)
                         {
                             lidarPacket.dataLength |= dataByte << 8;
                             lidarPacket.packetRaw.Add(dataByte);
                             frameCounter++;
                         }
-
-                        /*
-                         * Start angle: Length: 2 Byte; unit: 0.01 degree;
-                         */
-                        //Start angle /LSB
                         else if (frameCounter > 3)
                         {
                             lidarPacket.packetRaw.Add(dataByte);
                             frameCounter++;
 
-                            if (frameCounter == 47) //lidarPacket.dataLength + 4 + 2) // length count from Byte4 to the Byte before Checksum
+                            if (frameCounter == lidarPacket.dataLength + 4 + 2) // length count from Byte4 to the Byte before Checksum
                             {
                                 packetToFile.Add(Program.ToHex(lidarPacket.packetRaw.ToArray()));
                                 frameCounter = 0;
