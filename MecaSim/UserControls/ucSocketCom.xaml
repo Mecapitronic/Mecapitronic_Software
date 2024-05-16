@@ -1,0 +1,34 @@
+﻿<UserControl
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MecaSim.UserControls"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib" 
+             xmlns:io="clr-namespace:System.IO.Ports;assembly=System"
+             xmlns:Configuration="clr-namespace:System.Configuration;assembly=System.Configuration.ConfigurationManager" x:Name="mySocketCom" x:Class="MecaSim.UserControls.ucSocketCom"
+             mc:Ignorable="d">
+    <Grid>
+        <StackPanel x:Name="SocketConfig" Orientation="Vertical" Width="200" HorizontalAlignment="Left">
+            <Label Content="{Binding Title, FallbackValue=Title,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:ucSocketCom}}}" Padding="0"  FontSize="15" HorizontalContentAlignment="Center" BorderBrush="Black" BorderThickness="1" Width="200"></Label>
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Socket Client" Width="80"/>
+                <Button x:Name="btSocketClose" Content="Close" Width="40" Click="btSocketClose_Click" IsEnabled="False"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal"/>
+            <StackPanel Orientation="Horizontal" Height="30">
+                <Label Content="Transmission" Width="80"/>
+                <Button x:Name="btTxUpdate" Content="TX" Width="40" IsEnabled="True" Click="btTxUpdate_Click"/>
+                <Button x:Name="btTxClear" Content="Clear" Width="40" Margin="40,0,0,0" IsEnabled="True" Click="btTxClear_Click"/>
+            </StackPanel>
+            <TextBox x:Name="tbTX" TextWrapping="Wrap" Text="" Width="auto" Height="100" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+            <StackPanel Orientation="Horizontal" Height="30">
+                <Label Content="Reception" Width="80"/>
+                <Button x:Name="btRxUpdate" Content="RX" Width="40" IsEnabled="True" Click="btRxUpdate_Click"/>
+                <Button x:Name="btRxClear" Content="Clear" Width="40" Margin="40,0,0,0" IsEnabled="True" Click="btRxClear_Click"/>
+            </StackPanel>
+            <TextBox x:Name="tbRX" TextWrapping="Wrap" Text="" Width="auto" MinHeight="150" MaxHeight="150" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+            <Label x:Name="lblErreur" Content="Erreur : " Foreground="Red" Visibility="Collapsed"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

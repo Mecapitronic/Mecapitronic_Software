@@ -12,18 +12,20 @@
         <Classes:PixelToMM x:Key="PixelToMM" />
         <Classes:MapSize x:Key="MapSize" />
 
-        <ImageSource x:Key="RobotImg">/Ressources/robot.png</ImageSource>
+        <ImageSource x:Key="RobotImg">/Ressources/robot_2024.png</ImageSource>
         <ImageSource x:Key="MapImg">/Ressources/terrain_2023_couleur_2.png</ImageSource>
         <ImageSource x:Key="Folder">/Ressources/folder.png</ImageSource>
         <ImageSource x:Key="Trashbin">/Ressources/trashbin.png</ImageSource>
         <ImageSource x:Key="Start">/Ressources/start.png</ImageSource>
         <ImageSource x:Key="Stop">/Ressources/stop.png</ImageSource>
         <ImageSource x:Key="Record">/Ressources/record.png</ImageSource>
-        <ImageSource x:Key="Icone">/Ressources/logo_mecapi.ico</ImageSource>
+        <ImageSource x:Key="Icone">/Ressources/MecapiLogo.ico</ImageSource>
         <ImageSource x:Key="Map2024">/Ressources/terrain_2024.png</ImageSource>
+        <ImageSource x:Key="Map2024_180">/Ressources/terrain_2024_180.png</ImageSource>
         <ImageSource x:Key="MapGrid">/Ressources/terrain_grid.png</ImageSource>
         <ImageSource x:Key="SerialCom">/Ressources/serial.png</ImageSource>
         <ImageSource x:Key="dsPic33F">/Ressources/dsPic33F.png</ImageSource>
+        <ImageSource x:Key="PAMI">/Ressources/PAMI.png</ImageSource>
 
         <Style x:Key="ToggleButtonStyle" TargetType="{x:Type ToggleButton}">
             <Setter Property="Template">

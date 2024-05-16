@@ -219,7 +219,7 @@ namespace MecaSim.UserControls
             {
                 Angle = originA + clickPosition.X - currentPosition.X + clickPosition.Y - currentPosition.Y;
             }
-            if (MoveEvent != null)
+            if (MoveEvent != null && (isDragging || isRotating))
             {
                 MoveEvent(this, null);
             }

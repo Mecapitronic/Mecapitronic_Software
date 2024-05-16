@@ -78,10 +78,10 @@ namespace MecaSim.Classes
         {
             double param;
             if (parameter == null || !double.TryParse(parameter.ToString(), out param))
-                param = 900;
+                param = 800;
             if (value != null)
             {
-                return ((double)value * (double)param / 3000);
+                return ((double)value * (double)param / 2000);
             }
             return 0;
         }
@@ -90,10 +90,10 @@ namespace MecaSim.Classes
         {
             double param;
             if (parameter == null || !double.TryParse(parameter.ToString(), out param))
-                param = 900;
+                param = 800;
             if (value != null)
             {
-                return ((double)value * 3000 / (double)param);
+                return ((double)value * 2000 / (double)param);
             }
             return 0;
         }

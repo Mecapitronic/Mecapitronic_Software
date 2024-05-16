@@ -68,10 +68,10 @@ namespace MecaSim.UserControls
         }
         public double Xmm
         {
-            get { return (Xpixel + (double)this.Width / 2) * 3000 / MapPixelHeight; }
+            get { return (Xpixel + (double)this.Width / 2) * 2000 / MapPixelHeight; }
             set
             {
-                Xpixel = value * MapPixelHeight / 3000 - (double)this.Width / 2;
+                Xpixel = value * MapPixelHeight / 2000 - (double)this.Width / 2;
                 OnPropertyChanged("Xmm");
             }
         }
@@ -90,10 +90,10 @@ namespace MecaSim.UserControls
         }
         public double Ymm
         {
-            get { return (MapPixelHeight - Ypixel - (double)this.Width / 2) * 3000 / MapPixelHeight; }
+            get { return (MapPixelHeight - Ypixel - (double)this.Width / 2) * 2000 / MapPixelHeight; }
             set
             {
-                Ypixel = MapPixelHeight - ((value * MapPixelHeight / 3000) + (double)this.Width / 2);
+                Ypixel = MapPixelHeight - ((value * MapPixelHeight / 2000) + (double)this.Width / 2);
                 OnPropertyChanged("Ymm");
             }
         }
@@ -105,6 +105,17 @@ namespace MecaSim.UserControls
                 Height = value;
                 Width = value;
                 OnPropertyChanged("Radius");
+            }
+        }
+
+        private Brush color = Brushes.Red;
+        public Brush BackGround
+        {
+            get { return color; }
+            set
+            {
+                color = value;
+                OnPropertyChanged("BackGround");
             }
         }
 

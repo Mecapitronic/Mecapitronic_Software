@@ -6,6 +6,7 @@ using ScottPlot.Renderable;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Net;
 using System.Text;
 using System.Windows;
 using System.Windows.Input;
@@ -20,6 +21,7 @@ namespace MecaSim
     public partial class MainWindow : Window
     {
         private DispatcherTimer timerLogRecorder;
+        private AsynchronousServer server;
 
         public MainWindow()
         {
@@ -28,7 +30,8 @@ namespace MecaSim
             Map.DataContext = this;
             Robot.DataContext = this;
             SerialComRobot.DataContext = this;
-            SerialComEsp32Lidar.DataContext = this;
+            SocketComEsp32Lidar.DataContext = this;
+            //SerialComEsp32Lidar.DataContext = this;
             DataContext = this;
 
             LogRecorder.Initialisation();
@@ -79,14 +82,91 @@ namespace MecaSim
                 adjacencySegmentList[i].X1mm = adjacencySegmentList[i].Y1mm = adjacencySegmentList[i].X2mm = adjacencySegmentList[i].Y2mm = 0;
                 adjacencySegmentList[i].Visibility = Visibility.Collapsed;
             }
-            for (int i = 0; i < obstacleList.Length; i++)
+            for (int i = 0; i < obstacleListRobot.Length; i++)
             {
-                obstacleList[i] = new ucCircle();
-                obstacleList[i].ID = i;
-                Map.Children.Add(obstacleList[i]);
-                obstacleList[i].MapPixelHeight = (int)Map.Height;
-                obstacleList[i].Visibility = Visibility.Collapsed;
+                obstacleListRobot[i] = new ucCircle();
+                obstacleListRobot[i].ID = i;
+                obstacleListRobot[i].BackGround = Brushes.Black;
+                Map.Children.Add(obstacleListRobot[i]);
+                obstacleListRobot[i].MapPixelHeight = (int)Map.Height;
+                obstacleListRobot[i].Visibility = Visibility.Collapsed;
             }
+            for (int i = 0; i < obstacleListLidar.Length; i++)
+            {
+                obstacleListLidar[i] = new ucCircle();
+                obstacleListLidar[i].ID = i;
+                obstacleListLidar[i].BackGround = Brushes.Blue;
+                Map.Children.Add(obstacleListLidar[i]);
+                obstacleListLidar[i].MapPixelHeight = (int)Map.Height;
+                obstacleListLidar[i].Visibility = Visibility.Collapsed;
+            }
+
+            server = new AsynchronousServer("192.168.137.1", 20240);
+            server.MySocketEvent -= Server_MySocketEvent;
+            server.MySocketEvent += Server_MySocketEvent;
+        }
+
+        private void Server_MySocketEvent(object sender, MySocketEventArgs e)
+        {
+            Debug.WriteLine("I am connected to " + IPAddress.Parse(((IPEndPoint)e.Client.Client.RemoteEndPoint).Address.ToString()) + " on port number " + ((IPEndPoint)e.Client.Client.RemoteEndPoint).Port.ToString());
+
+            if (((IPEndPoint)e.Client.Client.RemoteEndPoint).Address.ToString() == "192.168.137.101")
+            {
+                SocketComPAMI_1.newClient(e.Client);
+            }
+            else if (((IPEndPoint)e.Client.Client.RemoteEndPoint).Address.ToString() == "192.168.137.102")
+            {
+                SocketComPAMI_2.newClient(e.Client);
+            }
+            else if (((IPEndPoint)e.Client.Client.RemoteEndPoint).Address.ToString() == "192.168.137.103")
+            {
+                SocketComPAMI_3.newClient(e.Client);
+            }
+            else if (((IPEndPoint)e.Client.Client.RemoteEndPoint).Address.ToString() == "192.168.137.104")
+            {
+                SocketComPAMI_4.newClient(e.Client);
+            }
+            else if (((IPEndPoint)e.Client.Client.RemoteEndPoint).Address.ToString() == "192.168.137.110")
+            {
+                SocketComEsp32Lidar.newClient(e.Client);
+                //LiDAR
+            }
+        }
+
+        private void SocketComPAMI_1_MyEvent(object sender, MyEventArgs e)
+        {
+            FormatDataReceivedPAMI(e.Data, Pami_1);
+        }
+        private void SocketComPAMI_2_MyEvent(object sender, MyEventArgs e)
+        {
+            FormatDataReceivedPAMI(e.Data, Pami_2);
+        }
+
+        private void SocketComPAMI_3_MyEvent(object sender, MyEventArgs e)
+        {
+            FormatDataReceivedPAMI(e.Data, Pami_3);
+        }
+
+        private void SocketComPAMI_4_MyEvent(object sender, MyEventArgs e)
+        {
+            FormatDataReceivedPAMI(e.Data, Pami_4);
+        }
+
+        private void btServer_Click(object sender, RoutedEventArgs e)
+        {
+            if(server != null && !server.IsConnected)
+            {
+                server = new AsynchronousServer("192.168.137.1", 20240);
+            }
+        }
+
+        private void btClient_Click(object sender, RoutedEventArgs e)
+        {
+            SocketComPAMI_1.stop();
+            SocketComPAMI_2.stop();
+            SocketComPAMI_3.stop();
+            SocketComPAMI_4.stop();
+
         }
 
         private void Map_MouseMove(object sender, MouseEventArgs e)
@@ -97,17 +177,21 @@ namespace MecaSim
         public int pixel2mm(int pixel)
         {
             double _tmp = pixel;
-            _tmp = _tmp * 3000 / Map.Height;
+            _tmp = _tmp * 2000 / Map.Height;
             return (int)_tmp;
         }
 
         public int mm2pixel(int mm)
         {
-            double _tmp = mm * Map.Height / 3000;
+            double _tmp = mm * Map.Height / 2000;
             return (int)_tmp;
         }
 
         private void SerialComEsp32Lidar_MyEvent(object sender, MyEventArgs e)
+        {
+            FormatDataReceivedEsp32Lidar(e.Data);
+        }
+        private void SocketComEsp32Lidar_MyEvent(object sender, MyEventArgs e)
         {
             FormatDataReceivedEsp32Lidar(e.Data);
         }
@@ -120,6 +204,26 @@ namespace MecaSim
         private void FwInterface_UARTEvent(object sender, MyEventArgs e)
         {
             FormatDataReceivedRobot(e.Data);
+
+            if (Robot != null)
+            {
+                if (SocketComEsp32Lidar.Connected())
+                {
+                    //RobotXYA:1500:1000:900
+                    string toSend = "RobotXYA:";
+                    toSend += ((int)(Robot.Xmm)).ToString();
+                    toSend += ':';
+                    toSend += ((int)(Robot.Ymm)).ToString();
+                    toSend += ':';
+                    toSend += ((int)(Robot.Angle * 100)).ToString();
+                    toSend += '\n';
+                    if (lastSend != toSend)
+                    {
+                        SocketComEsp32Lidar.Send(toSend);
+                        lastSend = toSend;
+                    }
+                }
+            }
         }
 
         private void FwInterface_UIEvent(object sender, MyEventArgs e)
@@ -150,7 +254,7 @@ namespace MecaSim
                 }
                 i++;
             }
-            foreach (var obstacle in obstacleList)
+            foreach (var obstacle in obstacleListRobot)
             {
                 if (obstacle.Radius == 0 && obstacle.Visibility == Visibility.Visible)
                 {
@@ -191,7 +295,7 @@ namespace MecaSim
                 if (FwInterface.threadIsRunning && toSend != "")
                 {
                     StringBuilder txMessage = new StringBuilder(toSend);
-                    FirmwareRobot.SendUART2(txMessage);
+                    //FirmwareRobot.SendUART2_str(txMessage);
                 }
             }
         }
@@ -272,22 +376,22 @@ namespace MecaSim
 
                                                     Application.Current.Dispatcher.Invoke(new Action(() =>
                                                     {
-                                                        obstacleList[j / 3].Radius = var_out3;
+                                                        obstacleListRobot[j / 3].Radius = var_out3;
 
-                                                        obstacleList[j / 3].Xmm = (int)var_out1;
-                                                        obstacleList[j / 3].Ymm = (int)var_out2;
-                                                        obstacleList[j / 3].Radius = var_out3;
-                                                        obstacleList[j / 3].Visibility = Visibility.Visible;
+                                                        obstacleListRobot[j / 3].Xmm = (int)var_out1;
+                                                        obstacleListRobot[j / 3].Ymm = (int)var_out2;
+                                                        obstacleListRobot[j / 3].Radius = var_out3;
+                                                        obstacleListRobot[j / 3].Visibility = Visibility.Visible;
                                                     }));
                                                     //addPoint(var_out1, var_out2);
                                                 }
                                             }
                                         }
-                                        else if (obstacleList[j / 3].Visibility == Visibility.Visible)
+                                        else if (obstacleListRobot[j / 3].Visibility == Visibility.Visible)
                                         {
                                             Application.Current.Dispatcher.Invoke(new Action(() =>
                                             {
-                                                obstacleList[j / 3].Visibility = Visibility.Collapsed;
+                                                obstacleListRobot[j / 3].Visibility = Visibility.Collapsed;
                                             }));
                                         }
                                     }
@@ -298,7 +402,7 @@ namespace MecaSim
                         {
                             Application.Current.Dispatcher.Invoke(new Action(() =>
                             {
-                                foreach (var item in obstacleList)
+                                foreach (var item in obstacleListRobot)
                                 {
 
                                     item.Visibility = Visibility.Collapsed;
@@ -372,42 +476,118 @@ namespace MecaSim
                     String[] lineSplited = buffer.Split(separator_line);
                     //+ 1 to include the '\n' to remove
                     buffer = buffer.Substring(lineSplited[0].Length + 1);
-                    string detectStart = ">obs:";
-                    string detectEnd = "|xy";
-                    if (lineSplited[0] != string.Empty && lineSplited[0].StartsWith(detectStart) && lineSplited[0].EndsWith(detectEnd))
-                    {
-                        String[] dataSplited = lineSplited[0].Remove(lineSplited[0].Length - detectEnd.Length, detectEnd.Length).Remove(0, detectStart.Length).Split(':');
 
-                        if (dataSplited.Length > 0)
+                    string message = lineSplited[0];
+                    if (lineSplited[0].StartsWith(">obs:"))
+                    {
+                        message = message.Replace(">obs:", "");
+                        message = message.Replace("|xy", "");
+                        message = message.Replace("\r", "");
+
+                        String[] dataSplited = message.Split(':');
+                        if (dataSplited.Length > 2)
+                        {
+                            double var_out1, var_out2;
+                            int var_out3;
+
+                            if (double.TryParse(dataSplited[0], out var_out1))
+                            {
+                                if (double.TryParse(dataSplited[1], out var_out2))
+                                {
+                                    if (int.TryParse(dataSplited[2], out var_out3))
+                                    {
+                                        Application.Current.Dispatcher.Invoke(new Action(() =>
+                                        {
+                                            obstacleListLidar[var_out3].Radius = 20;
+                                            obstacleListLidar[var_out3].Xmm = (int)var_out1;
+                                            obstacleListLidar[var_out3].Ymm = (int)var_out2;
+                                            obstacleListLidar[var_out3].Visibility = Visibility.Visible;
+                                        }));
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if (lineSplited[0].StartsWith(">robot:") && !SerialComRobot.IsOpen)
+                    {
+                        message = message.Replace(">robot:", "");
+                        message = message.Replace("|xy", "");
+                        message = message.Replace("\r", "");
+
+                        String[] dataSplited = message.Split(':');
+                        if (dataSplited.Length > 1)
                         {
                             double var_out1, var_out2, var_out3;
 
                             if (double.TryParse(dataSplited[0], out var_out1))
                             {
-
                                 if (double.TryParse(dataSplited[1], out var_out2))
                                 {
-                                    Application.Current.Dispatcher.Invoke(new Action(() =>
-                                {
-                                    obstacleList[0].Radius = 20;
-                                    obstacleList[0].Xmm = (int)var_out1;
-                                    obstacleList[0].Ymm = (int)var_out2;
-                                    obstacleList[0].Visibility = Visibility.Visible;
-                                }));
+                                    if (double.TryParse(dataSplited[2], out var_out3))
+                                    {
+                                        Application.Current.Dispatcher.Invoke(new Action(() =>
+                                        {
+                                            Robot.Xmm = (int)var_out1;
+                                            Robot.Ymm = (int)var_out2;
+                                            Robot.Angle = (int)var_out3/100;
+                                        }));
+                                    }
                                 }
                             }
-                        }/*
-                        else
-                        {
-                            Application.Current.Dispatcher.Invoke(new Action(() =>
-                            {
-                                foreach (var item in obstacleList)
-                                {
+                        }
+                    }
+                }
+            }
+        }
 
-                                    item.Visibility = Visibility.Collapsed;
-                                }
-                            }));
-                        }*/
+        public void FormatDataReceivedPAMI(string buffer, ucMapObject mapObject)
+        {
+            buffer = buffer.Replace("\r", "");
+            // Data frame :
+            // [sync byte][data length byte][data bytes][checksum byte]
+            // [data bytes] = X;Y;AngleDeg;StartX;StartY;EndX;EndY\n
+            if (buffer != String.Empty)
+            {
+                while (buffer.Contains(separator_line))
+                {
+                    String[] lineSplited = buffer.Split(separator_line);
+                    //+ 1 to include the '\n' to remove
+                    buffer = buffer.Substring(lineSplited[0].Length + 1);
+
+                    string message = lineSplited[0];
+
+                    if (message.StartsWith(">pos:"))
+                    {
+                        message = message.Replace(">pos:", "");
+                        message = message.Replace("|xy", "");
+                        message = message.Replace("\r", "");
+
+                        String[] dataSplited = message.Split(':');
+
+                        if (dataSplited.Length > 0 && dataSplited[0] != "")
+                        {
+                            int var_out;
+                            if (int.TryParse(dataSplited[0], out var_out))
+                            {
+                                Application.Current.Dispatcher.Invoke(new Action(() => { mapObject.Xmm = var_out; }));
+                            }
+                        }
+                        if (dataSplited.Length > 1 && dataSplited[1] != "")
+                        {
+                            int var_out;
+                            if (int.TryParse(dataSplited[1], out var_out))
+                            {
+                                Application.Current.Dispatcher.Invoke(new Action(() => { mapObject.Ymm = var_out; }));
+                            }
+                        }
+                        if (dataSplited.Length > 2 && dataSplited[2] != "")
+                        {
+                            double var_out;
+                            if (double.TryParse(dataSplited[2], out var_out))
+                            {
+                                Application.Current.Dispatcher.Invoke(new Action(() => { mapObject.Angle = var_out; }));
+                            }
+                        }
                     }
                 }
             }
@@ -415,6 +595,11 @@ namespace MecaSim
 
         private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
         {
+            SocketComPAMI_1.stop();
+            SocketComPAMI_2.stop();
+            SocketComPAMI_3.stop();
+            SocketComPAMI_4.stop();
+            SocketComEsp32Lidar.stop();
             FwInterface.StopFirmwareRobot();
         }
 
@@ -423,7 +608,8 @@ namespace MecaSim
         ucCircle[] circleList = new ucCircle[24];
         ucSegment[] segmentList = new ucSegment[4];
         ucSegment[] adjacencySegmentList = new ucSegment[32];
-        ucCircle[] obstacleList = new ucCircle[10];
+        ucCircle[] obstacleListRobot = new ucCircle[10];
+        ucCircle[] obstacleListLidar = new ucCircle[10];
 
         private void VisiGraph_Checked(object sender, RoutedEventArgs e)
         {
@@ -503,7 +689,7 @@ namespace MecaSim
             {
                 adjacency.Visibility = Visibility.Collapsed;
             }
-            foreach (var obstacle in obstacleList)
+            foreach (var obstacle in obstacleListRobot)
             {
                 obstacle.Visibility = Visibility.Collapsed;
             }
@@ -750,6 +936,7 @@ namespace MecaSim
             }
         }
 
+        string lastSend = "";
         private void Robot_MoveEvent(object sender, MouseEventArgs e)
         {
             /*if (Robot != null && Robot_2 != null)
@@ -763,10 +950,139 @@ namespace MecaSim
                 while (angle > 180) angle -= 360;
                 while (angle < -180) angle += 360;
             }*/
+
             if (vertexList != null && vertexList[0] != null)
             {
                 vertexList[0].Xmm = Robot.Xmm;
                 vertexList[0].Ymm = Robot.Ymm;
+            }
+            /*
+            if(Robot != null)
+            {
+                if(SocketComEsp32Lidar.Connected())
+                {
+                    //RobotXYA:1500:1000:900
+                    string toSend = "RobotXYA:";
+                    toSend += ((int)(Robot.Xmm)).ToString();
+                    toSend += ':';
+                    toSend += ((int)(Robot.Ymm)).ToString();
+                    toSend += ':';
+                    toSend += ((int)(Robot.Angle*100)).ToString();
+                    toSend += '\n';
+                    if (lastSend != toSend)
+                    {
+                        SocketComEsp32Lidar.Send(toSend);
+                        lastSend = toSend;
+                    }
+                }
+            }*/
+        }
+
+        private void Robot_2_MoveEvent(object sender, MouseEventArgs e)
+        {
+            byte[] toSend = new byte[7];
+
+            if ((bool)Fake_Robot_2.IsChecked)
+            {
+                /*
+                double dist = Math.Sqrt((Robot_2.Xmm - Robot.Xmm) * (Robot_2.Xmm - Robot.Xmm) + (Robot_2.Ymm - Robot.Ymm) * (Robot_2.Ymm - Robot.Ymm));
+
+                double angle;
+                angle = Math.Atan2(Robot_2.Ymm - Robot.Ymm, Robot_2.Xmm - Robot.Xmm) * 180 / Math.PI;
+                angle -= Robot.Angle;
+
+                while (angle > 180) angle -= 360;
+                while (angle < -180) angle += 360;
+                */
+                toSend[0] = 0x21;
+                toSend[1] = 0x01;
+                toSend[2] = (byte)((int)Robot_2.Xmm % 256);
+                toSend[3] = (byte)((int)Robot_2.Xmm >> 8);
+                toSend[4] = (byte)((int)Robot_2.Ymm % 256);
+                toSend[5] = (byte)((int)Robot_2.Ymm >> 8);
+                toSend[6] = 0x10;
+                string messagetoSend = "01" + ";" + ((int)Robot_2.Xmm).ToString() + ";" + ((int)Robot_2.Ymm).ToString() + '\n';
+
+                if (FwInterface.threadIsRunning)
+                {
+                    foreach (var b in toSend)
+                    {
+                        FirmwareRobot.SendUART2_byte(b);
+                    }
+                }
+            }
+            else
+            {
+                toSend[0] = 0x21;
+                toSend[1] = 0x01;
+                toSend[2] = 0;
+                toSend[3] = 0;
+                toSend[4] = 0;
+                toSend[5] = 0;
+                toSend[6] = 0x10;
+                //string messagetoSend = "01" + ";" + ((int)Robot_2.Xmm).ToString() + ";" + ((int)Robot_2.Ymm).ToString() + '\n';
+
+                if (FwInterface.threadIsRunning)
+                {
+                    foreach (var b in toSend)
+                    {
+                        FirmwareRobot.SendUART2_byte(b);
+                    }
+                }
+            }
+        }
+
+        private void Robot_3_MoveEvent(object sender, MouseEventArgs e)
+        {
+            byte[] toSend = new byte[7];
+
+            if ((bool)Fake_Robot_3.IsChecked)
+            {
+                /*
+                double dist = Math.Sqrt((Robot_3.Xmm - Robot.Xmm) * (Robot_3.Xmm - Robot.Xmm) + (Robot_3.Ymm - Robot.Ymm) * (Robot_3.Ymm - Robot.Ymm));
+
+                double angle;
+                angle = Math.Atan2(Robot_3.Ymm - Robot.Ymm, Robot_3.Xmm - Robot.Xmm) * 180 / Math.PI;
+                angle -= Robot.Angle;
+
+                while (angle > 180) angle -= 360;
+                while (angle < -180) angle += 360;
+                */
+                toSend[0] = 0x21;
+                toSend[1] = 0x02;
+                toSend[2] = (byte)((int)Robot_3.Xmm % 256);
+                toSend[3] = (byte)((int)Robot_3.Xmm >> 8);
+                toSend[4] = (byte)((int)Robot_3.Ymm % 256);
+                toSend[5] = (byte)((int)Robot_3.Ymm >> 8);
+                toSend[6] = 0x10;
+                string messagetoSend = "02" + ";" + ((int)Robot_3.Xmm).ToString() + ";" + ((int)Robot_3.Ymm).ToString() + '\n';
+
+                if (FwInterface.threadIsRunning)
+                {
+                    foreach (var b in toSend)
+                    {
+                        FirmwareRobot.SendUART2_byte(b);
+                    }
+                }
+            }
+            else
+            {
+                toSend[0] = 0x21;
+                toSend[1] = 0x02;
+                toSend[2] = 0;
+                toSend[3] = 0;
+                toSend[4] = 0;
+                toSend[5] = 0;
+                toSend[6] = 0x10;
+                //string messagetoSend = "01" + ";" + ((int)Robot_2.Xmm).ToString() + ";" + ((int)Robot_2.Ymm).ToString() + '\n';
+
+                if (FwInterface.threadIsRunning)
+                {
+                    foreach (var b in toSend)
+                    {
+                        FirmwareRobot.SendUART2_byte(b);
+                    }
+                }
             }
         }
 

@@ -67,7 +67,12 @@ namespace MecaSim.UserControls
                 baudRate = value;
                 OnPropertyChanged("BaudRate");
             }
-        }        
+        }
+
+        public bool IsOpen
+        {
+            get { return portSerie.IsOpen; }
+        }
 
         private void cbSerialPort_PreviewMouseDown(object sender, MouseButtonEventArgs e)
         {
@@ -141,6 +146,8 @@ namespace MecaSim.UserControls
                 data_received += buffer.ToString();
                 if (data_received.Contains('\n'))
                 {
+                    if (!first)
+                        first = true;
                     String[] dataSplited = data_received.Split('\n');
                     data_received = data_received.Substring(dataSplited[0].Length + 1);
                     

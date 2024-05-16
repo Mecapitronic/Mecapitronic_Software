@@ -25,8 +25,8 @@ namespace MecaSim
         public static double MapHeight() { return _MapHeight; }
         public static double MapWidth() { return _MapWidth; }
 
-        public static double PixelToMM() { return 3000/ _MapWidth; }
-        public static double MMToPixel() { return _MapWidth / 3000 ; }
+        public static double PixelToMM() { return 2000/ _MapHeight; }
+        public static double MMToPixel() { return _MapHeight / 2000 ; }
 
         #endregion
     }

@@ -7,7 +7,7 @@
              mc:Ignorable="d" Width="{Binding Radius, ElementName=myCircle, FallbackValue=15}" Height="{Binding Radius, ElementName=myCircle, FallbackValue=15}"
              MouseLeftButtonDown="myCircle_MouseEnter" MouseRightButtonDown="myCircle_MouseLeave">
     <Grid>
-        <Ellipse x:Name="circle" Fill="Red" Opacity="0.3" Margin="0"/>
+        <Ellipse x:Name="circle" Opacity="0.3" Margin="0" Fill="{Binding BackGround, FallbackValue=Red, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:ucCircle}}}"/>
         <TextBlock x:Name="text" Text="0" FontSize="15" VerticalAlignment="Center" HorizontalAlignment="Center" />
     </Grid>
 </UserControl>

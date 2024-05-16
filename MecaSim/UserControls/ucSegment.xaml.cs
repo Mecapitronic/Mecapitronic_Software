@@ -75,10 +75,10 @@ namespace MecaSim.UserControls
         }
         public double X1mm
         {
-            get { return (X1pixel) * 3000 / MapPixelHeight; }
+            get { return (X1pixel) * 2000 / MapPixelHeight; }
             set
             {
-                X1pixel = value * MapPixelHeight / 3000;
+                X1pixel = value * MapPixelHeight / 2000;
                 OnPropertyChanged("X1mm");
             }
         }
@@ -96,10 +96,10 @@ namespace MecaSim.UserControls
         }
         public double Y1mm
         {
-            get { return (MapPixelHeight - Y1pixel) * 3000 / MapPixelHeight; }
+            get { return (MapPixelHeight - Y1pixel) * 2000 / MapPixelHeight; }
             set
             {
-                Y1pixel = MapPixelHeight - value * MapPixelHeight / 3000;
+                Y1pixel = MapPixelHeight - value * MapPixelHeight / 2000;
                 OnPropertyChanged("Y1mm");
             }
         }
@@ -117,10 +117,10 @@ namespace MecaSim.UserControls
         }
         public double X2mm
         {
-            get { return (X2pixel) * 3000 / MapPixelHeight; }
+            get { return (X2pixel) * 2000 / MapPixelHeight; }
             set
             {
-                X2pixel = value * MapPixelHeight / 3000;
+                X2pixel = value * MapPixelHeight / 2000;
                 OnPropertyChanged("X2mm");
             }
         }
@@ -138,10 +138,10 @@ namespace MecaSim.UserControls
         }
         public double Y2mm
         {
-            get { return (MapPixelHeight - Y2pixel) * 3000 / MapPixelHeight; }
+            get { return (MapPixelHeight - Y2pixel) * 2000 / MapPixelHeight; }
             set
             {
-                Y2pixel = MapPixelHeight - value * MapPixelHeight / 3000;
+                Y2pixel = MapPixelHeight - value * MapPixelHeight / 2000;
                 OnPropertyChanged("Y2mm");
             }
         }

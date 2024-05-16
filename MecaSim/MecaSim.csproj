@@ -13,6 +13,7 @@
 	<Configurations>Debug</Configurations>
 	<Platforms>x86</Platforms>
 	<BaseOutputPath>..\Debug\</BaseOutputPath>
+	<ApplicationIcon>Ressources\MecapiLogo.ico</ApplicationIcon>
 </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x86'">
@@ -21,7 +22,19 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Resource Include="Ressources\logo_mecapi.ico" />
+    <None Remove="Ressources\MecapiLogo.ico" />
+    <None Remove="Ressources\PAMI.jpg" />
+    <None Remove="Ressources\PAMI.png" />
+    <None Remove="Ressources\robot - Copie.png" />
+    <None Remove="Ressources\robot_2023.png" />
+    <None Remove="Ressources\robot_2024.png" />
+    <None Remove="Ressources\terrain_2024_180.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Ressources\logo_mecapi.ico">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
   </ItemGroup>
 	
   <ItemGroup>
@@ -37,7 +50,19 @@
 	  <Resource Include="Ressources\folder.png">
 	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 	  </Resource>
+	  <Resource Include="Ressources\MecapiLogo.ico">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </Resource>
+	  <Resource Include="Ressources\PAMI.png">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </Resource>
 	  <Resource Include="Ressources\record.png">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </Resource>
+	  <Resource Include="Ressources\robot - Copie.png">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </Resource>
+	  <Resource Include="Ressources\robot_2024.png">
 	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 	  </Resource>
 	  <Resource Include="Ressources\serial.png">
@@ -52,7 +77,7 @@
 	  <Resource Include="Ressources\terrain_2023.png">
 	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 	  </Resource>
-	  <Resource Include="Ressources\robot.png">
+	  <Resource Include="Ressources\robot_2023.png">
 	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 	  </Resource>
 	  <Resource Include="Ressources\terrain_2023_couleur.png">
@@ -62,6 +87,9 @@
 		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 	  </Resource>
 	  <Resource Include="Ressources\terrain_2024.png">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </Resource>
+	  <Resource Include="Ressources\terrain_2024_180.png">
 	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 	  </Resource>
 	  <Resource Include="Ressources\terrain_grid.png">
