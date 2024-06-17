@@ -1,10 +1,7 @@
-﻿using MecaSim.Classes;
+using MecaSim.Classes;
 using MecaSim.UserControls;
 using Microsoft.Win32;
-using ScottPlot;
-using ScottPlot.Renderable;
 using System;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.Net;
 using System.Text;
@@ -22,6 +19,8 @@ namespace MecaSim
     {
         private DispatcherTimer timerLogRecorder;
         private AsynchronousServer server;
+
+        private MySettings Settings = MySettings.Read();
 
         public MainWindow()
         {
@@ -593,8 +592,48 @@ namespace MecaSim
             }
         }
 
+        private void SaveSettings()
+        {
+            Settings.ToggleSerialCom = (bool)ToggleSerialCom.IsChecked;
+            Settings.ToggleRobotsCoord = (bool)ToggleRobotsCoord.IsChecked;
+            Settings.ToggleMap = (bool)ToggleMap.IsChecked;
+            Settings.TogglePAMI = (bool)TogglePAMI.IsChecked;
+            Settings.ToggleFirmware = (bool)ToggleFirmware.IsChecked;
+
+            Settings.Fake_Robot_2 = (bool)Fake_Robot_2.IsChecked;
+            Settings.Fake_Robot_3 = (bool)Fake_Robot_3.IsChecked;
+
+            Settings.Pami_1_Toggle = (bool)Pami_1_Toggle.IsChecked;
+            Settings.Pami_2_Toggle = (bool)Pami_2_Toggle.IsChecked;
+            Settings.Pami_3_Toggle = (bool)Pami_3_Toggle.IsChecked;
+            Settings.Pami_4_Toggle = (bool)Pami_4_Toggle.IsChecked;
+
+            Settings.Save();
+        }
+
+        private void LoadSettings()
+        {
+            ToggleSerialCom.IsChecked = Settings.ToggleSerialCom;
+            ToggleRobotsCoord.IsChecked = Settings.ToggleRobotsCoord;
+            ToggleMap.IsChecked = Settings.ToggleMap;
+            TogglePAMI.IsChecked = Settings.TogglePAMI;
+            ToggleFirmware.IsChecked = Settings.ToggleFirmware;
+            Fake_Robot_2.IsChecked = Settings.Fake_Robot_2;
+            Fake_Robot_3.IsChecked = Settings.Fake_Robot_3;
+            Pami_1_Toggle.IsChecked = Settings.Pami_1_Toggle;
+            Pami_2_Toggle.IsChecked = Settings.Pami_2_Toggle;
+            Pami_3_Toggle.IsChecked = Settings.Pami_3_Toggle;
+            Pami_4_Toggle.IsChecked = Settings.Pami_4_Toggle;
+        }
+
+        private void MyWindow_Loaded(object sender, RoutedEventArgs e)
+        {
+            LoadSettings();
+        }
+
         private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
         {
+            SaveSettings();
             SocketComPAMI_1.stop();
             SocketComPAMI_2.stop();
             SocketComPAMI_3.stop();

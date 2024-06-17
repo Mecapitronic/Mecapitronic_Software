@@ -1,4 +1,4 @@
-﻿<Window x:Name="MyWindow" x:Class="MecaSim.MainWindow"
+<Window x:Name="MyWindow" x:Class="MecaSim.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -9,7 +9,7 @@
         xmlns:my="clr-namespace:MecaSim.UserControls"             
         mc:Ignorable="d"
         Title="Mecapitronic Simulation Software" 
-        Closing="Window_Closing" WindowStartupLocation="CenterScreen" Icon="{DynamicResource Icone}" SizeToContent="WidthAndHeight">
+        Closing="Window_Closing" WindowStartupLocation="CenterScreen" Icon="{DynamicResource Icone}" SizeToContent="WidthAndHeight" Loaded="MyWindow_Loaded">
     <DockPanel >
         <ToolBarTray DockPanel.Dock="Top">
             <ToolBar x:Name="ToolBarPanelVisibility">
