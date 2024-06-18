@@ -1,4 +1,4 @@
-using MecaSim.Classes;
+﻿using MecaSim.Classes;
 using MecaSim.UserControls;
 using Microsoft.Win32;
 using System;
@@ -1042,7 +1042,7 @@ namespace MecaSim
                 toSend[6] = 0x10;
                 string messagetoSend = "01" + ";" + ((int)Robot_2.Xmm).ToString() + ";" + ((int)Robot_2.Ymm).ToString() + '\n';
 
-                if (FwInterface.threadIsRunning)
+                if (FwInterface != null && FwInterface.threadIsRunning)
                 {
                     foreach (var b in toSend)
                     {
@@ -1061,7 +1061,7 @@ namespace MecaSim
                 toSend[6] = 0x10;
                 //string messagetoSend = "01" + ";" + ((int)Robot_2.Xmm).ToString() + ";" + ((int)Robot_2.Ymm).ToString() + '\n';
 
-                if (FwInterface.threadIsRunning)
+                if (FwInterface!= null && FwInterface.threadIsRunning)
                 {
                     foreach (var b in toSend)
                     {
@@ -1096,7 +1096,7 @@ namespace MecaSim
                 toSend[6] = 0x10;
                 string messagetoSend = "02" + ";" + ((int)Robot_3.Xmm).ToString() + ";" + ((int)Robot_3.Ymm).ToString() + '\n';
 
-                if (FwInterface.threadIsRunning)
+                if (FwInterface != null && FwInterface.threadIsRunning)
                 {
                     foreach (var b in toSend)
                     {
@@ -1115,7 +1115,7 @@ namespace MecaSim
                 toSend[6] = 0x10;
                 //string messagetoSend = "01" + ";" + ((int)Robot_2.Xmm).ToString() + ";" + ((int)Robot_2.Ymm).ToString() + '\n';
 
-                if (FwInterface.threadIsRunning)
+                if (FwInterface != null && FwInterface.threadIsRunning)
                 {
                     foreach (var b in toSend)
                     {
