@@ -77,8 +77,8 @@
                 </Button>
                 <Button x:Name="btGraph" Click="btGraph_Click" Margin="0,3,0,0">
                     <StackPanel Orientation="Horizontal" >
-                        <Image Width="20" Height="20" Stretch="Uniform"/>
-                        <Label Content="Graph"/>
+                        <Image Source="{StaticResource Graph}" Width="20" Height="20" Stretch="Uniform"/>
+                        <Label Content="Graphiques"/>
                     </StackPanel>
                 </Button>
             </ToolBar>
@@ -241,11 +241,13 @@
                           classes:ZoomBehavior.IsEnabled="True"
                           classes:ZoomBehavior.ZoomFactor="0.3"
                           classes:ZoomBehavior.ScrollViewer="{Binding ElementName=MainScrollViewer}">
-                <Canvas.Background>
-                    <ImageBrush ImageSource="{StaticResource Map2024_180}" Stretch="Uniform"/>
-                </Canvas.Background>
-                <my:ucRobot x:Name="Robot" Radiusmm="210" IsSensorsVisible="Visible" MoveEvent="Robot_MoveEvent" Xmm="315" Ymm="240" Angle="90" Panel.ZIndex="2"/>
-                <my:ucMapObject x:Name="Robot_2" HeightMM="200" WidthMM="200" MoveEvent="Robot_2_MoveEvent" Xmm="2685" Ymm="240" Angle="90" Background="Yellow" Opacity="0.7" Panel.ZIndex="2"
+                    <Canvas.Background>
+                        <!-- StaticResource Map2025 Map2025_2 MapGrid-->
+                        <ImageBrush ImageSource="{StaticResource Map2025_2}" Stretch="Uniform"/>
+                    </Canvas.Background>
+                    <my:ucRobot x:Name="Robot" Radiusmm="135" IsSensorsVisible="Visible" MoveEvent="Robot_MoveEvent" Xmm="500" Ymm="500" Angle="0" Panel.ZIndex="2" ImageSource="{StaticResource RobotOmniImg}"/>
+                    <my:ucRobot x:Name="RobotGoTo" Radiusmm="135" IsSensorsVisible="Hidden" Xmm="500" Ymm="500" Angle="0" Panel.ZIndex="2" ImageSource="{StaticResource RobotOmniImg}" Opacity="0.5" Visibility="Hidden"/>
+                    <my:ucMapObject x:Name="Robot_2" HeightMM="200" WidthMM="200" MoveEvent="Robot_2_MoveEvent" Xmm="2685" Ymm="240" Angle="90" Background="Yellow" Opacity="0.7" Panel.ZIndex="2"
                                     Visibility="{c:Binding IsChecked, ElementName=Fake_Robot_2}"/>
                 <my:ucMapObject x:Name="Robot_3" HeightMM="200" WidthMM="200" MoveEvent="Robot_3_MoveEvent" Xmm="1500" Ymm="1000" Angle="90" Background="Yellow" Opacity="0.7" Panel.ZIndex="2"
                                     Visibility="{c:Binding IsChecked, ElementName=Fake_Robot_3}"/>

@@ -5,6 +5,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 
 namespace MecaSim.UserControls
 {
@@ -128,6 +129,13 @@ namespace MecaSim.UserControls
             }
         }
 
+        private ImageSource imageSource;// = new Imagefro( App.Current.Resources["RobotImg"];
+        public ImageSource ImageSource
+        {
+            get { return imageSource; }
+            set { imageSource = value; OnPropertyChanged("ImageSource"); }
+        }
+
         #region Sensors Binding
         private Visibility isSensorsVisible = Visibility.Visible;
         public Visibility IsSensorsVisible
@@ -182,13 +190,16 @@ namespace MecaSim.UserControls
                 originX = Xpixel;
                 originY = Ypixel;
                 originA = Angle;
-                if (e.LeftButton == MouseButtonState.Pressed)
+                if (e.LeftButton == MouseButtonState.Pressed)                    
                 {
-                    isDragging = true;
+                    if(Keyboard.IsKeyDown(Key.LeftCtrl) || Keyboard.IsKeyDown(Key.LeftAlt) || Keyboard.IsKeyDown(Key.LeftShift))
+                        isRotating = true; 
+                    else
+                        isDragging = true;
                 }
                 else if (e.RightButton == MouseButtonState.Pressed)
                 {
-                    isRotating = true;
+                    // do nothing, right click is for menu item
                 }
                 clickPosition = e.GetPosition(this.Parent as UIElement);
                 draggableControl.CaptureMouse();

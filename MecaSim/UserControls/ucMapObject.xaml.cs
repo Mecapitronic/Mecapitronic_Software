@@ -123,7 +123,6 @@ namespace MecaSim.UserControls
             get
             {
                 return (Xpixel + (int)this.Width / 2) * GlobalFunctions.PixelToMM();
-
             }
             set
             {
@@ -171,7 +170,6 @@ namespace MecaSim.UserControls
                 if (MoveEvent != null) MoveEvent(this, null);
             }
         }
-
         #endregion
 
         #region MouseMove Event

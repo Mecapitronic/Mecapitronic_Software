@@ -18,7 +18,7 @@
     </UserControl.RenderTransform>
     <Grid Width="auto" Height="auto">
         <Grid.Background>
-            <ImageBrush Stretch="Uniform" ImageSource="{StaticResource RobotImg}"/>
+            <ImageBrush Stretch="Uniform" ImageSource="{Binding ImageSource, ElementName=myRobot}"/>
         </Grid.Background>
         <local:ucRadarItem Distance="{Binding Sensors[0].Radius, ElementName=myRobot}" Angle="{Binding Sensors[0].AngleDeg, ElementName=myRobot}" Color="Red" Visibility="{Binding IsSensorsVisible, ElementName=myRobot}"/>
         <local:ucRadarItem Distance="{Binding Sensors[1].Radius, ElementName=myRobot}" Angle="{Binding Sensors[1].AngleDeg, ElementName=myRobot}" Color="Green" Visibility="{Binding IsSensorsVisible, ElementName=myRobot}"/>
