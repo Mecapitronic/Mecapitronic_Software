@@ -40,7 +40,7 @@
                 <ToggleButton x:Name="ToggleFirmware" IsChecked="False">
                     <StackPanel Orientation="Horizontal" >
                         <Image Source="{StaticResource dsPic33F}" Height="20" />
-                        <Label Content="Firmware"/>
+                        <Label Content="dsPIC33FSimulator"/>
                     </StackPanel>
                 </ToggleButton>
             </ToolBar>

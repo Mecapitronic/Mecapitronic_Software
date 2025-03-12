@@ -29,22 +29,22 @@ namespace Space_Name_Mecapitronic
             text = new StringBuilder(capacity);
             FirmwareRobot.GetLCDText(0, text);
             if(text.Length>0)
-                Ligne_1.Text = text.ToString(0,20); 
+                Ligne_1.Text = text.ToString(0, text.Length); 
             
             text = new StringBuilder(capacity);
             FirmwareRobot.GetLCDText(1, text);
             if (text.Length > 0)
-                Ligne_2.Text = text.ToString(0, 20);
+                Ligne_2.Text = text.ToString(0, text.Length);
 
             text = new StringBuilder(capacity);
             FirmwareRobot.GetLCDText(2, text);
             if (text.Length > 0)
-                Ligne_3.Text = text.ToString(0, 20);
+                Ligne_3.Text = text.ToString(0, text.Length);
 
             text = new StringBuilder(capacity);
             FirmwareRobot.GetLCDText(3, text);
             if (text.Length > 0)
-                Ligne_4.Text = text.ToString(0, 20);
+                Ligne_4.Text = text.ToString(0, text.Length);
 
             int time = FirmwareRobot.GetTime();
 

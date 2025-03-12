@@ -10,7 +10,8 @@ Logiciels de :
 
 La solution est composées de 4 projets
 
--   `Firmware` le code du robot qui peut être compilé en tant que bibliothèque pour le simulateur (Interface en C++, Robot en C)
+-   `dsPIC33FSimulator` le code du robot qui peut être compilé en tant que bibliothèque pour le simulateur (Interface en C++, Robot en C)
+-   `Esp32Simulator` le code du robot omni qui peut être compilé en tant que bibliothèque pour le simulateur (Interface en C++, Robot en C++)
 -   `LidarLD06` une interface pour visualiser les données en sortie du Lidar : nuage de points et point suivi (WPF)
 -   `MecAppli` [DEPRECATED] Le simulateur du robot Legacy (C# Winform)
 -   `MecaSim` le simulateur de robot avec interface graphique et communication avec le robot (C# WPF)
@@ -31,11 +32,11 @@ Elle permet d'importer (et d'exporter) une liste d'extensions utiles via le fich
 
 Vous pouvez lancer le simulateur du robot sur votre poste:
 
--   clique droit sur le projet `Firmware` dans l'explorateur de solution
+-   clique droit sur le projet `dsPIC33FSimulator` dans l'explorateur de solution
 -   sélectionnez "Propriétés"
 -   sélectionnez "Propriétés de configuration / Général"
 -   changer l'option "Type de configuration" en "Bibliothèque Dynamique (.dll)"
 -   appliquez
--   clique droit sur le projet `Firmware` dans l'explorateur de solution
+-   clique droit sur le projet `dsPIC33FSimulator` dans l'explorateur de solution
 -   générer le projet
 -   vous pouvez générer et executer le projet `MecaSim`

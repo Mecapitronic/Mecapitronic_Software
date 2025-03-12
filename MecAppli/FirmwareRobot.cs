@@ -19,7 +19,7 @@ namespace Space_Name_Mecapitronic
 
     public static class FirmwareRobot
     {
-        public const string DLL = @"Firmware.dll";
+        public const string DLL = @"dsPIC33FSimulator.dll";
 
         #region Structures
         [StructLayout(LayoutKind.Sequential)]
