@@ -40,11 +40,9 @@
                         </x:Array>
                     </ComboBox.ItemsSource>
                 </ComboBox>
-                <Separator Margin="0,0,30,0" />
                 <Button x:Name="btSerialOpen" Content="Open" Width="100" Click="btSerialOpen_Click" IsEnabled="False"/>
-                <Separator Margin="0,0,30,0" />
+                <Label x:Name="bytesToRead" Content="Bytes : 0" Width="100"/>
                 <Button x:Name="btSerialClose" Content="Close" Width="100" Click="btSerialClose_Click" IsEnabled="False"/>
-                <Separator Margin="0,0,30,0" />
                 <Button x:Name="btSerialClear" Content="Clear" Width="100" Click="btSerialClear_Click"/>
             </StackPanel>
             <Separator Margin="5"/>

@@ -85,13 +85,31 @@ namespace ScatterPlotDemo
 
         private void UpdateModel()
         {
-            visualChild.Content = CreateModel();
+            if (visualChild.Content == null)
+            {
+                visualChild.Content = CreateModel();
+            }
+            else
+            {
+                if(((Model3DGroup)visualChild.Content).Children.Count > 0)
+                {
+                    var plotModel = (Model3DGroup)visualChild.Content;
+
+                    var scatterModel = plotModel.Children[0];
+
+
+                    //var scatterMeshBuilder = scatterModel.
+
+                }
+
+            }
         }
 
         private Model3D CreateModel()
         {
             var plotModel = new Model3DGroup();
-            if (Points == null || Values == null) return plotModel;
+            if (Points == null || Values == null || SurfaceBrush == null)
+                return null;
 
             double minX = Points.Min(p => p.X);
             double maxX = Points.Max(p => p.X);
@@ -124,7 +142,7 @@ namespace ScatterPlotDemo
             var scatterModel = new GeometryModel3D(scatterMeshBuilder.ToMesh(),
                                                    MaterialHelper.CreateMaterial(SurfaceBrush, null, null, 1, 0));
             scatterModel.BackMaterial = scatterModel.Material;
-
+            /*
             // create bounding box with axes indications
             var axesMeshBuilder = new MeshBuilder();
             for (double x = minX; x <= maxX; x += IntervalX)
@@ -177,9 +195,9 @@ namespace ScatterPlotDemo
             axesMeshBuilder.AddBoundingBox(bb, LineThickness);
 
             var axesModel = new GeometryModel3D(axesMeshBuilder.ToMesh(), Materials.Black);
-
+            */
             plotModel.Children.Add(scatterModel);
-            plotModel.Children.Add(axesModel);
+            //plotModel.Children.Add(axesModel);
 
             return plotModel;
         }
