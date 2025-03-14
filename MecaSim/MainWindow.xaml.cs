@@ -1,4 +1,4 @@
-﻿using MecaSim.Classes;
+using MecaSim.Classes;
 using MecaSim.UserControls;
 using Microsoft.Win32;
 using System;
@@ -600,9 +600,11 @@ namespace MecaSim
             Settings.TogglePAMI = (bool)TogglePAMI.IsChecked;
             Settings.ToggleFirmware = (bool)ToggleFirmware.IsChecked;
 
+            Settings.Fake_Robot_Expander = Expander_Fake_Robot.IsExpanded;
             Settings.Fake_Robot_2 = (bool)Fake_Robot_2.IsChecked;
             Settings.Fake_Robot_3 = (bool)Fake_Robot_3.IsChecked;
 
+            Settings.PAMI_Expander = Expander_PAMI.IsExpanded;
             Settings.Pami_1_Toggle = (bool)Pami_1_Toggle.IsChecked;
             Settings.Pami_2_Toggle = (bool)Pami_2_Toggle.IsChecked;
             Settings.Pami_3_Toggle = (bool)Pami_3_Toggle.IsChecked;
@@ -618,8 +620,12 @@ namespace MecaSim
             ToggleMap.IsChecked = Settings.ToggleMap;
             TogglePAMI.IsChecked = Settings.TogglePAMI;
             ToggleFirmware.IsChecked = Settings.ToggleFirmware;
+
+            Expander_Fake_Robot.IsExpanded = Settings.Fake_Robot_Expander;
             Fake_Robot_2.IsChecked = Settings.Fake_Robot_2;
             Fake_Robot_3.IsChecked = Settings.Fake_Robot_3;
+
+            Expander_PAMI.IsExpanded = Settings.PAMI_Expander;
             Pami_1_Toggle.IsChecked = Settings.Pami_1_Toggle;
             Pami_2_Toggle.IsChecked = Settings.Pami_2_Toggle;
             Pami_3_Toggle.IsChecked = Settings.Pami_3_Toggle;

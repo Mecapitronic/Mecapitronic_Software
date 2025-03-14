@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Reflection;
 using System.Xml.Serialization;
 
@@ -12,9 +12,11 @@ namespace MecaSim
         public bool TogglePAMI { get; set; }
         public bool ToggleFirmware { get; set; }
 
+        public bool Fake_Robot_Expander { get; set; }
         public bool Fake_Robot_2 { get; set; }
         public bool Fake_Robot_3 { get; set; }
 
+        public bool PAMI_Expander { get; set; }
         public bool Pami_1_Toggle { get; set; }
         public bool Pami_2_Toggle { get; set; }
         public bool Pami_3_Toggle { get; set; }
@@ -25,6 +27,10 @@ namespace MecaSim
         {
             ToggleRobotsCoord = true;
             ToggleMap = true;
+
+            Fake_Robot_Expander = true;
+            PAMI_Expander = true;
+
         }
 
         public void Save()

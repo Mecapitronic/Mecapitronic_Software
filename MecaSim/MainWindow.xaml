@@ -122,6 +122,7 @@
                 <TextBox x:Name="textBox_Mouse" Text="Map Mouse&#x0a;X:&#x0a;Y:" MinLines="3" MaxLines="3"/>
             </StackPanel>
             <Separator Margin="10"/>
+<Expander x:Name="Expander_Fake_Robot" Header="Fake Robot" IsExpanded="True">
             <StackPanel Orientation="Horizontal" Margin="0">
                 <StackPanel Orientation="Vertical" Margin="0">
                     <ToggleButton x:Name="Fake_Robot_2" Content="Fake R2" IsChecked="False"
@@ -129,6 +130,7 @@
                     <my:ucParam x:Name="X_Robot_2" Valeur="{Binding Xmm, ElementName=Robot_2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Robot 2" TxtAvantTop="False"/>
                     <my:ucParam x:Name="Y_Robot_2" Valeur="{Binding Ymm, ElementName=Robot_2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot 2" TxtAvantTop="False"/>
                 </StackPanel>
+<Rectangle Fill="LightGray" Width="1" Margin="3"/>
                 <StackPanel Orientation="Vertical" Margin="0">
                     <ToggleButton x:Name="Fake_Robot_3" Content="Fake R3" IsChecked="False"
                           Style="{StaticResource ToggleButtonStyle}"/>
@@ -136,7 +138,10 @@
                     <my:ucParam x:Name="Y_Robot_3" Valeur="{Binding Ymm, ElementName=Robot_3, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot 3" TxtAvantTop="False"/>
                 </StackPanel>
             </StackPanel>
+</Expander>
             <Separator Margin="10"/>
+<Expander x:Name="Expander_PAMI" Header="PAMI" IsExpanded="True">
+            <StackPanel>
             <StackPanel Orientation="Horizontal" Margin="0">
                 <StackPanel Orientation="Vertical" Margin="0">
                     <ToggleButton x:Name="Pami_1_Toggle" Content="PAMI 1" IsChecked="True"
@@ -165,6 +170,8 @@
                     <my:ucParam x:Name="Y_Pami_4" Valeur="{Binding Ymm, ElementName=Pami_4, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Pami 4" TxtAvantTop="False"/>
                 </StackPanel>
             </StackPanel>
+</StackPanel>
+            </Expander>
             <Separator Margin="10"/>
             <ToggleButton x:Name="SensorsForcing" Content="Force Sensors" IsChecked="False"
                           Checked="SensorsForcing_Checked" Unchecked="SensorsForcing_Unchecked"
