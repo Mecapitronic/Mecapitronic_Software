@@ -46,7 +46,6 @@ namespace MecaSim
                 vertexList[i].MapPixelHeight = (int)Map.Height;
                 vertexList[i].Visibility = Visibility.Collapsed;
                 vertexList[i].MouseLeftButtonDown += new MouseButtonEventHandler(OnMouseEnterMapObject);
-                vertexList[i].MouseRightButtonDown += new MouseButtonEventHandler(OnMouseLeaveMapObject);
             }
             for (int i = 0; i < circleList.Length; i++)
             {
@@ -56,7 +55,6 @@ namespace MecaSim
                 circleList[i].MapPixelHeight = (int)Map.Height;
                 circleList[i].Visibility = Visibility.Collapsed;
                 circleList[i].MouseLeftButtonDown += new MouseButtonEventHandler(OnMouseEnterMapObject);
-                circleList[i].MouseRightButtonDown += new MouseButtonEventHandler(OnMouseLeaveMapObject);
             }
             for (int i = 0; i < segmentList.Length; i++)
             {
@@ -68,7 +66,6 @@ namespace MecaSim
                 segmentList[i].X1mm = segmentList[i].Y1mm = segmentList[i].X2mm = segmentList[i].Y2mm = 0;
                 segmentList[i].Visibility = Visibility.Collapsed;
                 segmentList[i].MouseLeftButtonDown += new MouseButtonEventHandler(OnMouseEnterMapObject);
-                segmentList[i].MouseRightButtonDown += new MouseButtonEventHandler(OnMouseLeaveMapObject);
             }
             for (int i = 0; i < adjacencySegmentList.Length; i++)
             {
@@ -756,9 +753,14 @@ namespace MecaSim
                 ucVertex vertex = (ucVertex)sender;
                 if (vertex != null)
                 {
-                    test.Content = "Vertex : " + vertex.ID.ToString();
+                    lblVertex.Content = "Vertex : " + vertex.ID.ToString()
+                        + " X=" + (int)vertex.Xmm
+                        + " Y=" + (int)vertex.Ymm
+                        + " Adj=" + vertex.GetAdjacency();
                     int i = 0;
                     foreach (var segment in adjacencySegmentList)
+{
+                        if (ucVertex.IDhover != -1)
                     {
                         if (vertex.IsAdjacentTo(i))
                         {
@@ -773,35 +775,22 @@ namespace MecaSim
                             segment.Visibility = Visibility.Collapsed;
                         }
                         i++;
+}
+                        else
+                            segment.Visibility = Visibility.Collapsed;
                     }
                 }
             }
             if (sender.GetType() == typeof(ucCircle))
             {
                 ucCircle circle = (ucCircle)sender;
-                if (circle != null) { test.Content = "Circle : " + circle.ID.ToString(); }
+                if (circle != null) { lblVertex.Content = "Circle : " + circle.ID.ToString(); }
             }
             if (sender.GetType() == typeof(ucSegment))
             {
                 ucSegment segment = (ucSegment)sender;
-                if (segment != null) { test.Content = "Segment : " + segment.ID.ToString(); }
-            }
-        }
-
-        private void OnMouseLeaveMapObject(object sender, MouseButtonEventArgs e)
-        {
-            if (sender.GetType() == typeof(ucVertex))
-            {
-                ucVertex vertex = (ucVertex)sender;
-                if (vertex != null)
-                {
-                    test.Content = "Map";// "Vertex : " + vertex.ID.ToString();
-                    foreach (var segment in adjacencySegmentList)
-                    {
-                        segment.Visibility = Visibility.Collapsed;
-                    }
-                }
-            }
+                if (segment != null) { lblVertex.Content = "Segment : " + segment.ID.ToString(); }
+                        }
         }
 
         #region ToolBar

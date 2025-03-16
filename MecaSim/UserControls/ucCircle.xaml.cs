@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
@@ -119,14 +119,12 @@ namespace MecaSim.UserControls
             }
         }
 
-        private void myCircle_MouseEnter(object sender, MouseButtonEventArgs e)
+        private void myCircle_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
+if (ucCircle.IDhover == id)
+                ucCircle.IDhover = -1;
+            else
             ucCircle.IDhover = id;
-        }
-
-        private void myCircle_MouseLeave(object sender, MouseButtonEventArgs e)
-        {
-            ucCircle.IDhover = -1;
         }
     }
 }

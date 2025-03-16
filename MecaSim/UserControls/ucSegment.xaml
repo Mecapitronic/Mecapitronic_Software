@@ -4,6 +4,6 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:MecaSim.UserControls"
-             mc:Ignorable="d" Width="15" Height="15" MouseLeftButtonDown="mySegment_MouseEnter" MouseRightButtonDown="mySegment_MouseLeave">
-    <Line x:Name="segment" Fill="{Binding Color, ElementName=mySegment}" Opacity="0.5" Margin="0" Stroke="{Binding Color, ElementName=mySegment}"  StrokeThickness="5" />
+             mc:Ignorable="d" Width="15" Height="15" MouseLeftButtonDown="mySegment_MouseLeftButtonDown">
+    <Line x:Name="segment" Fill="{Binding Color, ElementName=mySegment}" Opacity="0.5" Margin="0" Stroke="{Binding Color, ElementName=mySegment}" StrokeThickness="5" />
 </UserControl>

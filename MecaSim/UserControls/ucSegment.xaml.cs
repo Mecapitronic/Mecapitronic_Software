@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -11,6 +11,7 @@ namespace MecaSim.UserControls
     /// </summary>
     public partial class ucSegment : UserControl, INotifyPropertyChanged
     {
+        public static int IDhover = -1;
         
         #region INotifyPropertyChanged members
         public event PropertyChangedEventHandler PropertyChanged;
@@ -145,15 +146,14 @@ namespace MecaSim.UserControls
                 OnPropertyChanged("Y2mm");
             }
         }
+#endregion
 
-        private void mySegment_MouseEnter(object sender, MouseButtonEventArgs e)
+        private void mySegment_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            idHover = id;
-        }
-
-        private void mySegment_MouseLeave(object sender, MouseButtonEventArgs e)
-        {
-            idHover = -1;
+            if (ucSegment.IDhover == id)
+                ucSegment.IDhover = -1;
+else
+                ucSegment.IDhover = id;
         }
     }
 }

@@ -234,7 +234,7 @@
             <ToggleButton x:Name="VisiGraph" Content="VisiGraph" IsChecked="False"
                                 Checked="VisiGraph_Checked" Unchecked="VisiGraph_Unchecked"
                                 Style="{StaticResource ToggleButtonStyle}"/>
-            <Label x:Name="test" Content="Label"/>
+            <Label x:Name="lblVertex" Content="Label Vertex clicked"/>
         </StackPanel>
 
         <ScrollViewer x:Name="MainScrollViewer" Visibility="{c:Binding IsChecked, ElementName=ToggleMap}"

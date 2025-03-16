@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
@@ -101,14 +101,12 @@ namespace MecaSim.UserControls
             }
         }
 
-        private void myVertex_MouseEnter(object sender, MouseButtonEventArgs e)
+        private void myVertex_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
+if(ucVertex.IDhover == id)
+                ucVertex.IDhover = -1;
+            else
             ucVertex.IDhover = id;
-        }
-
-        private void myVertex_MouseLeave(object sender, MouseButtonEventArgs e)
-        {
-            ucVertex.IDhover = -1;
         }
 
         public void UpdateAdjacency(ulong adjacency)
