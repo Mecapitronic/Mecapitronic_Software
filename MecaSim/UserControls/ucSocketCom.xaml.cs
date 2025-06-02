@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Drawing;
 using System.IO.Ports;
 using System.Net.Sockets;
 using System.Text;
@@ -40,6 +41,10 @@ namespace MecaSim.UserControls
         {
             DataContext = this;
             InitializeComponent();
+            Connected = false;
+            timerConnected = new DispatcherTimer();
+            timerConnected.Interval = TimeSpan.FromMilliseconds(1000);
+            timerConnected.Tick += timerConnected_Tick;
         }
 
         private string title = "Title";
@@ -50,6 +55,17 @@ namespace MecaSim.UserControls
             {
                 title = value;
                 OnPropertyChanged("Title");
+            }
+        }
+
+        private bool scrollToEnd = true;
+        public bool ScrollToEnd
+        {
+            get { return scrollToEnd; }
+            set
+            {
+                scrollToEnd = value;
+                OnPropertyChanged("ScrollToEnd");
             }
         }
 
@@ -66,6 +82,7 @@ namespace MecaSim.UserControls
             thread = new Thread(new ThreadStart(SocketDataReceived));
             thread.Name = title;
             thread.Start();
+            //timerConnected.Start();
             Application.Current.Dispatcher.Invoke(new Action(() => { btSocketClose.IsEnabled = true; }));
         }
 
@@ -74,7 +91,7 @@ namespace MecaSim.UserControls
             threadrun = false;
             if (thread != null && thread.IsAlive)
             {
-                thread.Join();
+                //thread.Join();
                 thread = null;
             }
             if (client != null)
@@ -82,31 +99,63 @@ namespace MecaSim.UserControls
                 client.Close();
                 client = null;
             }
-            Application.Current.Dispatcher.Invoke(new Action(() => { btSocketClose.IsEnabled = false; tbRX.Clear(); }));
+            timerConnected.Stop();
+            lastHB = DateTime.MinValue;
+            Application.Current.Dispatcher.Invoke(new Action(() => { btSocketClose.IsEnabled = false; tbRX.Clear(); Connected = false;}));
+            
         }
 
-        public bool Connected()
+        private bool connected = false;
+        public bool Connected
         {
-            if (client != null)
+            get { return connected; }
+            set
             {
-                return client.Connected;
+                connected = value;
+                if (connected)
+                    lblTitle.Background = System.Windows.Media.Brushes.Green;
+                else
+                    lblTitle.Background = System.Windows.Media.Brushes.Red;
+                OnPropertyChanged("Connected");
             }
-            return false;
         }
 
         public int Send(string toSend)
         {
-            if (client != null && client.Connected)
+            if (client != null)
             {
-                toSend = toSend.Replace("\r", "");
-                if (!toSend.EndsWith('\n'))
+                if (Connected != client.Connected)
+                    Application.Current.Dispatcher.Invoke(new Action(() =>
+                    {
+                        Connected = client.Connected;
+                    }));
+                if (client.Connected)
                 {
-                    toSend += '\n';
+                    toSend = toSend.Replace("\r", "");
+                    if (!toSend.EndsWith('\n'))
+                    {
+                        toSend += '\n';
+                    }
+                    byte[] bytes = Encoding.UTF8.GetBytes(toSend);
+                    try
+                    {
+                        return client.Client.Send(bytes);
+                    }
+                    catch (Exception)
+                    {
+                    }
                 }
-                byte[] bytes = Encoding.UTF8.GetBytes(toSend);
-                return client.Client.Send(bytes);
             }
             return 0;
+        }
+
+        DispatcherTimer timerConnected;
+        DateTime lastHB;
+        private void timerConnected_Tick(object sender, EventArgs e)
+        {
+            Send("Ping");
+            if(lastHB != DateTime.MinValue && (DateTime.Now - lastHB).TotalSeconds>10)
+                Stop();
         }
 
         MyEventArgs args = new MyEventArgs("SocketPAMI", "");
@@ -118,41 +167,66 @@ namespace MecaSim.UserControls
             {
                 try
                 {
-                    if (client != null && client.Connected)
+                    if (client != null)
                     {
-                        if (client.Available > 0)
-                        {
-                            byte[] bufferReceived = new byte[client.Available];
-                            client.Client.Receive(bufferReceived);
-                            dataReceivedByte.AddRange(bufferReceived);
-                            string messageReceived = Encoding.UTF8.GetString(bufferReceived);
-
-                            while (dataReceivedByte.Contains((byte)'\n'))
+                        if(Connected != client.Connected)
+                            Application.Current.Dispatcher.Invoke(new Action(() =>
                             {
-                                byte[] byteReceived = dataReceivedByte.GetRange(0, dataReceivedByte.IndexOf((byte)'\n') + 1).ToArray();
-                                try
-                                {
-                                    dataReceivedByte.RemoveRange(0, dataReceivedByte.IndexOf((byte)'\n') + 1);
-                                }
-                                catch
-                                {
-                                    dataReceivedByte.Clear();
-                                }
+                                Connected = client.Connected;
+                            }));
+                        if (client.Connected)
+                        {
+                            if (client.Available > 0)
+                            {
+                                byte[] bufferReceived = new byte[client.Available];
+                                client.Client.Receive(bufferReceived);
+                                dataReceivedByte.AddRange(bufferReceived);
+                                string messageReceived = Encoding.UTF8.GetString(bufferReceived);
 
-                                string message = Encoding.UTF8.GetString(byteReceived);
-                                
-                                args.Data = message;
-
-                                // raise the event with the arguments
-                                MyEvent(this, args);
-                                    Application.Current.Dispatcher.Invoke(new Action(() =>
+                                while (dataReceivedByte.Contains((byte)'\n') && threadrun)
+                                {
+                                    byte[] byteReceived = dataReceivedByte.GetRange(0, dataReceivedByte.IndexOf((byte)'\n') + 1).ToArray();
+                                    try
                                     {
-                                        //tbRX.Clear();
-                                        tbRX.AppendText(message);
-                                        tbRX.ScrollToEnd();
-                                    }));
+                                        dataReceivedByte.RemoveRange(0, dataReceivedByte.IndexOf((byte)'\n') + 1);
+                                    }
+                                    catch
+                                    {
+                                        dataReceivedByte.Clear();
+                                    }
+
+                                    string message = Encoding.UTF8.GetString(byteReceived);
+
+                                    args.Data = message;
+
+                                    // raise the event with the arguments
+                                    if (MyEvent != null)
+                                        MyEvent(this, args);
+                                    if(message.Contains("Pong"))
+                                    {
+                                        lastHB = DateTime.Now;
+                                    }
+                                    else if (!message.StartsWith(">"))
+                                    {
+                                        Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                                        {
+                                            //tbRX.Clear();
+                                            tbRX.AppendText(message);
+                                            if(ScrollToEnd)
+                                                tbRX.ScrollToEnd();
+                                        }));
+                                    }
+                                }
                             }
                         }
+                        else
+                        {
+                            Console.WriteLine("Client is not connected !");
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("Client is null !");
                     }
                 }
                 catch (Exception ex)
@@ -170,43 +244,47 @@ namespace MecaSim.UserControls
 
         private void btTxUpdate_Click(object sender, RoutedEventArgs e)
         {
-            if (client != null && client.Connected)
+            if (client != null)
             {
-                string toSend = tbTX.Text;
-                if (!toSend.EndsWith('\n'))
+                Connected = client.Connected;
+                if (client.Connected)
                 {
-                    toSend += '\n';
+                    string toSend = tbTX.Text;
+                    if (!toSend.EndsWith('\n'))
+                    {
+                        toSend += '\n';
+                    }
+                    toSend = toSend.Replace("\r", "");
+                    byte[] bytes = Encoding.UTF8.GetBytes(toSend);
+                    int numBytes = client.Client.Send(bytes);
                 }
-                toSend = toSend.Replace("\r", "");
-                byte[] bytes = Encoding.UTF8.GetBytes(toSend);
-                int numBytes = client.Client.Send(bytes);
             }
         }
 
-        private void btTxClear_Click(object sender, RoutedEventArgs e)
+        private void btClear_Click(object sender, RoutedEventArgs e)
         {
-            tbTX.Clear();
-        }
-
-        private void btRxUpdate_Click(object sender, RoutedEventArgs e)
-        {
-            string toSend = tbRX.Text;
-            if (!toSend.EndsWith('\n'))
-            {
-                toSend += '\n';
-            }
-            toSend = toSend.Replace("\r", "");
-
-            // Update the event args
-            args.Data = toSend;
-
-            // raise the event with the arguments
-            MyEvent(this, args);
-        }
-
-        private void btRxClear_Click(object sender, RoutedEventArgs e)
-        {
+            //tbTX.Clear();
             tbRX.Clear();
+        }
+
+        private void tbTX_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                btTxUpdate_Click(null, null);
+            }
+        }
+
+        private void cbCommands_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            //tbTX.Text = ((ComboBoxItem)cbCommands.SelectedItem).Content.ToString();
+        }
+
+        private void cbCommands_DropDownClosed(object sender, EventArgs e)
+        {
+            if((ComboBoxItem)cbCommands.SelectedItem != null)
+                tbTX.Text = ((ComboBoxItem)cbCommands.SelectedItem).Content.ToString();
+            tbTX.Focus();
         }
     }
 }

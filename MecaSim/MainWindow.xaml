@@ -93,7 +93,7 @@
 
         <StackPanel Orientation="Vertical" VerticalAlignment="Top" DockPanel.Dock="Left" Visibility="{c:Binding IsChecked, ElementName=ToggleSerialCom}">
             <my:ucSerialCom x:Name="SerialComRobot" Title="Robot" MyEvent="SerialComRobot_MyEvent" BaudRate="230400" Visibility="Collapsed"/>
-            <my:ucSocketComH x:Name="SocketComEsp32Lidar" Title="Esp32Lidar" MyEvent="SocketComEsp32Lidar_MyEvent"/>
+            <my:ucSocketCom x:Name="SocketComEsp32Lidar" Title="Esp32Lidar" MyEvent="SocketComEsp32Lidar_MyEvent"/>
             <!--my:ucSerialCom x:Name="SerialComEsp32Lidar" Title="Esp32Lidar" MyEvent="SerialComEsp32Lidar_MyEvent" BaudRate="921600" /-->
             <TextBox x:Name="tbCMD" MinLines="3" IsEnabled="True" Width="200" IsReadOnly="True" FontFamily="Consolas" Visibility="Collapsed"
                  Text="Esp32 UART Command List
@@ -247,7 +247,7 @@
             <ToggleButton x:Name="Esp32OmniSimulator" Content="Omni Wokwi Simulator" IsChecked="False"
                           Checked="Esp32OmniSimulator_Checked" Unchecked="Esp32OmniSimulator_Unchecked"
                           Style="{StaticResource ToggleButtonStyle}"/>
-            <my:ucSocketComH x:Name="SocketComEsp32Omni" Title="Omni" MyEvent="SocketComEsp32Omni_MyEvent"/>
+            <my:ucSocketCom x:Name="SocketComEsp32Omni" Title="Omni" MyEvent="SocketComEsp32Omni_MyEvent"/>
         </StackPanel>
         <StackPanel Orientation="Vertical" DockPanel.Dock="Left" Visibility="{c:Binding IsChecked, ElementName=ToggleMap}">
             <ScrollViewer x:Name="MainScrollViewer"
@@ -300,12 +300,12 @@
                 <Button x:Name="btClient" Click="btClient_Click" Height="40" Width="200" Content="Close and clear all Client" IsEnabled="True"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" >
-                <my:ucSocketComH x:Name="SocketComPAMI_1" Title="PAMI 1" MyEvent="SocketComPAMI_1_MyEvent"/>
-                <my:ucSocketComH x:Name="SocketComPAMI_2" Title="PAMI 2" MyEvent="SocketComPAMI_2_MyEvent"/>
+                <my:ucSocketCom x:Name="SocketComPAMI_1" Title="PAMI 1" MyEvent="SocketComPAMI_1_MyEvent"/>
+                <my:ucSocketCom x:Name="SocketComPAMI_2" Title="PAMI 2" MyEvent="SocketComPAMI_2_MyEvent"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" >
-                <my:ucSocketComH x:Name="SocketComPAMI_3" Title="PAMI 3" MyEvent="SocketComPAMI_3_MyEvent"/>
-                <my:ucSocketComH x:Name="SocketComPAMI_4" Title="PAMI 4" MyEvent="SocketComPAMI_4_MyEvent"/>
+                <my:ucSocketCom x:Name="SocketComPAMI_3" Title="PAMI 3" MyEvent="SocketComPAMI_3_MyEvent"/>
+                <my:ucSocketCom x:Name="SocketComPAMI_4" Title="PAMI 4" MyEvent="SocketComPAMI_4_MyEvent"/>
             </StackPanel>
             <TextBox x:Name="tbCMD_PAMI" MinLines="3" IsEnabled="True" Width="200" IsReadOnly="True" FontFamily="Consolas"
                  Text="Esp32 PAMI Command List
