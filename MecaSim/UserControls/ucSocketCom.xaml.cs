@@ -11,6 +11,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using System.Windows.Threading;
 using MecaSim.Classes;
 
 namespace MecaSim.UserControls
@@ -54,11 +55,11 @@ namespace MecaSim.UserControls
 
         private Thread thread;
         private bool threadrun=false;
-        public void newClient(TcpClient newClient)
+        public void NewClient(TcpClient newClient)
         {
             if (client != null || thread != null)
             {
-                stop();
+                Stop();
             }
             this.client = newClient;
             dataReceivedByte.Clear();
@@ -68,10 +69,10 @@ namespace MecaSim.UserControls
             Application.Current.Dispatcher.Invoke(new Action(() => { btSocketClose.IsEnabled = true; }));
         }
 
-        public void stop()
+        public void Stop()
         {
             threadrun = false;
-            if (thread != null)
+            if (thread != null && thread.IsAlive)
             {
                 thread.Join();
                 thread = null;
@@ -144,25 +145,12 @@ namespace MecaSim.UserControls
 
                                 // raise the event with the arguments
                                 MyEvent(this, args);
-
-                                Application.Current.Dispatcher.Invoke(new Action(() =>
-                                {
-                                    //tbRX.Clear();
-                                    tbRX.AppendText(message);
-                                    tbRX.ScrollToEnd();
-                                }));
-
-                                if (message.StartsWith(">Pos:"))
-                                {
-                                    message = message.Replace(">Pos:", "");
-                                    message = message.Replace("|xy", "");
-                                    message = message.Replace("\r", "");
-                                    // Update the event args
-                                    args.Data = message;
-
-                                    // raise the event with the arguments
-                                    MyEvent(this, args);
-                                }                                
+                                    Application.Current.Dispatcher.Invoke(new Action(() =>
+                                    {
+                                        //tbRX.Clear();
+                                        tbRX.AppendText(message);
+                                        tbRX.ScrollToEnd();
+                                    }));
                             }
                         }
                     }
@@ -177,7 +165,7 @@ namespace MecaSim.UserControls
 
         private void btSocketClose_Click(object sender, RoutedEventArgs e)
         {
-            stop();
+            Stop();
         }
 
         private void btTxUpdate_Click(object sender, RoutedEventArgs e)

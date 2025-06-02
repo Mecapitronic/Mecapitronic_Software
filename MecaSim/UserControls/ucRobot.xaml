@@ -3,10 +3,11 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:c="clr-namespace:CalcBinding;assembly=CalcBinding"
              xmlns:local="clr-namespace:MecaSim.UserControls"
              mc:Ignorable="d" 
              d:DesignHeight="100" d:DesignWidth="100"
-             Height="{Binding RadiusPixel, ElementName=myRobot, Converter={StaticResource MultiplyBy2}}" Width="{Binding RadiusPixel, ElementName=myRobot, Converter={StaticResource MultiplyBy2}}"
+             Height="{c:Binding (RadiusPixel)*2, ElementName=myRobot}" Width="{c:Binding (RadiusPixel)*2, ElementName=myRobot}"
              MouseDown="myRobot_MouseDown" MouseUp="myRobot_MouseUp" MouseMove="myRobot_MouseMove" RenderTransformOrigin="0.5,0.5">
     <UserControl.RenderTransform>
         <TransformGroup>
@@ -16,10 +17,16 @@
             <TranslateTransform/>
         </TransformGroup>
     </UserControl.RenderTransform>
-    <Grid Width="auto" Height="auto">
-        <Grid.Background>
-            <ImageBrush Stretch="Uniform" ImageSource="{Binding ImageSource, ElementName=myRobot}"/>
-        </Grid.Background>
+    <Canvas Width="auto" Height="auto">
+        <Canvas.Background>
+            <ImageBrush Stretch="Uniform" ImageSource="{Binding ImageSource, ElementName=myRobot, FallbackValue={StaticResource RobotOmniImg}}"/>
+        </Canvas.Background>
+        <Ellipse x:Name="circle" Opacity="0.7" Stroke="Red" StrokeThickness="2"
+                 Height="{c:Binding (RadiusPixel+MarginPixel)*2, ElementName=myRobot}"
+                 Width="{c:Binding (RadiusPixel+MarginPixel)*2, ElementName=myRobot}"
+                 Canvas.Left="{c:Binding -MarginPixel, ElementName=myRobot}"
+                 Canvas.Top="{c:Binding -MarginPixel, ElementName=myRobot}">
+        </Ellipse>
         <local:ucRadarItem Distance="{Binding Sensors[0].Radius, ElementName=myRobot}" Angle="{Binding Sensors[0].AngleDeg, ElementName=myRobot}" Color="Red" Visibility="{Binding IsSensorsVisible, ElementName=myRobot}"/>
         <local:ucRadarItem Distance="{Binding Sensors[1].Radius, ElementName=myRobot}" Angle="{Binding Sensors[1].AngleDeg, ElementName=myRobot}" Color="Green" Visibility="{Binding IsSensorsVisible, ElementName=myRobot}"/>
         <local:ucRadarItem Distance="{Binding Sensors[2].Radius, ElementName=myRobot}" Angle="{Binding Sensors[2].AngleDeg, ElementName=myRobot}" Color="Yellow" Visibility="{Binding IsSensorsVisible, ElementName=myRobot}"/>
@@ -30,5 +37,5 @@
         <local:ucRadarItem Distance="{Binding Sensors[7].Radius, ElementName=myRobot}" Angle="{Binding Sensors[7].AngleDeg, ElementName=myRobot}" Color="Blue" Visibility="{Binding IsSensorsVisible, ElementName=myRobot}"/>
         <local:ucRadarItem Distance="{Binding Sensors[8].Radius, ElementName=myRobot}" Angle="{Binding Sensors[8].AngleDeg, ElementName=myRobot}" Color="Blue" Visibility="{Binding IsSensorsVisible, ElementName=myRobot}"/>
         <local:ucRadarItem Distance="{Binding Sensors[9].Radius, ElementName=myRobot}" Angle="{Binding Sensors[9].AngleDeg, ElementName=myRobot}" Color="Blue" Visibility="{Binding IsSensorsVisible, ElementName=myRobot}"/>
-    </Grid>
+    </Canvas>
 </UserControl>

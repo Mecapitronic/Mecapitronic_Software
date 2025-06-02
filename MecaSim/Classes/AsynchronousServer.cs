@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Diagnostics;
 using ScottPlot.Renderable;
+using System.Windows;
 
 namespace MecaSim.Classes
 {
@@ -62,6 +63,7 @@ namespace MecaSim.Classes
             }
             catch (Exception ex)
             {
+                server.Stop();
                 Debug.WriteLine(ex.ToString());
             }
         }

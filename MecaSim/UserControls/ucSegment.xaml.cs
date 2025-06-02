@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -12,7 +12,7 @@ namespace MecaSim.UserControls
     public partial class ucSegment : UserControl, INotifyPropertyChanged
     {
         public static int IDhover = -1;
-        
+
         #region INotifyPropertyChanged members
         public event PropertyChangedEventHandler PropertyChanged;
         private void OnPropertyChanged(string propertyName)
@@ -26,24 +26,9 @@ namespace MecaSim.UserControls
         {
             InitializeComponent();
             DataContext = this;
+            //Canvas.SetLeft(this, 0);
+            //Canvas.SetTop(this, 0);
         }
-
-        //Déclaration variables pour databinding
-        public int MapPixelHeight
-        {
-            get { return (int)GetValue(MapPixelHeightProperty); }
-            set { SetValue(MapPixelHeightProperty, value); Height = value; }
-        }
-        public static readonly DependencyProperty MapPixelHeightProperty =
-            DependencyProperty.Register("MapPixelHeight", typeof(int), typeof(ucSegment));
-
-        public int MapPixelWidth
-        {
-            get { return (int)GetValue(MapPixelWidthProperty); }
-            set { SetValue(MapPixelWidthProperty, value); Width = value; }
-        }
-        public static readonly DependencyProperty MapPixelWidthProperty =
-            DependencyProperty.Register("MapPixelWidth", typeof(int), typeof(ucSegment));
 
         private int id = 0;
         public int ID
@@ -51,17 +36,15 @@ namespace MecaSim.UserControls
             get { return id; }
             set { id = value; OnPropertyChanged("ID"); }
         }
-        private static int idHover = -1;
-        public static int IDHover
-        {
-            get { return idHover; }
-        }
+
         private Brush color = Brushes.Red;
         public Brush Color
         {
             get { return color; }
             set { color = value; OnPropertyChanged("Color"); }
         }
+
+        #region MapCoordinates
         private double _x1 = 0;
         public double X1pixel
         {
@@ -69,17 +52,20 @@ namespace MecaSim.UserControls
             set
             {
                 _x1 = value;
-                segment.X1 = value;
+                segment.X1 = _x1;
                 OnPropertyChanged("X1pixel");
                 OnPropertyChanged("X1mm");
             }
         }
         public double X1mm
         {
-            get { return (X1pixel) * 2000 / MapPixelHeight; }
+            get
+            {
+                return (X1pixel ) * GlobalFunctions.PixelToMM();
+            }
             set
             {
-                X1pixel = value * MapPixelHeight / 2000;
+                X1pixel = value * GlobalFunctions.MMToPixel();
                 OnPropertyChanged("X1mm");
             }
         }
@@ -90,17 +76,20 @@ namespace MecaSim.UserControls
             set
             {
                 _y1 = value;
-                segment.Y1 = value;
+                segment.Y1 = _y1;
                 OnPropertyChanged("Y1pixel");
                 OnPropertyChanged("Y1mm");
             }
         }
         public double Y1mm
         {
-            get { return (MapPixelHeight - Y1pixel) * 2000 / MapPixelHeight; }
+            get
+            {
+                return (((Canvas)this.Parent).Height - Y1pixel) * GlobalFunctions.PixelToMM();
+            }
             set
             {
-                Y1pixel = MapPixelHeight - value * MapPixelHeight / 2000;
+                Y1pixel = ((Canvas)this.Parent).Height - value * GlobalFunctions.MMToPixel();
                 OnPropertyChanged("Y1mm");
             }
         }
@@ -111,17 +100,20 @@ namespace MecaSim.UserControls
             set
             {
                 _x2 = value;
-                segment.X2 = value;
+                segment.X2 = _x2;
                 OnPropertyChanged("X2pixel");
                 OnPropertyChanged("X2mm");
             }
         }
         public double X2mm
         {
-            get { return (X2pixel) * 2000 / MapPixelHeight; }
+            get
+            {
+                return (X2pixel + (int)this.Width / 2) * GlobalFunctions.PixelToMM();
+            }
             set
             {
-                X2pixel = value * MapPixelHeight / 2000;
+                X2pixel = value * GlobalFunctions.MMToPixel();
                 OnPropertyChanged("X2mm");
             }
         }
@@ -132,27 +124,30 @@ namespace MecaSim.UserControls
             set
             {
                 _y2 = value;
-                segment.Y2 = value;
+                segment.Y2 = _y2;
                 OnPropertyChanged("Y2pixel");
                 OnPropertyChanged("Y2mm");
             }
         }
         public double Y2mm
         {
-            get { return (MapPixelHeight - Y2pixel) * 2000 / MapPixelHeight; }
+            get
+            {
+                return (((Canvas)this.Parent).Height - Y2pixel) * GlobalFunctions.PixelToMM();
+            }
             set
             {
-                Y2pixel = MapPixelHeight - value * MapPixelHeight / 2000;
+                Y2pixel = ((Canvas)this.Parent).Height - value * GlobalFunctions.MMToPixel();
                 OnPropertyChanged("Y2mm");
             }
         }
-#endregion
+        #endregion
 
         private void mySegment_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             if (ucSegment.IDhover == id)
                 ucSegment.IDhover = -1;
-else
+            else
                 ucSegment.IDhover = id;
         }
     }

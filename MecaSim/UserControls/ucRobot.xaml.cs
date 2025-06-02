@@ -42,11 +42,14 @@ namespace MecaSim.UserControls
             get { return _x; }
             set
             {
-                _x = value;
-                Canvas.SetLeft(this, Xpixel);
-                OnPropertyChanged("Xpixel");
-                OnPropertyChanged("Xmm");
-                if (MoveEvent != null) MoveEvent(this, null);
+                if (_x != value)
+                {
+                    _x = value;
+                    Canvas.SetLeft(this, Xpixel);
+                    OnPropertyChanged("Xpixel");
+                    OnPropertyChanged("Xmm");
+                    if (MoveEvent != null) MoveEvent(this, null);
+                }
             }
         }
         public double Xmm
@@ -69,11 +72,14 @@ namespace MecaSim.UserControls
             get { return _y; }
             set
             {
-                _y = value;
-                Canvas.SetTop(this, Ypixel);
-                OnPropertyChanged("Ypixel");
-                OnPropertyChanged("Ymm");
-                if (MoveEvent != null) MoveEvent(this, null);
+                if (_y != value)
+                {
+                    _y = value;
+                    Canvas.SetTop(this, Ypixel);
+                    OnPropertyChanged("Ypixel");
+                    OnPropertyChanged("Ymm");
+                    if (MoveEvent != null) MoveEvent(this, null);
+                }
             }
         }
         public double Ymm
@@ -97,9 +103,12 @@ namespace MecaSim.UserControls
                 double angle = value;
                 while (angle > 180) angle -= 360;
                 while (angle < -180) angle += 360;
-                rot.Angle = -angle;
-                OnPropertyChanged("Angle");
-                if (MoveEvent != null) MoveEvent(this, null);
+                if (rot.Angle != -angle)
+                {
+                    rot.Angle = -angle;
+                    OnPropertyChanged("Angle");
+                    if (MoveEvent != null) MoveEvent(this, null);
+                }
             }
         }
 
@@ -109,10 +118,13 @@ namespace MecaSim.UserControls
             get { return _radius; }
             set
             {
-                _radius = value;
-                OnPropertyChanged("RadiusPixel");
-                OnPropertyChanged("Radiusmm");
-                if (MoveEvent != null) MoveEvent(this, null);
+                if (_radius != value)
+                {
+                    _radius = value;
+                    OnPropertyChanged("RadiusPixel");
+                    OnPropertyChanged("Radiusmm");
+                    if (MoveEvent != null) MoveEvent(this, null);
+                }
             }
         }
         public double Radiusmm
@@ -126,6 +138,34 @@ namespace MecaSim.UserControls
             {
                 RadiusPixel = value * GlobalFunctions.MMToPixel();
                 OnPropertyChanged("Radiusmm");
+            }
+        }
+        private double _margin = 0;
+        public double MarginPixel
+        {
+            get { return _margin; }
+            set
+            {
+                if (_margin != value)
+                {
+                    _margin = value;
+                    OnPropertyChanged("MarginPixel");
+                    OnPropertyChanged("Marginmm");
+                    if (MoveEvent != null) MoveEvent(this, null);
+                }
+            }
+        }
+        public double Marginmm
+        {
+            get
+            {
+                return MarginPixel * GlobalFunctions.PixelToMM();
+
+            }
+            set
+            {
+                MarginPixel = value * GlobalFunctions.MMToPixel();
+                OnPropertyChanged("Marginmm");
             }
         }
 
@@ -171,6 +211,14 @@ namespace MecaSim.UserControls
         {
             Sensors[index].Radius = radius;
             OnPropertyChanged("Sensors");
+        }
+        public void SetSensorsAngle(float angle, double radius)
+        {
+            if (angle < 90 || angle > 90)
+                return;
+
+            int index = (int)(angle + 90)/20;
+            SetSensors(index, radius);
         }
         #endregion
 

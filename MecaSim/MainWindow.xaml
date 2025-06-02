@@ -9,7 +9,7 @@
         xmlns:my="clr-namespace:MecaSim.UserControls"             
         mc:Ignorable="d"
         Title="Mecapitronic Simulation Software" 
-        Closing="Window_Closing" WindowStartupLocation="CenterScreen" Icon="{DynamicResource Icone}" SizeToContent="WidthAndHeight" Loaded="MyWindow_Loaded">
+        Closing="Window_Closing" WindowStartupLocation="CenterScreen" Icon="{DynamicResource Icone}" SizeToContent="WidthAndHeight" Loaded="MyWindow_Loaded" FontFamily="Consolas">
     <DockPanel >
         <ToolBarTray DockPanel.Dock="Top">
             <ToolBar x:Name="ToolBarPanelVisibility">
@@ -31,7 +31,7 @@
                         <Label Content="Map"/>
                     </StackPanel>
                 </ToggleButton>
-                <ToggleButton x:Name="TogglePAMI" IsChecked="True">
+                <ToggleButton x:Name="TogglePAMI" IsChecked="False">
                     <StackPanel Orientation="Horizontal" >
                         <Image Source="{StaticResource PAMI}" Height="20" />
                         <Label Content="PAMI"/>
@@ -83,19 +83,19 @@
                 </Button>
             </ToolBar>
         </ToolBarTray>
-        <Grid DockPanel.Dock="Bottom">
+        <Grid DockPanel.Dock="Bottom" Visibility="Collapsed">
             <Label x:Name="textLogStart" Content="Start" VerticalAlignment="Center" HorizontalAlignment="Left"/>
             <Label x:Name="textLog" Content="Log" VerticalAlignment="Center" HorizontalAlignment="Center"/>
             <Label x:Name="textLogStop" Content="Stop" VerticalAlignment="Center" HorizontalAlignment="Right"/>
         </Grid>
         <Slider x:Name="sliderLog" DockPanel.Dock="Bottom" Minimum="0" Maximum="500" Interval="1" ValueChanged="sliderLog_ValueChanged"
-                        IsEnabled="False" AutoToolTipPlacement="TopLeft" AutoToolTipPrecision="0"/>
+                        IsEnabled="False" AutoToolTipPlacement="TopLeft" AutoToolTipPrecision="0" Visibility="Collapsed"/>
 
         <StackPanel Orientation="Vertical" VerticalAlignment="Top" DockPanel.Dock="Left" Visibility="{c:Binding IsChecked, ElementName=ToggleSerialCom}">
-            <my:ucSerialCom x:Name="SerialComRobot" Title="Robot" MyEvent="SerialComRobot_MyEvent" BaudRate="230400" />
-            <my:ucSocketCom x:Name="SocketComEsp32Lidar" Title="Esp32Lidar" MyEvent="SocketComEsp32Lidar_MyEvent"/>
+            <my:ucSerialCom x:Name="SerialComRobot" Title="Robot" MyEvent="SerialComRobot_MyEvent" BaudRate="230400" Visibility="Collapsed"/>
+            <my:ucSocketComH x:Name="SocketComEsp32Lidar" Title="Esp32Lidar" MyEvent="SocketComEsp32Lidar_MyEvent"/>
             <!--my:ucSerialCom x:Name="SerialComEsp32Lidar" Title="Esp32Lidar" MyEvent="SerialComEsp32Lidar_MyEvent" BaudRate="921600" /-->
-            <TextBox x:Name="tbCMD" MinLines="3" IsEnabled="True" Width="200" IsReadOnly="True" FontFamily="Consolas"
+            <TextBox x:Name="tbCMD" MinLines="3" IsEnabled="True" Width="200" IsReadOnly="True" FontFamily="Consolas" Visibility="Collapsed"
                  Text="Esp32 UART Command List
                  &#x0a;[cmd]:[datas];\n
                  &#x0a;RobotXYA:1000;1500;00000
@@ -110,177 +110,202 @@
                 &#x0a;| RobotXYA    | int;int;int  
                 &#x0a;| ----------- | :----------:
                 "/>
+            <ToggleButton x:Name="SensorsForcing" Content="Force Sensors" IsChecked="False"
+              Checked="SensorsForcing_Checked" Unchecked="SensorsForcing_Unchecked"
+              Style="{StaticResource ToggleButtonStyle}" Visibility="Visible"/>
+            <Expander x:Name="Expander_Sensors_Forcing" Header="Sensors Forcing" IsExpanded="True" Visibility="Visible">
+                <StackPanel x:Name="spSensorsForcing" IsEnabled="False">
+
+                    <my:ucParam Valeur="{Binding Sensors[0].Radius, ElementName=Robot}"
+                            TxtApres="mm" TxtAvant="{Binding Sensors[0].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
+                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
+                        Value="{Binding Sensors[0].Radius, ElementName=Robot}"/>
+
+                    <my:ucParam Valeur="{Binding Sensors[1].Radius, ElementName=Robot}"
+                            TxtApres="mm" TxtAvant="{Binding Sensors[1].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
+                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
+                        Value="{Binding Sensors[1].Radius, ElementName=Robot}"/>
+
+                    <my:ucParam Valeur="{Binding Sensors[2].Radius, ElementName=Robot}"
+                            TxtApres="mm" TxtAvant="{Binding Sensors[2].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
+                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
+                        Value="{Binding Sensors[2].Radius, ElementName=Robot}"/>
+
+                    <my:ucParam Valeur="{Binding Sensors[3].Radius, ElementName=Robot}"
+                            TxtApres="mm" TxtAvant="{Binding Sensors[3].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
+                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
+                        Value="{Binding Sensors[3].Radius, ElementName=Robot}"/>
+
+                    <my:ucParam Valeur="{Binding Sensors[4].Radius, ElementName=Robot}"
+                            TxtApres="mm" TxtAvant="{Binding Sensors[4].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
+                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
+                        Value="{Binding Sensors[4].Radius, ElementName=Robot}"/>
+
+                    <my:ucParam Valeur="{Binding Sensors[5].Radius, ElementName=Robot}"
+                            TxtApres="mm" TxtAvant="{Binding Sensors[5].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
+                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
+                        Value="{Binding Sensors[5].Radius, ElementName=Robot}"/>
+
+                    <my:ucParam Valeur="{Binding Sensors[6].Radius, ElementName=Robot}"
+                            TxtApres="mm" TxtAvant="{Binding Sensors[6].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
+                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
+                        Value="{Binding Sensors[6].Radius, ElementName=Robot}"/>
+
+                    <my:ucParam Valeur="{Binding Sensors[7].Radius, ElementName=Robot}"
+                            TxtApres="mm" TxtAvant="{Binding Sensors[7].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
+                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
+                        Value="{Binding Sensors[7].Radius, ElementName=Robot}"/>
+
+                    <my:ucParam Valeur="{Binding Sensors[8].Radius, ElementName=Robot}"
+                            TxtApres="mm" TxtAvant="{Binding Sensors[8].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
+                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
+                        Value="{Binding Sensors[8].Radius, ElementName=Robot}"/>
+
+                    <my:ucParam Valeur="{Binding Sensors[9].Radius, ElementName=Robot}"
+                            TxtApres="mm" TxtAvant="{Binding Sensors[9].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
+                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
+                        Value="{Binding Sensors[9].Radius, ElementName=Robot}"/>
+
+                </StackPanel>
+            </Expander>
+
         </StackPanel>
         <StackPanel Orientation="Vertical" DockPanel.Dock="Left" Visibility="{c:Binding IsChecked, ElementName=ToggleRobotsCoord}">
             <StackPanel Orientation="Horizontal" Margin="0">
                 <StackPanel Orientation="Vertical" Margin="0">
-                    <my:ucParam x:Name="X_Robot" Valeur="{Binding Xmm, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Robot 1" TxtAvantTop="False"/>
-                    <my:ucParam x:Name="Y_Robot" Valeur="{Binding Ymm, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot 1" TxtAvantTop="False"/>
-                    <my:ucParam x:Name="A_Robot" Valeur="{Binding Angle, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  TxtApres="deg" TxtAvant="Angle 1" TxtAvantTop="False"/>
+                    <my:ucParam x:Name="X_Robot" Valeur="{Binding Xmm, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X  " TxtAvantTop="False"/>
+                    <my:ucParam x:Name="Y_Robot" Valeur="{Binding Ymm, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y  " TxtAvantTop="False"/>
+                    <my:ucParam x:Name="A_Robot" Valeur="{Binding Angle, ElementName=Robot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  TxtApres="deg" TxtAvant="Rot" TxtAvantTop="False"/>
                 </StackPanel>
                 <Rectangle Fill="LightGray" Width="1" Margin="3"/>
-                <TextBox x:Name="textBox_Mouse" Text="Map Mouse&#x0a;X:&#x0a;Y:" MinLines="3" MaxLines="3"/>
-            </StackPanel>
-            <Separator Margin="10"/>
-<Expander x:Name="Expander_Fake_Robot" Header="Fake Robot" IsExpanded="True">
-            <StackPanel Orientation="Horizontal" Margin="0">
-                <StackPanel Orientation="Vertical" Margin="0">
-                    <ToggleButton x:Name="Fake_Robot_2" Content="Fake R2" IsChecked="False"
-                          Style="{StaticResource ToggleButtonStyle}"/>
-                    <my:ucParam x:Name="X_Robot_2" Valeur="{Binding Xmm, ElementName=Robot_2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Robot 2" TxtAvantTop="False"/>
-                    <my:ucParam x:Name="Y_Robot_2" Valeur="{Binding Ymm, ElementName=Robot_2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot 2" TxtAvantTop="False"/>
-                </StackPanel>
-<Rectangle Fill="LightGray" Width="1" Margin="3"/>
-                <StackPanel Orientation="Vertical" Margin="0">
-                    <ToggleButton x:Name="Fake_Robot_3" Content="Fake R3" IsChecked="False"
-                          Style="{StaticResource ToggleButtonStyle}"/>
-                    <my:ucParam x:Name="X_Robot_3" Valeur="{Binding Xmm, ElementName=Robot_3, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Robot 3" TxtAvantTop="False"/>
-                    <my:ucParam x:Name="Y_Robot_3" Valeur="{Binding Ymm, ElementName=Robot_3, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Robot 3" TxtAvantTop="False"/>
+
+                <Expander x:Name="Expander_RobotGoTo" Header="Go To" IsExpanded="False" ExpandDirection="Right" Expanded="Expander_RobotGoTo_Expanded" Collapsed="Expander_RobotGoTo_Collapsed">
+                </Expander>
+                <StackPanel x:Name="spRobotGoTo" Orientation="Vertical" Margin="0" Visibility="Visible">
+                    <my:ucParam x:Name="X_RobotGoTo" Valeur="{Binding Xmm, ElementName=RobotGoTo, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X  " TxtAvantTop="False"/>
+                    <my:ucParam x:Name="Y_RobotGoTo" Valeur="{Binding Ymm, ElementName=RobotGoTo, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y  " TxtAvantTop="False"/>
+                    <my:ucParam x:Name="A_RobotGoTo" Valeur="{Binding Angle, ElementName=RobotGoTo, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  TxtApres="deg" TxtAvant="Rot" TxtAvantTop="False"/>
+                    <Button x:Name="btRobotGoTo" Content="Go To" Width="auto" Click="btRobotGoTo_Click"/>
                 </StackPanel>
             </StackPanel>
-</Expander>
-            <Separator Margin="10"/>
-<Expander x:Name="Expander_PAMI" Header="PAMI" IsExpanded="True">
+            <TextBox x:Name="textBox_Mouse" Text="Map Mouse : X=    0  Y=    0" Height="auto"/>
+            <Expander x:Name="Expander_Fake_Robot" Header="Fake Robot" IsExpanded="True">
+                <StackPanel Orientation="Horizontal" Margin="0">
+                    <StackPanel Orientation="Vertical" Margin="0">
+                        <ToggleButton x:Name="Fake_Robot_2" Content="Fake R2" IsChecked="False"
+                              Style="{StaticResource ToggleButtonStyle}" Checked="Fake_Robot_Checked" Unchecked="Fake_Robot_Unchecked"/>
+                        <my:ucParam x:Name="X_Robot_2" Valeur="{Binding Xmm, ElementName=Robot_2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X 2" TxtAvantTop="False"/>
+                        <my:ucParam x:Name="Y_Robot_2" Valeur="{Binding Ymm, ElementName=Robot_2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y 2" TxtAvantTop="False"/>
+                    </StackPanel>
+                    <Rectangle Fill="LightGray" Width="1" Margin="3"/>
+                    <StackPanel Orientation="Vertical" Margin="0">
+                        <ToggleButton x:Name="Fake_Robot_3" Content="Fake R3" IsChecked="False"
+                              Style="{StaticResource ToggleButtonStyle}" Checked="Fake_Robot_Checked" Unchecked="Fake_Robot_Unchecked"/>
+                        <my:ucParam x:Name="X_Robot_3" Valeur="{Binding Xmm, ElementName=Robot_3, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X 3" TxtAvantTop="False"/>
+                        <my:ucParam x:Name="Y_Robot_3" Valeur="{Binding Ymm, ElementName=Robot_3, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y 3" TxtAvantTop="False"/>
+                    </StackPanel>
+                </StackPanel>
+            </Expander>
+            <Expander x:Name="Expander_PAMI" Header="PAMI" IsExpanded="True">
             <StackPanel>
-            <StackPanel Orientation="Horizontal" Margin="0">
-                <StackPanel Orientation="Vertical" Margin="0">
-                    <ToggleButton x:Name="Pami_1_Toggle" Content="PAMI 1" IsChecked="True"
-                          Style="{StaticResource ToggleButtonStyle}"/>
-                    <my:ucParam x:Name="X_Pami_1" Valeur="{Binding Xmm, ElementName=Pami_1, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Pami 1" TxtAvantTop="False"/>
-                    <my:ucParam x:Name="Y_Pami_1" Valeur="{Binding Ymm, ElementName=Pami_1, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Pami 1" TxtAvantTop="False"/>
+                <StackPanel Orientation="Horizontal" Margin="0">
+                    <StackPanel Orientation="Vertical" Margin="0">
+                        <ToggleButton x:Name="Pami_1_Toggle" Content="PAMI 1" IsChecked="True"
+                              Style="{StaticResource ToggleButtonStyle}"/>
+                        <my:ucParam x:Name="X_Pami_1" Valeur="{Binding Xmm, ElementName=Pami_1, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Pami 1" TxtAvantTop="False"/>
+                        <my:ucParam x:Name="Y_Pami_1" Valeur="{Binding Ymm, ElementName=Pami_1, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Pami 1" TxtAvantTop="False"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Vertical" Margin="0">
+                        <ToggleButton x:Name="Pami_2_Toggle" Content="PAMI 2" IsChecked="True"
+                              Style="{StaticResource ToggleButtonStyle}"/>
+                        <my:ucParam x:Name="X_Pami_2" Valeur="{Binding Xmm, ElementName=Pami_2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Pami 2" TxtAvantTop="False"/>
+                        <my:ucParam x:Name="Y_Pami_2" Valeur="{Binding Ymm, ElementName=Pami_2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Pami 2" TxtAvantTop="False"/>
+                    </StackPanel>
                 </StackPanel>
-                <StackPanel Orientation="Vertical" Margin="0">
-                    <ToggleButton x:Name="Pami_2_Toggle" Content="PAMI 2" IsChecked="True"
-                          Style="{StaticResource ToggleButtonStyle}"/>
-                    <my:ucParam x:Name="X_Pami_2" Valeur="{Binding Xmm, ElementName=Pami_2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Pami 2" TxtAvantTop="False"/>
-                    <my:ucParam x:Name="Y_Pami_2" Valeur="{Binding Ymm, ElementName=Pami_2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Pami 2" TxtAvantTop="False"/>
+                <StackPanel Orientation="Horizontal" Margin="0">
+                    <StackPanel Orientation="Vertical" Margin="0">
+                        <ToggleButton x:Name="Pami_3_Toggle" Content="PAMI 3" IsChecked="True"
+                              Style="{StaticResource ToggleButtonStyle}"/>
+                        <my:ucParam x:Name="X_Pami_3" Valeur="{Binding Xmm, ElementName=Pami_3, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Pami 3" TxtAvantTop="False"/>
+                        <my:ucParam x:Name="Y_Pami_3" Valeur="{Binding Ymm, ElementName=Pami_3, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Pami 3" TxtAvantTop="False"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Vertical" Margin="0">
+                        <ToggleButton x:Name="Pami_4_Toggle" Content="PAMI 4" IsChecked="True"
+                              Style="{StaticResource ToggleButtonStyle}"/>
+                        <my:ucParam x:Name="X_Pami_4" Valeur="{Binding Xmm, ElementName=Pami_4, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Pami 4" TxtAvantTop="False"/>
+                        <my:ucParam x:Name="Y_Pami_4" Valeur="{Binding Ymm, ElementName=Pami_4, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Pami 4" TxtAvantTop="False"/>
+                    </StackPanel>
                 </StackPanel>
             </StackPanel>
-            <StackPanel Orientation="Horizontal" Margin="0">
-                <StackPanel Orientation="Vertical" Margin="0">
-                    <ToggleButton x:Name="Pami_3_Toggle" Content="PAMI 3" IsChecked="True"
-                          Style="{StaticResource ToggleButtonStyle}"/>
-                    <my:ucParam x:Name="X_Pami_3" Valeur="{Binding Xmm, ElementName=Pami_3, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Pami 3" TxtAvantTop="False"/>
-                    <my:ucParam x:Name="Y_Pami_3" Valeur="{Binding Ymm, ElementName=Pami_3, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Pami 3" TxtAvantTop="False"/>
-                </StackPanel>
-                <StackPanel Orientation="Vertical" Margin="0">
-                    <ToggleButton x:Name="Pami_4_Toggle" Content="PAMI 4" IsChecked="True"
-                          Style="{StaticResource ToggleButtonStyle}"/>
-                    <my:ucParam x:Name="X_Pami_4" Valeur="{Binding Xmm, ElementName=Pami_4, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="X Pami 4" TxtAvantTop="False"/>
-                    <my:ucParam x:Name="Y_Pami_4" Valeur="{Binding Ymm, ElementName=Pami_4, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TxtApres="mm" TxtAvant="Y Pami 4" TxtAvantTop="False"/>
-                </StackPanel>
-            </StackPanel>
-</StackPanel>
             </Expander>
             <Separator Margin="10"/>
-            <ToggleButton x:Name="SensorsForcing" Content="Force Sensors" IsChecked="False"
-                          Checked="SensorsForcing_Checked" Unchecked="SensorsForcing_Unchecked"
-                          Style="{StaticResource ToggleButtonStyle}"/>
-            <Expander Header="Sensors Forcing" IsExpanded="False">
-                <StackPanel x:Name="spSensorsForcing" IsEnabled="False">
-
-                    <my:ucParam Valeur="{Binding Sensors[0].Radius, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="{Binding Sensors[0].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
-                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
-                                    Value="{Binding Sensors[0].Radius, ElementName=Robot}"/>
-
-                    <my:ucParam Valeur="{Binding Sensors[1].Radius, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="{Binding Sensors[1].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
-                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
-                                    Value="{Binding Sensors[1].Radius, ElementName=Robot}"/>
-
-                    <my:ucParam Valeur="{Binding Sensors[2].Radius, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="{Binding Sensors[2].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
-                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
-                                    Value="{Binding Sensors[2].Radius, ElementName=Robot}"/>
-
-                    <my:ucParam Valeur="{Binding Sensors[3].Radius, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="{Binding Sensors[3].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
-                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
-                                    Value="{Binding Sensors[3].Radius, ElementName=Robot}"/>
-
-                    <my:ucParam Valeur="{Binding Sensors[4].Radius, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="{Binding Sensors[4].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
-                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
-                                    Value="{Binding Sensors[4].Radius, ElementName=Robot}"/>
-
-                    <my:ucParam Valeur="{Binding Sensors[5].Radius, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="{Binding Sensors[5].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
-                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
-                                    Value="{Binding Sensors[5].Radius, ElementName=Robot}"/>
-
-                    <my:ucParam Valeur="{Binding Sensors[6].Radius, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="{Binding Sensors[6].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
-                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
-                                    Value="{Binding Sensors[6].Radius, ElementName=Robot}"/>
-
-                    <my:ucParam Valeur="{Binding Sensors[7].Radius, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="{Binding Sensors[7].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
-                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
-                                    Value="{Binding Sensors[7].Radius, ElementName=Robot}"/>
-
-                    <my:ucParam Valeur="{Binding Sensors[8].Radius, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="{Binding Sensors[8].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
-                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
-                                    Value="{Binding Sensors[8].Radius, ElementName=Robot}"/>
-
-                    <my:ucParam Valeur="{Binding Sensors[9].Radius, ElementName=Robot}"
-                                        TxtApres="mm" TxtAvant="{Binding Sensors[9].AngleDeg, ElementName=Robot}" TxtAvantTop="False"/>
-                    <Slider Width="120" Minimum="0" Maximum="2500" Interval="1"
-                                    Value="{Binding Sensors[9].Radius, ElementName=Robot}"/>
-
-                </StackPanel>
-            </Expander>
             <ToggleButton x:Name="VisiGraph" Content="VisiGraph" IsChecked="False"
                                 Checked="VisiGraph_Checked" Unchecked="VisiGraph_Unchecked"
                                 Style="{StaticResource ToggleButtonStyle}"/>
             <Label x:Name="lblVertex" Content="Label Vertex clicked"/>
-        </StackPanel>
 
-        <ScrollViewer x:Name="MainScrollViewer" Visibility="{c:Binding IsChecked, ElementName=ToggleMap}"
+            <ToggleButton x:Name="Esp32OmniSimulator" Content="Omni Wokwi Simulator" IsChecked="False"
+                          Checked="Esp32OmniSimulator_Checked" Unchecked="Esp32OmniSimulator_Unchecked"
+                          Style="{StaticResource ToggleButtonStyle}"/>
+            <my:ucSocketComH x:Name="SocketComEsp32Omni" Title="Omni" MyEvent="SocketComEsp32Omni_MyEvent"/>
+        </StackPanel>
+        <StackPanel Orientation="Vertical" DockPanel.Dock="Left" Visibility="{c:Binding IsChecked, ElementName=ToggleMap}">
+            <ScrollViewer x:Name="MainScrollViewer"
                       DockPanel.Dock="Left"
                       VerticalAlignment="Top"
                       CanContentScroll="False"
                       Width="{c:Binding Width+20, ElementName=Map}" Height="{c:Binding Height+20, ElementName=Map}"
                       VerticalScrollBarVisibility="Visible"
                       HorizontalScrollBarVisibility="Visible">
-            <Canvas x:Name="Map" Width="{Binding MapWidth, Mode=OneWay, Source={StaticResource MapSize}}" Height="{Binding MapHeight, Mode=OneWay, Source={StaticResource MapSize}}" MouseMove="Map_MouseMove" Margin="0" VerticalAlignment="Top" HorizontalAlignment="Left"                                
+                <Canvas x:Name="Map" Width="{Binding MapWidth, Source={StaticResource MapSize}}" Height="{Binding MapHeight, Source={StaticResource MapSize}}"
+                        Margin="0" VerticalAlignment="Top" HorizontalAlignment="Left"
+                        MouseMove="Map_MouseMove"
+                        MouseLeftButtonDown="Map_MouseLeftButtonDown"
+                        MouseRightButtonDown="Map_MouseRightButtonDown"
                           classes:ZoomBehavior.IsEnabled="True"
                           classes:ZoomBehavior.ZoomFactor="0.3"
                           classes:ZoomBehavior.ScrollViewer="{Binding ElementName=MainScrollViewer}">
                     <Canvas.Background>
                         <!-- StaticResource Map2025 Map2025_2 MapGrid-->
-                        <ImageBrush ImageSource="{StaticResource Map2025_2}" Stretch="Uniform"/>
+                        <ImageBrush ImageSource="{StaticResource Map2025}" Stretch="Uniform"/>
                     </Canvas.Background>
-                    <my:ucRobot x:Name="Robot" Radiusmm="135" IsSensorsVisible="Visible" MoveEvent="Robot_MoveEvent" Xmm="500" Ymm="500" Angle="0" Panel.ZIndex="2" ImageSource="{StaticResource RobotOmniImg}"/>
+                    <Canvas.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem x:Name="MenuItemRobotGoTo" Header="Robot Go To X:0 Y:0" Click="MenuItemRobotGoto_Click"/>
+                        </ContextMenu>
+                    </Canvas.ContextMenu>
+                    <my:ucRobot x:Name="Robot" Radiusmm="135" Marginmm="20" IsSensorsVisible="Visible" MoveEvent="Robot_MoveEvent"
+                                Xmm="500" Ymm="500" Angle="0" Panel.ZIndex="2" ImageSource="{StaticResource RobotOmniImg}"/>
                     <my:ucRobot x:Name="RobotGoTo" Radiusmm="135" IsSensorsVisible="Hidden" Xmm="500" Ymm="500" Angle="0" Panel.ZIndex="2" ImageSource="{StaticResource RobotOmniImg}" Opacity="0.5" Visibility="Hidden"/>
-                    <my:ucMapObject x:Name="Robot_2" HeightMM="200" WidthMM="200" MoveEvent="Robot_2_MoveEvent" Xmm="2685" Ymm="240" Angle="90" Background="Yellow" Opacity="0.7" Panel.ZIndex="2"
+                    <my:ucRobot x:Name="RobotTarget" Radiusmm="135" IsSensorsVisible="Hidden" Xmm="500" Ymm="1000" Angle="0" Panel.ZIndex="2" ImageSource="{StaticResource RobotOmniImg}" Opacity="0.5" Visibility="Visible"/>
+                    <my:ucMapObject x:Name="Robot_2" HeightMM="200" WidthMM="200" MoveEvent="Robot_2_MoveEvent" Xmm="2685" Ymm="240" Angle="90" Background="White" Opacity="0.7" Panel.ZIndex="2"
                                     Visibility="{c:Binding IsChecked, ElementName=Fake_Robot_2}"/>
-                <my:ucMapObject x:Name="Robot_3" HeightMM="200" WidthMM="200" MoveEvent="Robot_3_MoveEvent" Xmm="1500" Ymm="1000" Angle="90" Background="Yellow" Opacity="0.7" Panel.ZIndex="2"
+                    <my:ucMapObject x:Name="Robot_3" HeightMM="200" WidthMM="200" MoveEvent="Robot_3_MoveEvent" Xmm="1500" Ymm="1000" Angle="90" Background="White" Opacity="0.7" Panel.ZIndex="2"
                                     Visibility="{c:Binding IsChecked, ElementName=Fake_Robot_3}"/>
-                <my:ucMapObject x:Name="Pami_1" HeightMM="85" WidthMM="104" Xmm="1100" Ymm="75" Angle="90" Background="Red" Opacity="0.8" Panel.ZIndex="2"
+                    <my:ucMapObject x:Name="Pami_1" HeightMM="105" WidthMM="106" Xmm="53" Ymm="1924" Angle="0" Background="Red" Opacity="0.8" Panel.ZIndex="2"
                                     Visibility="{c:Binding IsChecked, ElementName=Pami_1_Toggle}"/>
-                <my:ucMapObject x:Name="Pami_2" HeightMM="85" WidthMM="104" Xmm="1210" Ymm="75" Angle="90" Background="Blue" Opacity="0.8" Panel.ZIndex="2"
+                    <my:ucMapObject x:Name="Pami_2" HeightMM="105" WidthMM="106" Xmm="53" Ymm="1817" Angle="0" Background="Blue" Opacity="0.8" Panel.ZIndex="2"
                     Visibility="{c:Binding IsChecked, ElementName=Pami_2_Toggle}"/>
-                <my:ucMapObject x:Name="Pami_3" HeightMM="85" WidthMM="104" Xmm="1320" Ymm="75" Angle="90" Background="Yellow" Opacity="0.8" Panel.ZIndex="2"
+                    <my:ucMapObject x:Name="Pami_3" HeightMM="105" WidthMM="106" Xmm="53" Ymm="1710" Angle="0" Background="Yellow" Opacity="0.8" Panel.ZIndex="2"
                     Visibility="{c:Binding IsChecked, ElementName=Pami_3_Toggle}"/>
-                <my:ucMapObject x:Name="Pami_4" HeightMM="85" WidthMM="104" Xmm="1430" Ymm="75" Angle="90" Background="Green" Opacity="0.8" Panel.ZIndex="2"
+                    <my:ucMapObject x:Name="Pami_4" HeightMM="105" WidthMM="106" Xmm="53" Ymm="1603" Angle="0" Background="Green" Opacity="0.8" Panel.ZIndex="2"
                     Visibility="{c:Binding IsChecked, ElementName=Pami_4_Toggle}"/>
-            </Canvas>
-        </ScrollViewer>
-
+                </Canvas>
+            </ScrollViewer>
+        </StackPanel>
+        
         <StackPanel Orientation="Vertical" DockPanel.Dock="Left" Visibility="{c:Binding IsChecked, ElementName=TogglePAMI}">
             <StackPanel Orientation="Horizontal">
                 <Button x:Name="btServer" Click="btServer_Click" Height="40" Width="200" Content="Re-Start Server" IsEnabled="True"/>
                 <Button x:Name="btClient" Click="btClient_Click" Height="40" Width="200" Content="Close and clear all Client" IsEnabled="True"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" >
-                <my:ucSocketCom x:Name="SocketComPAMI_1" Title="PAMI 1" MyEvent="SocketComPAMI_1_MyEvent"/>
-                <my:ucSocketCom x:Name="SocketComPAMI_2" Title="PAMI 2" MyEvent="SocketComPAMI_2_MyEvent"/>
+                <my:ucSocketComH x:Name="SocketComPAMI_1" Title="PAMI 1" MyEvent="SocketComPAMI_1_MyEvent"/>
+                <my:ucSocketComH x:Name="SocketComPAMI_2" Title="PAMI 2" MyEvent="SocketComPAMI_2_MyEvent"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" >
-                <my:ucSocketCom x:Name="SocketComPAMI_3" Title="PAMI 3" MyEvent="SocketComPAMI_3_MyEvent"/>
-                <my:ucSocketCom x:Name="SocketComPAMI_4" Title="PAMI 4" MyEvent="SocketComPAMI_4_MyEvent"/>
+                <my:ucSocketComH x:Name="SocketComPAMI_3" Title="PAMI 3" MyEvent="SocketComPAMI_3_MyEvent"/>
+                <my:ucSocketComH x:Name="SocketComPAMI_4" Title="PAMI 4" MyEvent="SocketComPAMI_4_MyEvent"/>
             </StackPanel>
             <TextBox x:Name="tbCMD_PAMI" MinLines="3" IsEnabled="True" Width="200" IsReadOnly="True" FontFamily="Consolas"
                  Text="Esp32 PAMI Command List

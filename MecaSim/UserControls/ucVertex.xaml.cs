@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
@@ -24,6 +24,7 @@ namespace MecaSim.UserControls
         public static readonly int MAX_VERTEX = 32;
         public static int IDhover = -1;
         private bool[] adjacency;
+        private string adjacencyStr= "";
 
         #region INotifyPropertyChanged members
         public event PropertyChangedEventHandler PropertyChanged;
@@ -41,15 +42,6 @@ namespace MecaSim.UserControls
             adjacency = new bool[MAX_VERTEX];
         }
 
-        //Déclaration variables pour databinding
-        public int MapPixelHeight
-        {
-            get { return (int)GetValue(MapPixelHeightProperty); }
-            set { SetValue(MapPixelHeightProperty, value); }
-        }
-        public static readonly DependencyProperty MapPixelHeightProperty =
-            DependencyProperty.Register("MapPixelHeight", typeof(int), typeof(ucVertex));
-
         private int id = 0;
         public int ID
         {
@@ -57,6 +49,14 @@ namespace MecaSim.UserControls
             set { id = value; text.Text = value.ToString(); OnPropertyChanged("ID"); }
         }
 
+        private int zIndex = 0;
+        public int ZIndex
+        {
+            get { return zIndex; }
+            set { zIndex = value; Canvas.SetZIndex(this, zIndex); OnPropertyChanged("ZIndex"); }
+        }
+
+        #region MapCoordinates
         private double _x = 0;
         public double Xpixel
         {
@@ -71,10 +71,13 @@ namespace MecaSim.UserControls
         }
         public double Xmm
         {
-            get { return (Xpixel + (double)this.Width / 2) * 2000 / MapPixelHeight; }
+            get
+            {
+                return (Xpixel + (int)this.Width / 2) * GlobalFunctions.PixelToMM();
+            }
             set
             {
-                Xpixel = value * MapPixelHeight / 2000 - (double)this.Width / 2;
+                Xpixel = value * GlobalFunctions.MMToPixel() - (int)this.Width / 2;
                 OnPropertyChanged("Xmm");
             }
         }
@@ -93,20 +96,32 @@ namespace MecaSim.UserControls
         }
         public double Ymm
         {
-            get { return (MapPixelHeight - Ypixel - (double)this.Width / 2) * 2000 / MapPixelHeight; }
+            get
+            {
+                return (((Canvas)this.Parent).Height - Ypixel - (int)this.Width / 2) * GlobalFunctions.PixelToMM();
+            }
             set
             {
-                Ypixel = MapPixelHeight - ((value * MapPixelHeight / 2000) + (double)this.Width / 2);
+                Ypixel = ((Canvas)this.Parent).Height - ((value * GlobalFunctions.MMToPixel()) + (int)this.Width / 2);
                 OnPropertyChanged("Ymm");
             }
         }
+        #endregion
 
         private void myVertex_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-if(ucVertex.IDhover == id)
+            if(ucVertex.IDhover == id)
                 ucVertex.IDhover = -1;
             else
-            ucVertex.IDhover = id;
+                ucVertex.IDhover = id;
+        }
+
+        private void myVertex_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (ucVertex.IDhover == 255)
+                ucVertex.IDhover = -1;
+            else
+                ucVertex.IDhover = 255;
         }
 
         public void UpdateAdjacency(ulong adjacency)
@@ -117,6 +132,7 @@ if(ucVertex.IDhover == id)
             }
 
             char[] ch = Convert.ToString((long)adjacency, 2).ToCharArray();
+            adjacencyStr = Convert.ToString((long)adjacency, 2);
 
             for (int i = 0; i < ch.Length; i++)
             {
@@ -127,6 +143,12 @@ if(ucVertex.IDhover == id)
         public bool IsAdjacentTo(int id)
         {
             return adjacency[id];
+        }
+        
+
+        public string GetAdjacency()
+        {
+            return adjacencyStr;
         }
     }
 }

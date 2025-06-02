@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
@@ -38,15 +38,6 @@ namespace MecaSim.UserControls
             myCircle.DataContext = this;
         }
 
-        //Déclaration variables pour databinding
-        public int MapPixelHeight
-        {
-            get { return (int)GetValue(MapPixelHeightProperty); }
-            set { SetValue(MapPixelHeightProperty, value); }
-        }
-        public static readonly DependencyProperty MapPixelHeightProperty =
-            DependencyProperty.Register("MapPixelHeight", typeof(int), typeof(ucCircle));
-
         private int id = 0;
         public int ID
         {
@@ -54,6 +45,7 @@ namespace MecaSim.UserControls
             set { id = value; text.Text = value.ToString(); OnPropertyChanged("ID"); }
         }
 
+        #region MapCoordinates
         private double _x = 0;
         public double Xpixel
         {
@@ -68,10 +60,13 @@ namespace MecaSim.UserControls
         }
         public double Xmm
         {
-            get { return (Xpixel + (double)this.Width / 2) * 2000 / MapPixelHeight; }
+            get
+            {
+                return (Xpixel + (int)this.Width / 2) * GlobalFunctions.PixelToMM();
+            }
             set
             {
-                Xpixel = value * MapPixelHeight / 2000 - (double)this.Width / 2;
+                Xpixel = value * GlobalFunctions.MMToPixel() - (int)this.Width / 2;
                 OnPropertyChanged("Xmm");
             }
         }
@@ -90,20 +85,25 @@ namespace MecaSim.UserControls
         }
         public double Ymm
         {
-            get { return (MapPixelHeight - Ypixel - (double)this.Width / 2) * 2000 / MapPixelHeight; }
+            get
+            {
+                return (((Canvas)this.Parent).Height - Ypixel - (int)this.Width / 2) * GlobalFunctions.PixelToMM();
+            }
             set
             {
-                Ypixel = MapPixelHeight - ((value * MapPixelHeight / 2000) + (double)this.Width / 2);
+                Ypixel = ((Canvas)this.Parent).Height - ((value * GlobalFunctions.MMToPixel()) + (int)this.Width / 2);
                 OnPropertyChanged("Ymm");
             }
         }
+        #endregion
+
         public double Radius
         {
-            get { return Height; }
+            get { return Height * GlobalFunctions.PixelToMM() / 2; }
             set
             {
-                Height = value;
-                Width = value;
+                Height = 2 * value * GlobalFunctions.MMToPixel();
+                Width = 2 * value * GlobalFunctions.MMToPixel();
                 OnPropertyChanged("Radius");
             }
         }
@@ -121,10 +121,10 @@ namespace MecaSim.UserControls
 
         private void myCircle_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-if (ucCircle.IDhover == id)
+            if (ucCircle.IDhover == id)
                 ucCircle.IDhover = -1;
             else
-            ucCircle.IDhover = id;
+                ucCircle.IDhover = id;
         }
     }
 }

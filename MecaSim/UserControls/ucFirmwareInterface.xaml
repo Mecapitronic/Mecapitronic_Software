@@ -34,14 +34,14 @@
         </StackPanel>
         <StackPanel Orientation="Horizontal">
             <Label x:Name="lblCurrentTime" Content="Current Time : 0 ms"/>
-            <Label x:Name="lblCmdUart" Content="Current UART CMD : FREE" Margin="100,0,0,0"/>
+            <Label x:Name="lblCmdUart" Content="Current UART CMD : FREE" Margin="30,0,0,0"/>
         </StackPanel>
         <StackPanel Orientation="Horizontal" Height="30">
             <Label Content="Tx UART-Sim" Width="80"/>
             <Button x:Name="btTxUpdate" Content="TX" Width="40" IsEnabled="False" Click="btTxUpdate_Click"/>
             <Button x:Name="btTxClear" Content="Clear" Width="40" Margin="40,0,0,0" IsEnabled="True" Click="btTxClear_Click"/>
         </StackPanel>
-        <TextBox x:Name="tbTX" HorizontalAlignment="Left" TextWrapping="Wrap" Text="" Width="400" MinHeight="100" AcceptsReturn="True" VerticalScrollBarVisibility="Visible"/>
+        <TextBox x:Name="tbTX" HorizontalAlignment="Left" TextWrapping="Wrap" Text="" Width="350" MinHeight="100" AcceptsReturn="True" VerticalScrollBarVisibility="Visible"/>
 
         <StackPanel Orientation="Horizontal" Height="30">
             <Label Content="Rx UART-Sim" Width="80"/>
@@ -49,9 +49,9 @@
             <Label x:Name="lblRxBytes" Content="0" Width="40" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
             <Button x:Name="btRxClear" Content="Clear" Width="40" Margin="0,0,0,0" IsEnabled="True" Click="btRxClear_Click"/>
         </StackPanel>
-        <TextBox x:Name="tbRX" HorizontalAlignment="Left" TextWrapping="Wrap" Text="" Width="400" MinHeight="100" AcceptsReturn="True" VerticalScrollBarVisibility="Visible"/>
+        <TextBox x:Name="tbRX" HorizontalAlignment="Left" TextWrapping="Wrap" Text="" Width="350" MinHeight="100" AcceptsReturn="True" VerticalScrollBarVisibility="Visible"/>
 
-        <TextBox x:Name="tbCMD" HorizontalAlignment="Left" MinLines="3" IsEnabled="True" Height="auto" Width="400" IsReadOnly="True" FontFamily="Consolas"
+        <TextBox x:Name="tbCMD" HorizontalAlignment="Left" MinLines="3" IsEnabled="True" Height="auto" Width="350" IsReadOnly="True" FontFamily="Consolas"
                  Text="UART Command List
                  &#x0a;&#x0a;First Char :
                  &#x0a; A = Action     { ID }           A5;
@@ -61,10 +61,10 @@
                  &#x0a; T = Translate  { Distance }     T500;
                  &#x0a; R = Rotate     { Angle }        R135;
                  
-                 &#x0a;&#x0a;Every number is 6 bytes max and separated by a semicolon ';'
+                 &#x0a;&#x0a;Every number is 6 bytes max and &#x0a;separated by a semicolon ';'
                  &#x0a;Example : A8;    M123456;123456;     P1000;1500;45;
                  
-                 &#x0a;&#x0a;Last byte is equal to 10 : '\n'"/>
+                 &#x0a;&#x0a;Last byte is equal to 10 (0x0A) : '\n'"/>
 
     </StackPanel>
 </UserControl>
