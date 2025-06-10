@@ -29,6 +29,7 @@
     <None Remove="Ressources\robot_2023.png" />
     <None Remove="Ressources\robot_2024.png" />
     <None Remove="Ressources\robot_2025.png" />
+    <None Remove="Ressources\robot_2025_2.png" />
     <None Remove="Ressources\terrain_2024_180.png" />
   </ItemGroup>
 
@@ -67,6 +68,9 @@
 	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 	  </Resource>
 	  <Resource Include="Ressources\robot_2025.png">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </Resource>
+	  <Resource Include="Ressources\robot_2025_2.png">
 	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 	  </Resource>
 	  <Resource Include="Ressources\serial.png">

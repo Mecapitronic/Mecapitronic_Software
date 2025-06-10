@@ -13,7 +13,7 @@
         <Classes:MapSize x:Key="MapSize" />
 
         <ImageSource x:Key="RobotImg">/Ressources/robot_2024.png</ImageSource>
-        <ImageSource x:Key="RobotOmniImg">/Ressources/robot_2025.png</ImageSource>
+        <ImageSource x:Key="RobotOmniImg">/Ressources/robot_2025_2.png</ImageSource>
         <ImageSource x:Key="MapImg">/Ressources/terrain_2023_couleur_2.png</ImageSource>
         <ImageSource x:Key="Folder">/Ressources/folder.png</ImageSource>
         <ImageSource x:Key="Trashbin">/Ressources/trashbin.png</ImageSource>
