@@ -15,19 +15,19 @@
             <ToolBar x:Name="ToolBarPanelVisibility">
                 <ToggleButton x:Name="ToggleSerialCom" IsChecked="False">
                     <StackPanel Orientation="Horizontal" >
-                        <Image Source="{StaticResource SerialCom}" Height="20" />
-                        <Label Content="Serial"/>
+                        <Image Source="{StaticResource UpDown}" Height="20" />
+                        <Label Content="Com"/>
                     </StackPanel>
                 </ToggleButton>
                 <ToggleButton x:Name="ToggleRobotsCoord" IsChecked="True">
                     <StackPanel Orientation="Horizontal" >
-                        <Image Source="{StaticResource RobotImg}" Height="20" />
+                        <Image Source="{StaticResource RobotOmniImg}" Height="20" />
                         <Label Content="Robot"/>
                     </StackPanel>
                 </ToggleButton>
                 <ToggleButton x:Name="ToggleMap" IsChecked="True">
                     <StackPanel Orientation="Horizontal" >
-                        <Image Source="{StaticResource Map2024}" Height="20" />
+                        <Image Source="{StaticResource Map2025}" Height="20" />
                         <Label Content="Map"/>
                     </StackPanel>
                 </ToggleButton>
@@ -37,7 +37,7 @@
                         <Label Content="PAMI"/>
                     </StackPanel>
                 </ToggleButton>
-                <ToggleButton x:Name="ToggleFirmware" IsChecked="False">
+                <ToggleButton x:Name="ToggleFirmware" IsChecked="False" Visibility="Collapsed">
                     <StackPanel Orientation="Horizontal" >
                         <Image Source="{StaticResource dsPic33F}" Height="20" />
                         <Label Content="dsPIC33FSimulator"/>

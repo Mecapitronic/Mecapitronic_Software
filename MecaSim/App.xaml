@@ -17,8 +17,11 @@
         <ImageSource x:Key="MapImg">/Ressources/terrain_2023_couleur_2.png</ImageSource>
         <ImageSource x:Key="Folder">/Ressources/folder.png</ImageSource>
         <ImageSource x:Key="Trashbin">/Ressources/trashbin.png</ImageSource>
+        <ImageSource x:Key="Reset">/Ressources/reset.png</ImageSource>
+        <ImageSource x:Key="Step">/Ressources/step.png</ImageSource>
         <ImageSource x:Key="Start">/Ressources/start.png</ImageSource>
         <ImageSource x:Key="Stop">/Ressources/stop.png</ImageSource>
+        <ImageSource x:Key="Pause">/Ressources/pause.png</ImageSource>
         <ImageSource x:Key="Record">/Ressources/record.png</ImageSource>
         <ImageSource x:Key="Graph">/Ressources/graph.png</ImageSource>
         <ImageSource x:Key="Icone">/Ressources/MecapiLogo.ico</ImageSource>
@@ -28,6 +31,7 @@
         <ImageSource x:Key="Map2025_2">/Ressources/Terrain2025_2.png</ImageSource>
         <ImageSource x:Key="MapGrid">/Ressources/terrain_grid.png</ImageSource>
         <ImageSource x:Key="SerialCom">/Ressources/serial.png</ImageSource>
+        <ImageSource x:Key="UpDown">/Ressources/updown.png</ImageSource>
         <ImageSource x:Key="dsPic33F">/Ressources/dsPic33F.png</ImageSource>
         <ImageSource x:Key="PAMI">/Ressources/PAMI.png</ImageSource>
 

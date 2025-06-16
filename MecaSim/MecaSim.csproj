@@ -25,12 +25,16 @@
     <None Remove="Ressources\MecapiLogo.ico" />
     <None Remove="Ressources\PAMI.jpg" />
     <None Remove="Ressources\PAMI.png" />
+    <None Remove="Ressources\pause.png" />
+    <None Remove="Ressources\reset.png" />
     <None Remove="Ressources\robot - Copie.png" />
     <None Remove="Ressources\robot_2023.png" />
     <None Remove="Ressources\robot_2024.png" />
     <None Remove="Ressources\robot_2025.png" />
     <None Remove="Ressources\robot_2025_2.png" />
+    <None Remove="Ressources\step.png" />
     <None Remove="Ressources\terrain_2024_180.png" />
+    <None Remove="Ressources\updown.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -58,7 +62,13 @@
 	  <Resource Include="Ressources\PAMI.png">
 	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 	  </Resource>
+	  <Resource Include="Ressources\pause.png">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </Resource>
 	  <Resource Include="Ressources\record.png">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </Resource>
+	  <Resource Include="Ressources\reset.png">
 	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 	  </Resource>
 	  <Resource Include="Ressources\robot - Copie.png">
@@ -77,6 +87,9 @@
 	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 	  </Resource>
 	  <Resource Include="Ressources\start.png">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </Resource>
+	  <Resource Include="Ressources\step.png">
 	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 	  </Resource>
 	  <Resource Include="Ressources\stop.png">
@@ -114,6 +127,9 @@
 	  </Resource>
 	  <Resource Include="Ressources\graph.png">
 		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </Resource>
+	  <Resource Include="Ressources\updown.png">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 	  </Resource>
   </ItemGroup>
 
