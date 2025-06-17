@@ -29,6 +29,12 @@ namespace MecaSim
 
         public MainWindow()
         {
+            if (System.Windows.SystemParameters.WorkArea.Bottom > 1400)
+                GlobalFunctions.ChangeMapSize(1200, 1800);
+            else if (System.Windows.SystemParameters.WorkArea.Bottom > 1000)
+                GlobalFunctions.ChangeMapSize(800, 1200);
+            else if (System.Windows.SystemParameters.WorkArea.Bottom > 800)
+                GlobalFunctions.ChangeMapSize(600, 900);
             InitializeComponent();
             FwInterface.DataContext = this;
             Map.DataContext = this;
