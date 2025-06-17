@@ -276,8 +276,8 @@
                     </Canvas.ContextMenu>
                     <my:ucRobot x:Name="Robot" Radiusmm="135" Marginmm="20" IsSensorsVisible="Visible" MoveEvent="Robot_MoveEvent"
                                 Xmm="500" Ymm="500" Angle="0" Panel.ZIndex="2" ImageSource="{StaticResource RobotOmniImg}"/>
-                    <my:ucRobot x:Name="RobotGoTo" Radiusmm="135" IsSensorsVisible="Hidden" Xmm="500" Ymm="500" Angle="0" Panel.ZIndex="2" ImageSource="{StaticResource RobotOmniImg}" Opacity="0.5" Visibility="Hidden"/>
-                    <my:ucRobot x:Name="RobotTarget" Radiusmm="135" IsSensorsVisible="Hidden" Xmm="500" Ymm="1000" Angle="0" Panel.ZIndex="2" ImageSource="{StaticResource RobotOmniImg}" Opacity="0.5" Visibility="Visible"/>
+                    <my:ucRobot x:Name="RobotGoTo" Radiusmm="135" Marginmm="20" IsSensorsVisible="Collapsed" Xmm="500" Ymm="500" Angle="0" Panel.ZIndex="2" ImageSource="{StaticResource RobotOmniImg}" Opacity="0.5" Visibility="{c:Binding IsExpanded, ElementName=Expander_RobotGoTo}"/>
+                    <my:ucRobot x:Name="RobotTarget" Radiusmm="135" Marginmm="20" IsSensorsVisible="Collapsed" Xmm="500" Ymm="1000" Angle="0" Panel.ZIndex="2" ImageSource="{StaticResource RobotOmniImg}" Opacity="0.5" Visibility="Visible"/>
                     <my:ucMapObject x:Name="Robot_2" HeightMM="200" WidthMM="200" MoveEvent="Robot_2_MoveEvent" Xmm="2685" Ymm="240" Angle="90" Background="White" Opacity="0.7" Panel.ZIndex="2"
                                     Visibility="{c:Binding IsChecked, ElementName=Fake_Robot_2}"/>
                     <my:ucMapObject x:Name="Robot_3" HeightMM="200" WidthMM="200" MoveEvent="Robot_3_MoveEvent" Xmm="1500" Ymm="1000" Angle="90" Background="White" Opacity="0.7" Panel.ZIndex="2"
@@ -293,7 +293,7 @@
                 </Canvas>
             </ScrollViewer>
         </StackPanel>
-        
+
         <StackPanel Orientation="Vertical" DockPanel.Dock="Left" Visibility="{c:Binding IsChecked, ElementName=TogglePAMI}">
             <StackPanel Orientation="Horizontal">
                 <Button x:Name="btServer" Click="btServer_Click" Height="40" Width="200" Content="Re-Start Server" IsEnabled="True"/>
@@ -322,7 +322,7 @@
                 &#x0a;| ----------- | :----------:"
                      />
         </StackPanel>
-        
+
         <my:ucFirmwareInterface x:Name="FwInterface" Margin="3,0,3,0" UARTEvent="FwInterface_UARTEvent" UIEvent="FwInterface_UIEvent" DockPanel.Dock="Right" Visibility="{c:Binding IsChecked, ElementName=ToggleFirmware}"/>
 
     </DockPanel>

@@ -1738,18 +1738,6 @@ namespace MecaSim
             RobotGoTo.Ymm = mouseMap.Y;
         }
 
-        private void Expander_RobotGoTo_Expanded(object sender, RoutedEventArgs e)
-        {
-            RobotGoTo.Visibility = Visibility.Visible;
-            spRobotGoTo.Visibility = Visibility.Visible;
-        }
-
-        private void Expander_RobotGoTo_Collapsed(object sender, RoutedEventArgs e)
-        {
-            RobotGoTo.Visibility = Visibility.Collapsed;
-            spRobotGoTo.Visibility = Visibility.Hidden;
-        }
-
         private void btRobotGoTo_Click(object sender, RoutedEventArgs e)
         {
             // Send to robot coordinates
