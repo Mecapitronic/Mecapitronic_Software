@@ -123,13 +123,12 @@ namespace MecaSim.Classes
 
                 // raise the event with the arguments
                 MySocketEvent(this, args);
-
-                server.BeginAcceptTcpClient(new AsyncCallback(AcceptTcpClientCallback), server);
             }
             catch (Exception ex)
             {
                 Debug.WriteLine(ex.ToString());
             }
+            server.BeginAcceptTcpClient(new AsyncCallback(AcceptTcpClientCallback), server);
         }
         #endregion
     }
