@@ -275,11 +275,6 @@ namespace MecaSim.UserControls
             }
         }
 
-        private void cbCommands_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            //tbTX.Text = ((ComboBoxItem)cbCommands.SelectedItem).Content.ToString();
-        }
-
         private void cbCommands_DropDownClosed(object sender, EventArgs e)
         {
             if((ComboBoxItem)cbCommands.SelectedItem != null)

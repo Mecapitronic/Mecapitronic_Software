@@ -19,16 +19,15 @@
             <DockPanel Height="30">
                 <Button x:Name="btSocketClose" Width="40" DockPanel.Dock="Right" Content="Close"  Click="btSocketClose_Click" IsEnabled="False"/>
                 <Button x:Name="btClear" Width="40" DockPanel.Dock="Right" Content="Clear"  Margin="0,0,0,0" IsEnabled="True" Click="btClear_Click"/>
-                <Button x:Name="btTxUpdate" Width="40" DockPanel.Dock="Right" Content="TX" IsEnabled="True" Click="btTxUpdate_Click" Visibility="Collapsed"/>
                 <Label x:Name="lblTitle"  DockPanel.Dock="Right" Content="{Binding Title, FallbackValue=Title,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:ucSocketCom}}}"
                        Padding="0"  FontSize="15" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
                        BorderBrush="Black" BorderThickness="1" Background="Orange"/>
             </DockPanel>
-            <DockPanel>
-                <Label Content="Command :" DockPanel.Dock="Left"/>
-                <TextBox x:Name="tbTX" DockPanel.Dock="Left" FontFamily="Consolas" FontSize="14" VerticalContentAlignment="Center" KeyDown="tbTX_KeyDown"/>
+            <DockPanel Height="30">
+                <TextBox x:Name="tbTX" Width="160" DockPanel.Dock="Left" FontFamily="Consolas" FontSize="14" VerticalContentAlignment="Center" KeyDown="tbTX_KeyDown"/>
+                <Button x:Name="btTxUpdate" Width="40" DockPanel.Dock="Left" Content="TX" IsEnabled="True" Click="btTxUpdate_Click"/>
             </DockPanel>
-            <ComboBox x:Name="cbCommands" SelectionChanged="cbCommands_SelectionChanged" DropDownClosed="cbCommands_DropDownClosed">
+            <ComboBox x:Name="cbCommands" DropDownClosed="cbCommands_DropDownClosed">
                 <ComboBoxItem Content=""/>
                 <ComboBoxItem Content="Help"/>
                 <ComboBoxItem Content="AX12Prise"/>
@@ -43,6 +42,7 @@
                 <ComboBoxItem Content="LD06Config:50;1000;200;100;4;80"/>
                 <ComboBoxItem Content="AddObs:0:500:1000"/>
                 <ComboBoxItem Content="PF:10"/>
+                <ComboBoxItem Content="Nav:10"/>
                 <ComboBoxItem Content="DebugEnable:1"/>
                 <ComboBoxItem Content="DebugSteps:1"/>
                 <ComboBoxItem Content="GoToPose:1500:1000:0"/>
