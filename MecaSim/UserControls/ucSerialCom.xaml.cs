@@ -151,7 +151,7 @@ namespace MecaSim.UserControls
                     String[] dataSplited = data_received.Split('\n');
                     data_received = data_received.Substring(dataSplited[0].Length + 1);
                     
-                    Application.Current.Dispatcher.Invoke(new Action(() => {
+                    Application.Current?.Dispatcher.Invoke(new Action(() => {
                         tbRX.Clear();
                         tbRX.AppendText(dataSplited[0]);
                     }));

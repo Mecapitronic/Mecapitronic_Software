@@ -180,7 +180,7 @@ namespace LidarLD06
                     data_received = data_received.Substring(dataSplited[0].Length + 1);
                     if (dataSplited[0].Length > 1)
                     {
-                        Application.Current.Dispatcher.Invoke(new Action(() =>
+                        Application.Current?.Dispatcher.Invoke(new Action(() =>
                         {
                             lbConsole.Items.Add(dataSplited[0]);
                             if (lbConsole.Items.Count > 250)
@@ -201,7 +201,7 @@ namespace LidarLD06
                                 int.TryParse(data[0].Remove(0, 4), out num);
                                 double.TryParse(data[1], out x);
                                 double.TryParse(data[2], out y);
-                                Application.Current.Dispatcher.Invoke(new Action(() =>
+                                Application.Current?.Dispatcher.Invoke(new Action(() =>
                                 {
                                     vertexList[num].Xpixel = x;
                                     vertexList[num].Ypixel = y;
@@ -210,7 +210,7 @@ namespace LidarLD06
                             }
                             if (data[0] == ">points")
                             {
-                                Application.Current.Dispatcher.Invoke(new Action(() =>
+                                Application.Current?.Dispatcher.Invoke(new Action(() =>
                                 {
                                     int r = 0;
                                     double angle, distance = 0;
@@ -230,7 +230,7 @@ namespace LidarLD06
                                 int x, y;
                                 int.TryParse(data[1], out x);
                                 int.TryParse(data[2], out y);
-                                Application.Current.Dispatcher.Invoke(new Action(() =>
+                                Application.Current?.Dispatcher.Invoke(new Action(() =>
                                 {
                                     foreach (var item in vertexList)
                                     {
@@ -254,7 +254,7 @@ namespace LidarLD06
 
                                 angle /= 100f;
                                 angle = 360 - angle;
-                                Application.Current.Dispatcher.Invoke(new Action(() =>
+                                Application.Current?.Dispatcher.Invoke(new Action(() =>
                                 {
                                     if (num == 0)
                                     {
@@ -281,7 +281,7 @@ namespace LidarLD06
                                 int.TryParse(data[i++], out num);
                                 float.TryParse(data[i++].Replace('.', ','), out x);
                                 float.TryParse(data[i++].Replace('.', ','), out y);
-                                Application.Current.Dispatcher.Invoke(new Action(() =>
+                                Application.Current?.Dispatcher.Invoke(new Action(() =>
                                 {
                                     if (num == 0)
                                     {

@@ -26,8 +26,7 @@ namespace MecaSim.UserControls
         public event PropertyChangedEventHandler PropertyChanged;
         private void OnPropertyChanged(string propertyName)
         {
-            if (PropertyChanged != null)
-                PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
         #endregion
 
@@ -83,7 +82,7 @@ namespace MecaSim.UserControls
             thread.Name = title;
             thread.Start();
             //timerConnected.Start();
-            Application.Current.Dispatcher.Invoke(new Action(() => { btSocketClose.IsEnabled = true; }));
+            Application.Current?.Dispatcher.Invoke(new Action(() => { btSocketClose.IsEnabled = true; }));
         }
 
         public void Stop()
@@ -101,7 +100,7 @@ namespace MecaSim.UserControls
             }
             timerConnected.Stop();
             lastHB = DateTime.MinValue;
-            Application.Current.Dispatcher.Invoke(new Action(() => { btSocketClose.IsEnabled = false; tbRX.Clear(); Connected = false;}));
+            Application.Current?.Dispatcher.Invoke(new Action(() => { btSocketClose.IsEnabled = false; tbRX.Clear(); Connected = false;}));
             
         }
 
@@ -125,7 +124,7 @@ namespace MecaSim.UserControls
             if (client != null)
             {
                 if (Connected != client.Connected)
-                    Application.Current.Dispatcher.Invoke(new Action(() =>
+                    Application.Current?.Dispatcher.Invoke(new Action(() =>
                     {
                         Connected = client.Connected;
                     }));
@@ -159,7 +158,7 @@ namespace MecaSim.UserControls
         }
 
         MyEventArgs args = new MyEventArgs("SocketPAMI", "");
-        private List<byte> dataReceivedByte = new List<byte>();
+        private List<byte> dataReceivedByte = [];
         private void SocketDataReceived()
         {
             threadrun = true;
@@ -170,7 +169,7 @@ namespace MecaSim.UserControls
                     if (client != null)
                     {
                         if(Connected != client.Connected)
-                            Application.Current.Dispatcher.Invoke(new Action(() =>
+                            Application.Current?.Dispatcher.Invoke(new Action(() =>
                             {
                                 Connected = client.Connected;
                             }));
@@ -200,15 +199,14 @@ namespace MecaSim.UserControls
                                     args.Data = message;
 
                                     // raise the event with the arguments
-                                    if (MyEvent != null)
-                                        MyEvent(this, args);
-                                    if(message.Contains("Pong"))
+                                    MyEvent?.Invoke(this, args);
+                                    if (message.Contains("Pong"))
                                     {
                                         lastHB = DateTime.Now;
                                     }
-                                    else if (!message.StartsWith(">"))
+                                    else if (!message.StartsWith('>'))
                                     {
-                                        Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                                        Application.Current?.Dispatcher.BeginInvoke(new Action(() =>
                                         {
                                             //tbRX.Clear();
                                             tbRX.AppendText(message);
