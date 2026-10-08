@@ -364,7 +364,7 @@ server.MySocketEvent += Server_MySocketEvent;
             if (Robot != null)
             {
                 String toSend = "";
-                if (Robot_2 != null & (bool)Fake_Robot_2.IsChecked)
+                if (Robot_2 != null & (bool)MenuItemFakeRobot2.IsChecked)
                 {
                     double dist = Math.Sqrt((Robot_2.Xmm - Robot.Xmm) * (Robot_2.Xmm - Robot.Xmm) + (Robot_2.Ymm - Robot.Ymm) * (Robot_2.Ymm - Robot.Ymm));
 
@@ -376,7 +376,7 @@ server.MySocketEvent += Server_MySocketEvent;
                     while (angle < -180) angle += 360;
                     toSend += "00" + ";" + ((int)Robot_2.Xmm).ToString() + ";" + ((int)Robot_2.Ymm).ToString() + '\n';
                 }
-                if (Robot_3 != null & (bool)Fake_Robot_3.IsChecked)
+                if (Robot_3 != null & (bool)MenuItemFakeRobot3.IsChecked)
                 {
                     double dist = Math.Sqrt((Robot_3.Xmm - Robot.Xmm) * (Robot_3.Xmm - Robot.Xmm) + (Robot_3.Ymm - Robot.Ymm) * (Robot_3.Ymm - Robot.Ymm));
 

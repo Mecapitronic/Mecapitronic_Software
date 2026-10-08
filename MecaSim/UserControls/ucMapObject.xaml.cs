@@ -37,6 +37,12 @@ namespace MecaSim.UserControls
         }
 
         #region Properties
+        private string name = "";
+        public string NameText
+        {
+            get { return name; }
+            set { name = value; OnPropertyChanged("NameText"); }
+        }
         private int id = 0;
         public int ID
         {
@@ -47,6 +53,12 @@ namespace MecaSim.UserControls
         public static int IDHover
         {
             get { return idHover; }
+        }
+        private bool isRotationEnable = false;
+        public bool IsRotationEnable
+        {
+            get { return isRotationEnable; }
+            set { isRotationEnable = value; OnPropertyChanged("IsRotationEnable"); }
         }
         #endregion
 
@@ -192,11 +204,14 @@ namespace MecaSim.UserControls
                 originA = Angle;
                 if (e.LeftButton == MouseButtonState.Pressed)
                 {
-                    isDragging = true;
+                    if (Keyboard.IsKeyDown(Key.LeftCtrl) || Keyboard.IsKeyDown(Key.LeftAlt) || Keyboard.IsKeyDown(Key.LeftShift))
+                        isRotating = true;
+                    else
+                        isDragging = true;
                 }
-                else if (e.RightButton == MouseButtonState.Pressed)
+                else if (e.RightButton == MouseButtonState.Pressed && IsRotationEnable)
                 {
-                    isRotating = true;
+                    // do nothing, right click is for menu item
                 }
                 clickPosition = e.GetPosition(this.Parent as UIElement);
                 draggableControl.CaptureMouse();

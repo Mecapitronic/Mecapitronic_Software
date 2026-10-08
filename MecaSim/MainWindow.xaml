@@ -271,24 +271,30 @@
                     <Canvas.ContextMenu>
                         <ContextMenu>
                             <MenuItem x:Name="MenuItemRobotGoTo" Header="Robot Go To X:0 Y:0" Click="MenuItemRobotGoto_Click"/>
+<MenuItem x:Name="MenuItemVisibilityGraph" Header="Visibility Graph" IsCheckable="True" IsChecked="False"
+                                Checked="MenuItemVisibilityGraph_Checked" Unchecked="MenuItemVisibilityGraph_Unchecked"/>
+                            <MenuItem x:Name="MenuItemFakeRobot2" Header="Fake R2" IsCheckable="True" IsChecked="False"
+                                Checked="Fake_Robot_Checked" Unchecked="Fake_Robot_Unchecked"/>
+                            <MenuItem x:Name="MenuItemFakeRobot3" Header="Fake R3" IsCheckable="True" IsChecked="False"
+                                Checked="Fake_Robot_Checked" Unchecked="Fake_Robot_Unchecked"/>
                         </ContextMenu>
                     </Canvas.ContextMenu>
                     <my:ucRobot x:Name="Robot" Radiusmm="135" Marginmm="20" IsSensorsVisible="Visible" MoveEvent="Robot_MoveEvent"
                                 Xmm="500" Ymm="500" Angle="0" Panel.ZIndex="2" ImageSource="{StaticResource RobotOmniImg}"/>
                     <my:ucRobot x:Name="RobotGoTo" Radiusmm="135" Marginmm="20" IsSensorsVisible="Collapsed" Xmm="500" Ymm="500" Angle="0" Panel.ZIndex="2" ImageSource="{StaticResource RobotOmniImg}" Opacity="0.5" Visibility="{c:Binding IsExpanded, ElementName=Expander_RobotGoTo}"/>
                     <my:ucRobot x:Name="RobotTarget" Radiusmm="135" Marginmm="20" IsSensorsVisible="Collapsed" Xmm="500" Ymm="1000" Angle="0" Panel.ZIndex="2" ImageSource="{StaticResource RobotOmniImg}" Opacity="0.5" Visibility="Visible"/>
-                    <my:ucMapObject x:Name="Robot_2" HeightMM="200" WidthMM="200" MoveEvent="Robot_2_MoveEvent" Xmm="2685" Ymm="240" Angle="90" Background="White" Opacity="0.7" Panel.ZIndex="2"
-                                    Visibility="{c:Binding IsChecked, ElementName=Fake_Robot_2}"/>
-                    <my:ucMapObject x:Name="Robot_3" HeightMM="200" WidthMM="200" MoveEvent="Robot_3_MoveEvent" Xmm="1500" Ymm="1000" Angle="90" Background="White" Opacity="0.7" Panel.ZIndex="2"
-                                    Visibility="{c:Binding IsChecked, ElementName=Fake_Robot_3}"/>
-                    <my:ucMapObject x:Name="Pami_1" HeightMM="105" WidthMM="106" Xmm="53" Ymm="1924" Angle="0" Background="Red" Opacity="0.8" Panel.ZIndex="2"
-                                    Visibility="{c:Binding IsChecked, ElementName=Pami_1_Toggle}"/>
-                    <my:ucMapObject x:Name="Pami_2" HeightMM="105" WidthMM="106" Xmm="53" Ymm="1817" Angle="0" Background="Blue" Opacity="0.8" Panel.ZIndex="2"
-                    Visibility="{c:Binding IsChecked, ElementName=Pami_2_Toggle}"/>
-                    <my:ucMapObject x:Name="Pami_3" HeightMM="105" WidthMM="106" Xmm="53" Ymm="1710" Angle="0" Background="Yellow" Opacity="0.8" Panel.ZIndex="2"
-                    Visibility="{c:Binding IsChecked, ElementName=Pami_3_Toggle}"/>
-                    <my:ucMapObject x:Name="Pami_4" HeightMM="105" WidthMM="106" Xmm="53" Ymm="1603" Angle="0" Background="Green" Opacity="0.8" Panel.ZIndex="2"
-                    Visibility="{c:Binding IsChecked, ElementName=Pami_4_Toggle}"/>
+                    <my:ucMapObject x:Name="Robot_2" NameText="R2" HeightMM="200" WidthMM="200" MoveEvent="Robot_2_MoveEvent" Xmm="1500" Ymm="500" Background="White" Opacity="0.7" Panel.ZIndex="2"
+                                    Visibility="{c:Binding IsChecked, ElementName=MenuItemFakeRobot2}"/>
+                    <my:ucMapObject x:Name="Robot_3" NameText="R3" HeightMM="200" WidthMM="200" MoveEvent="Robot_3_MoveEvent" Xmm="1500" Ymm="1000" Background="White" Opacity="0.7" Panel.ZIndex="2"
+                                    Visibility="{c:Binding IsChecked, ElementName=MenuItemFakeRobot3}"/>
+                    <my:ucMapObject x:Name="Pami_1" NameText="P1" HeightMM="120" WidthMM="106" Xmm="60" Ymm="1890" Angle="0" Background="Red" Opacity="0.8" Panel.ZIndex="2"
+                                    Visibility="{c:Binding IsChecked, ElementName=Pami_1_Toggle}" IsRotationEnable="True"/>
+                    <my:ucMapObject x:Name="Pami_2" NameText="P2" HeightMM="120" WidthMM="106" Xmm="180" Ymm="1890" Angle="0" Background="Blue" Opacity="0.8" Panel.ZIndex="2"
+                    Visibility="{c:Binding IsChecked, ElementName=Pami_2_Toggle}" IsRotationEnable="True"/>
+                    <my:ucMapObject x:Name="Pami_3" NameText="P3" HeightMM="120" WidthMM="106" Xmm="420" Ymm="1890" Angle="0" Background="Yellow" Opacity="0.8" Panel.ZIndex="2"
+                    Visibility="{c:Binding IsChecked, ElementName=Pami_3_Toggle}" IsRotationEnable="True"/>
+                    <my:ucMapObject x:Name="Pami_4" NameText="P4" HeightMM="120" WidthMM="106" Xmm="540" Ymm="1890" Angle="0" Background="Green" Opacity="0.8" Panel.ZIndex="2"
+                    Visibility="{c:Binding IsChecked, ElementName=Pami_4_Toggle}" IsRotationEnable="True"/>
                 </Canvas>
             </ScrollViewer>
         </StackPanel>

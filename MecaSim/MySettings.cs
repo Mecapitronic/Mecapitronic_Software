@@ -13,8 +13,8 @@ namespace MecaSim
         public bool ToggleFirmware { get; set; }
 
         public bool Fake_Robot_Expander { get; set; }
-        public bool Fake_Robot_2 { get; set; }
-        public bool Fake_Robot_3 { get; set; }
+        public bool MenuItemFakeRobot2 { get; set; }
+        public bool MenuItemFakeRobot3 { get; set; }
 
         public bool PAMI_Expander { get; set; }
         public bool Pami_1_Toggle { get; set; }
