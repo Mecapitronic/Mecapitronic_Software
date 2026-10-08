@@ -13,7 +13,7 @@
         <Classes:MapSize x:Key="MapSize" />
 
         <ImageSource x:Key="RobotImg">/Ressources/robot_2024.png</ImageSource>
-        <ImageSource x:Key="RobotOmniImg">/Ressources/robot_2025_2.png</ImageSource>
+        <ImageSource x:Key="RobotOmniImg">/Ressources/robot_2026.png</ImageSource>
         <ImageSource x:Key="MapImg">/Ressources/terrain_2023_couleur_2.png</ImageSource>
         <ImageSource x:Key="Folder">/Ressources/folder.png</ImageSource>
         <ImageSource x:Key="Trashbin">/Ressources/trashbin.png</ImageSource>
@@ -29,6 +29,9 @@
         <ImageSource x:Key="Map2024_180">/Ressources/terrain_2024_180.png</ImageSource>
         <ImageSource x:Key="Map2025">/Ressources/Terrain2025.png</ImageSource>
         <ImageSource x:Key="Map2025_2">/Ressources/Terrain2025_2.png</ImageSource>
+        <ImageSource x:Key="Map2026">/Ressources/Terrain2026.png</ImageSource>
+        <ImageSource x:Key="Map2026_2">/Ressources/Terrain2026_2.png</ImageSource>
+        
         <ImageSource x:Key="MapGrid">/Ressources/terrain_grid.png</ImageSource>
         <ImageSource x:Key="SerialCom">/Ressources/serial.png</ImageSource>
         <ImageSource x:Key="UpDown">/Ressources/updown.png</ImageSource>

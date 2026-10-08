@@ -6,9 +6,9 @@
         xmlns:local="clr-namespace:MecaSim"
         xmlns:c="clr-namespace:CalcBinding;assembly=CalcBinding"
         xmlns:classes="clr-namespace:MecaSim.Classes"
-        xmlns:my="clr-namespace:MecaSim.UserControls"             
+        xmlns:my="clr-namespace:MecaSim.UserControls"
         mc:Ignorable="d"
-        Title="Mecapitronic Simulation Software" 
+        Title="Mecapitronic Simulation Software"
         Closing="Window_Closing" WindowStartupLocation="CenterScreen" Icon="{DynamicResource Icone}" SizeToContent="WidthAndHeight" Loaded="MyWindow_Loaded" FontFamily="Consolas">
     <DockPanel >
         <ToolBarTray DockPanel.Dock="Top">
@@ -266,8 +266,8 @@
                           classes:ZoomBehavior.ZoomFactor="0.3"
                           classes:ZoomBehavior.ScrollViewer="{Binding ElementName=MainScrollViewer}">
                     <Canvas.Background>
-                        <!-- StaticResource Map2025 Map2025_2 MapGrid-->
-                        <ImageBrush ImageSource="{StaticResource Map2025}" Stretch="Uniform"/>
+                        <!-- StaticResource Map2025 Map2025_2 Map2026 MapGrid -->
+                        <ImageBrush ImageSource="{StaticResource MapGrid}" Stretch="Uniform"/>
                     </Canvas.Background>
                     <Canvas.ContextMenu>
                         <ContextMenu>

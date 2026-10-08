@@ -8,7 +8,7 @@ namespace MecaSim
     /// </summary>
     public partial class App : Application
     {
-public App()
+        public App()
         {
             this.Startup += App_Startup;
         }
@@ -62,8 +62,8 @@ public App()
         public static string LOG = @"Log.xml";
 
         // Need the exact size of Map to show element at the correct place in design view
-        public static double _MapHeight = 0;
-        public static double _MapWidth = 0;
+        public static double _MapHeight = 600;
+        public static double _MapWidth = 900;
 
         public static double MapHeight() { return _MapHeight; }
         public static double MapWidth() { return _MapWidth; }
