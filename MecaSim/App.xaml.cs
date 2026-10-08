@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Windows;
 
 namespace MecaSim
@@ -7,6 +8,48 @@ namespace MecaSim
     /// </summary>
     public partial class App : Application
     {
+public App()
+        {
+            this.Startup += App_Startup;
+        }
+
+        private void App_Startup(object sender, StartupEventArgs e)
+        {
+            // Vérifier s'il existe déjà une instance de l'application en cours d'exécution
+            string currentProcessName = Process.GetCurrentProcess().ProcessName;
+            Process[] processes = Process.GetProcessesByName(currentProcessName);
+
+            if (processes.Length > 1)
+            {
+                // Il y a plus d'une instance (la courante + au moins une autre)
+                foreach (Process process in processes)
+                {
+                    // Ne pas tuer le processus courant
+                    if (process.Id != Process.GetCurrentProcess().Id)
+                    {
+                        try
+                        {
+                            process.Kill();
+                            MessageBox.Show(
+                                $"Une instance précédente de l'application a été fermée (PID: {process.Id})",
+                                "Nettoyage",
+                                MessageBoxButton.OK,
+                                MessageBoxImage.Information
+                            );
+                        }
+                        catch (System.Exception ex)
+                        {
+                            MessageBox.Show(
+                                $"Erreur lors de la fermeture de l'instance précédente : {ex.Message}",
+                                "Erreur",
+                                MessageBoxButton.OK,
+                                MessageBoxImage.Error
+                            );
+                        }
+                    }
+                }
+            }
+        }
     }
 
     /// <summary>
