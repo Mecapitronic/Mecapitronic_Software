@@ -260,7 +260,6 @@
                 <Canvas x:Name="Map" Width="{Binding MapWidth, Source={StaticResource MapSize}}" Height="{Binding MapHeight, Source={StaticResource MapSize}}"
                         Margin="0" VerticalAlignment="Top" HorizontalAlignment="Left"
                         MouseMove="Map_MouseMove"
-                        MouseLeftButtonDown="Map_MouseLeftButtonDown"
                         MouseRightButtonDown="Map_MouseRightButtonDown"
                           classes:ZoomBehavior.IsEnabled="True"
                           classes:ZoomBehavior.ZoomFactor="0.3"

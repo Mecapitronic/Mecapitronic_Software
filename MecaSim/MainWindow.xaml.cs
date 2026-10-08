@@ -259,26 +259,7 @@ server.MySocketEvent += Server_MySocketEvent;
         }
 
         Point mouseMap;
-        private void Map_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            if (e.ChangedButton == MouseButton.Left && e.ClickCount == 2)
-            {
-                //do double click actions
-                // Change global map size
-                if(GlobalFunctions.MapHeight() == 800)
-                    GlobalFunctions.ChangeMapSize(600, 900);
-                else
-                    GlobalFunctions.ChangeMapSize(800, 1200);
-                Map.Height = GlobalFunctions.MapHeight();
-                Map.Width = GlobalFunctions.MapWidth();
-            }
-            else
-            {
-                //do single click actions
-            }
-        }
-
-        private void Map_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
+                private void Map_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
             MenuItemRobotGoTo.Header = String.Format("Robot Go To X: {0} Y: {1}", pixel2mm((int)e.GetPosition(Map).X), pixel2mm((int)(Map.Height - e.GetPosition(Map).Y)));
             mouseMap.X = pixel2mm((int)e.GetPosition(Map).X);
