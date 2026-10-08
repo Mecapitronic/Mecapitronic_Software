@@ -124,46 +124,83 @@ namespace MecaSim
                 Map.Children.Add(obstacleListLidar[i]);
                 obstacleListLidar[i].Visibility = Visibility.Collapsed;
             }
-
-            server = new AsynchronousServer("192.168.137.1", 20240);
-            //server = new AsynchronousServer("127.0.0.1", 20240);
-            server.MySocketEvent -= Server_MySocketEvent;
-            server.MySocketEvent += Server_MySocketEvent;
+            server = new AsynchronousServer(findIP());
+                        server.MySocketEvent += Server_MySocketEvent;
         }
 
-        private void Client_ResponseReceived(object sender, ResponseReceivedEventArgs e)
+        private string findIP()
         {
-            if (e.IsError)
+            foreach (NetworkInterface ni in NetworkInterface.GetAllNetworkInterfaces())
             {
-                Debug.WriteLine(e.Error);
-            }
-            else
+                Debug.WriteLine(ni.Name + " : " + ni.Description);
+                if (ni.NetworkInterfaceType == NetworkInterfaceType.Wireless80211) // || ni.NetworkInterfaceType == NetworkInterfaceType.Ethernet)
+                {
+                    foreach (UnicastIPAddressInformation ip in ni.GetIPProperties().UnicastAddresses)
+        {
+            if (ip.Address.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork)
             {
-                Debug.WriteLine(e.Message);
+                Debug.WriteLine("IP : " + ip.Address.ToString());
+            if (ip.Address.ToString().Contains("192.168."))
+            {
+                Debug.WriteLine("Found Server IP !");
+                                return ip.Address.ToString();
             }
         }
+}
+                }
+            }
+            Debug.WriteLine("Server IP not founded, using 127.0.0.1 !");
+            return "127.0.0.1";
+        }
+
+        [DllImport("iphlpapi.dll", ExactSpelling = true)]
+        private static extern int SendARP(int DestIP, int SrcIP, [Out] byte[] pMacAddr, ref int PhyAddrLen);
+
 
         private void Server_MySocketEvent(object sender, MySocketEventArgs e)
         {
             Debug.WriteLine("I am connected to " + IPAddress.Parse(((IPEndPoint)e.Client.Client.RemoteEndPoint).Address.ToString()) + " on port number " + ((IPEndPoint)e.Client.Client.RemoteEndPoint).Port.ToString());
 
-            if (((IPEndPoint)e.Client.Client.RemoteEndPoint).Address.ToString() == "192.168.137.101")
+            try
+            {
+                IPAddress hostIPAddress = ((IPEndPoint)e.Client.Client.RemoteEndPoint).Address; // IPAddress.Parse("XXX.XXX.XXX.XX");
+                byte[] ab = new byte[6];
+                uint ipAddress = BitConverter.ToUInt32(hostIPAddress.GetAddressBytes(), 0);
+                int len = ab.Length,
+                    r = SendARP((int)ipAddress, 0, ab, ref len);
+                Debug.WriteLine(BitConverter.ToString(ab, 0, 6));
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex);
+            }
+
+            if (((IPEndPoint)e.Client.Client.RemoteEndPoint).Address.ToString() == "192.168.137.101"
+                || ((IPEndPoint)e.Client.Client.RemoteEndPoint).Address.ToString() == "192.168.43.101")
             {
                 SocketComPAMI_1.NewClient(e.Client);
             }
-            else if (((IPEndPoint)e.Client.Client.RemoteEndPoint).Address.ToString() == "192.168.137.102")
+            else if (((IPEndPoint)e.Client.Client.RemoteEndPoint).Address.ToString() == "192.168.137.102"
+                || ((IPEndPoint)e.Client.Client.RemoteEndPoint).Address.ToString() == "192.168.43.102")
             {
                 SocketComPAMI_2.NewClient(e.Client);
             }
-            else if (((IPEndPoint)e.Client.Client.RemoteEndPoint).Address.ToString() == "192.168.137.103")
+            else if (((IPEndPoint)e.Client.Client.RemoteEndPoint).Address.ToString() == "192.168.137.103"
+                || ((IPEndPoint)e.Client.Client.RemoteEndPoint).Address.ToString() == "192.168.43.103")
             {
                 SocketComPAMI_3.NewClient(e.Client);
             }
-            else if (((IPEndPoint)e.Client.Client.RemoteEndPoint).Address.ToString() == "192.168.137.104")
+            else if (((IPEndPoint)e.Client.Client.RemoteEndPoint).Address.ToString() == "192.168.137.104"
+                || ((IPEndPoint)e.Client.Client.RemoteEndPoint).Address.ToString() == "192.168.43.104")
             {
                 SocketComPAMI_4.NewClient(e.Client);
             }
-            else if (((IPEndPoint)e.Client.Client.RemoteEndPoint).Address.ToString() == "192.168.137.110") // Default ESP Adress
+// Default ESP32 Adress : 192.168.137.110
+            // Simulateur : 192.168.137.1
+            // Mobile Access
+            else if (((IPEndPoint)e.Client.Client.RemoteEndPoint).Address.ToString() == "192.168.137.110"
+                || ((IPEndPoint)e.Client.Client.RemoteEndPoint).Address.ToString() == "192.168.43.110"
+                )
             {
                 //if ((bool)Esp32OmniSimulator.IsChecked == false)
                 {
@@ -171,7 +208,8 @@ namespace MecaSim
                     SocketComEsp32Omni.NewClient(e.Client);
                 }
             }
-            else if (((IPEndPoint)e.Client.Client.RemoteEndPoint).Address.ToString() == "192.168.137.111")
+            else if (((IPEndPoint)e.Client.Client.RemoteEndPoint).Address.ToString() == "192.168.137.111"
+                || ((IPEndPoint)e.Client.Client.RemoteEndPoint).Address.ToString() == "192.168.43.111")
             {
                 SocketComEsp32Lidar.NewClient(e.Client);
                 //LiDAR
@@ -201,7 +239,8 @@ namespace MecaSim
         {
             if(server != null && !server.IsConnected)
             {
-                server = new AsynchronousServer("192.168.137.1", 20240);
+                server = new AsynchronousServer(findIP());
+server.MySocketEvent += Server_MySocketEvent;
             }
         }
 

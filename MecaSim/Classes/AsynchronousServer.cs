@@ -39,19 +39,22 @@ namespace MecaSim.Classes
 
 
         #region Constructors
-        public AsynchronousServer(string ip, int port)
+        public AsynchronousServer(string ip, int port = 20240)
         {
             try
             {
                 if (string.IsNullOrWhiteSpace(ip) || !IPAddress.TryParse(ip, out serverIP))
                 {
-                    throw new ArgumentNullException("IP");
+                    serverIP = IPAddress.Loopback;
+                    //throw new ArgumentNullException("IP");
                 }
                 if (port < 0 || port > 65535)
                 {
-                    throw new ArgumentNullException("port");
+                    serverPort = 20240;
+                    //throw new ArgumentNullException("port");
                 }
-                serverPort = port;
+                else
+                   serverPort = port; 
                 if(server != null)
                 {
                     server.Stop();
