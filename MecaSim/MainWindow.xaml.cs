@@ -5,11 +5,12 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Net;
+using System.Net.NetworkInformation;
 using System.Net.Sockets;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
@@ -125,7 +126,7 @@ namespace MecaSim
                 obstacleListLidar[i].Visibility = Visibility.Collapsed;
             }
             server = new AsynchronousServer(findIP());
-                        server.MySocketEvent += Server_MySocketEvent;
+            server.MySocketEvent += Server_MySocketEvent;
         }
 
         private string findIP()
@@ -136,17 +137,17 @@ namespace MecaSim
                 if (ni.NetworkInterfaceType == NetworkInterfaceType.Wireless80211) // || ni.NetworkInterfaceType == NetworkInterfaceType.Ethernet)
                 {
                     foreach (UnicastIPAddressInformation ip in ni.GetIPProperties().UnicastAddresses)
-        {
-            if (ip.Address.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork)
-            {
-                Debug.WriteLine("IP : " + ip.Address.ToString());
-            if (ip.Address.ToString().Contains("192.168."))
-            {
-                Debug.WriteLine("Found Server IP !");
+                    {
+                        if (ip.Address.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork)
+                        {
+                            Debug.WriteLine("IP : " + ip.Address.ToString());
+                            if (ip.Address.ToString().Contains("192.168."))
+                            {
+                                Debug.WriteLine("Found Server IP !");
                                 return ip.Address.ToString();
-            }
-        }
-}
+                            }
+                        }
+                    }
                 }
             }
             Debug.WriteLine("Server IP not founded, using 127.0.0.1 !");
@@ -195,7 +196,7 @@ namespace MecaSim
             {
                 SocketComPAMI_4.NewClient(e.Client);
             }
-// Default ESP32 Adress : 192.168.137.110
+            // Default ESP32 Adress : 192.168.137.110
             // Simulateur : 192.168.137.1
             // Mobile Access
             else if (((IPEndPoint)e.Client.Client.RemoteEndPoint).Address.ToString() == "192.168.137.110"
@@ -240,7 +241,7 @@ namespace MecaSim
             if(server != null && !server.IsConnected)
             {
                 server = new AsynchronousServer(findIP());
-server.MySocketEvent += Server_MySocketEvent;
+                server.MySocketEvent += Server_MySocketEvent;
             }
         }
 
@@ -259,7 +260,7 @@ server.MySocketEvent += Server_MySocketEvent;
         }
 
         Point mouseMap;
-                private void Map_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        private void Map_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
             MenuItemRobotGoTo.Header = String.Format("Robot Go To X: {0} Y: {1}", pixel2mm((int)e.GetPosition(Map).X), pixel2mm((int)(Map.Height - e.GetPosition(Map).Y)));
             mouseMap.X = pixel2mm((int)e.GetPosition(Map).X);
@@ -683,7 +684,7 @@ server.MySocketEvent += Server_MySocketEvent;
                             }
                         }
                     }
-else if (lineSplited[0].StartsWith(">Orient:"))
+                    else if (lineSplited[0].StartsWith(">Orient:"))
                     {
                         message = message.Replace(">Orient:", "");
                         message = message.Replace("|xy", "");
@@ -704,7 +705,7 @@ else if (lineSplited[0].StartsWith(">Orient:"))
                             }
                         }
                     }
-else if (lineSplited[0].StartsWith(">Target:"))
+                    else if (lineSplited[0].StartsWith(">Target:"))
                     {
                         message = message.Replace(">Target:", "");
                         message = message.Replace("|xy", "");
@@ -776,7 +777,7 @@ else if (lineSplited[0].StartsWith(">Target:"))
                                                             vertexList[i].Xmm = var_out1;
                                                             vertexList[i].Ymm = var_out2;
                                                             vertexList[i].UpdateAdjacency(var_out3);
-                                                            if ((bool)VisiGraph.IsChecked)
+                                                            if ((bool)MenuItemVisibilityGraph.IsChecked)
                                                                 vertexList[i].Visibility = Visibility.Visible;
                                                             i++;
                                                         }
@@ -796,7 +797,7 @@ else if (lineSplited[0].StartsWith(">Target:"))
                                     }));
                     }
 
-else if (lineSplited[0].StartsWith("SegmentList:"))
+                    else if (lineSplited[0].StartsWith("SegmentList:"))
                     {
                         message = message.Replace("SegmentList:", "");
                         message = message.Replace("|xy", "");
@@ -824,7 +825,7 @@ else if (lineSplited[0].StartsWith("SegmentList:"))
                                                     segmentList[i].Y1mm = var_out2;
                                                     segmentList[i].X2mm = var_out3;
                                                     segmentList[i].Y2mm = var_out4;
-                                                    if ((bool)VisiGraph.IsChecked)
+                                                    if ((bool)MenuItemVisibilityGraph.IsChecked)
                                                         segmentList[i].Visibility = Visibility.Visible;
                                                     i++;
                                                 }
@@ -869,10 +870,13 @@ else if (lineSplited[0].StartsWith("SegmentList:"))
                                             {
                                                 if (uint.TryParse(dataSplited2[3], out var_out3))
                                                 {
+
+                                                    if (var_out0 >= circleList.Length)
+                                                        break;
                                                     circleList[var_out0].Radius = var_out3 + Robot.Marginmm + Robot.Radiusmm;
                                                     circleList[var_out0].Xmm = var_out1;
                                                     circleList[var_out0].Ymm = var_out2;
-                                                    if ((bool)VisiGraph.IsChecked)
+                                                    if ((bool)MenuItemVisibilityGraph.IsChecked)
                                                         circleList[i].Visibility = Visibility.Visible;
                                                     
                                                     if(i!=var_out0)
@@ -907,8 +911,11 @@ else if (lineSplited[0].StartsWith("SegmentList:"))
                         Application.Current?.Dispatcher.Invoke(new Action(() =>
                         {
                             int i = 0;
+                            string textObs = "";
                             foreach (string s in dataSplited)
                             {
+                                if (i >= obstacleListRobot.Length)
+                                    break;
                                 String[] dataSplited2 = s.Split(':');
                                 if (dataSplited2.Length == 2 || dataSplited2.Length == 3)
                                 {
@@ -928,8 +935,12 @@ else if (lineSplited[0].StartsWith("SegmentList:"))
                                             }
                                             obstacleListRobot[i].Xmm = var_out1;
                                             obstacleListRobot[i].Ymm = var_out2;
-                                            if ((bool)VisiGraph.IsChecked)
+                                            if ((bool)MenuItemVisibilityGraph.IsChecked && obstacleListRobot[i].Xmm != 0 && obstacleListRobot[i].Ymm != 0)
                                                 obstacleListRobot[i].Visibility = Visibility.Visible;
+                                            else
+                                                obstacleListRobot[i].Visibility = Visibility.Collapsed;
+
+                                            textObs += i + "] X=" + (int)obstacleListRobot[i].Xmm + " Y=" + (int)obstacleListRobot[i].Ymm + '\n';
                                             i++;
                                         }
                                     }
@@ -941,11 +952,13 @@ else if (lineSplited[0].StartsWith("SegmentList:"))
                                 obstacleListRobot[j].Ymm = 0;
                                 obstacleListRobot[j].Radius = 0;
                                 obstacleListRobot[j].Visibility = Visibility.Collapsed;
+                                textObs += j + "] X=" + obstacleListRobot[j].Xmm + " Y=" + obstacleListRobot[j].Ymm + '\n';
                             }
+                            txtObs.Text = textObs;
                         }));
                     }
 
-else if (lineSplited[0].StartsWith("AdvRob:") || lineSplited[0].StartsWith(">AdvRob:"))
+                    else if (lineSplited[0].StartsWith("AdvRob:") || lineSplited[0].StartsWith(">AdvRob:"))
                     {
                         message = message.Replace("AdvRob:", "");
                         message = message.Replace(">AdvRob:", "");
@@ -977,7 +990,7 @@ else if (lineSplited[0].StartsWith("AdvRob:") || lineSplited[0].StartsWith(">Adv
                         }));
                     }
                     
-else if (lineSplited[0].StartsWith("RobotRadius:"))
+                    else if (lineSplited[0].StartsWith("RobotRadius:"))
                     {
                         message = message.Replace("RobotRadius:", "");
                         message = message.Replace("|xy", "");
@@ -998,7 +1011,7 @@ else if (lineSplited[0].StartsWith("RobotRadius:"))
                         }
                     }
 
-else if (lineSplited[0].StartsWith("RobotMargin:"))
+                    else if (lineSplited[0].StartsWith("RobotMargin:"))
                     {
                         message = message.Replace("RobotMargin:", "");
                         message = message.Replace("|xy", "");
@@ -1144,15 +1157,16 @@ else if (lineSplited[0].StartsWith("RobotMargin:"))
                             {
                                 Application.Current?.Dispatcher.Invoke(new Action(() => { mapObject.Ymm = var_out; }));
                             }
-                        }
+                        }/*
                         if (dataSplited.Length > 2 && dataSplited[2] != "")
                         {
                             double var_out;
+                            
                             if (double.TryParse(dataSplited[2], out var_out))
                             {
                                 Application.Current?.Dispatcher.Invoke(new Action(() => { mapObject.Angle = var_out; }));
                             }
-                        }
+                        }*/
                     }
                     else if (message.StartsWith(">ang:"))
                     {
@@ -1185,8 +1199,8 @@ else if (lineSplited[0].StartsWith("RobotMargin:"))
             Settings.ToggleFirmware = (bool)ToggleFirmware.IsChecked;
 
             Settings.Fake_Robot_Expander = Expander_Fake_Robot.IsExpanded;
-            Settings.Fake_Robot_2 = (bool)Fake_Robot_2.IsChecked;
-            Settings.Fake_Robot_3 = (bool)Fake_Robot_3.IsChecked;
+            Settings.MenuItemFakeRobot2 = (bool)MenuItemFakeRobot2.IsChecked;
+            Settings.MenuItemFakeRobot3 = (bool)MenuItemFakeRobot3.IsChecked;
 
             Settings.PAMI_Expander = Expander_PAMI.IsExpanded;
             Settings.Pami_1_Toggle = (bool)Pami_1_Toggle.IsChecked;
@@ -1206,8 +1220,8 @@ else if (lineSplited[0].StartsWith("RobotMargin:"))
             ToggleFirmware.IsChecked = Settings.ToggleFirmware;
 
             Expander_Fake_Robot.IsExpanded = Settings.Fake_Robot_Expander;
-            Fake_Robot_2.IsChecked = Settings.Fake_Robot_2;
-            Fake_Robot_3.IsChecked = Settings.Fake_Robot_3;
+            MenuItemFakeRobot2.IsChecked = Settings.MenuItemFakeRobot2;
+            MenuItemFakeRobot3.IsChecked = Settings.MenuItemFakeRobot3;
 
             Expander_PAMI.IsExpanded = Settings.PAMI_Expander;
             Pami_1_Toggle.IsChecked = Settings.Pami_1_Toggle;
@@ -1234,15 +1248,15 @@ else if (lineSplited[0].StartsWith("RobotMargin:"))
         }
 
 
-        ucVertex[] vertexList = new ucVertex[23];
-        ucCircle[] circleList = new ucCircle[12];
-        ucSegment[] segmentList = new ucSegment[5];
-        ucSegment[] adjacencySegmentList = new ucSegment[24];
+        ucVertex[] vertexList = new ucVertex[26];
+        ucCircle[] circleList = new ucCircle[0];
+        ucSegment[] segmentList = new ucSegment[2];
+        ucSegment[] adjacencySegmentList = new ucSegment[26];
         List<ucSegment> adjacencySegmentList2 = new List<ucSegment>();
         ucCircle[] obstacleListRobot = new ucCircle[10];
         ucCircle[] obstacleListLidar = new ucCircle[10];
 
-        private void VisiGraph_Checked(object sender, RoutedEventArgs e)
+        private void MenuItemVisibilityGraph_Checked(object sender, RoutedEventArgs e)
         {
             /*
             if (!FwInterface.threadIsRunning)
@@ -1350,7 +1364,7 @@ else if (lineSplited[0].StartsWith("RobotMargin:"))
             }
         }
 
-        private void VisiGraph_Unchecked(object sender, RoutedEventArgs e)
+        private void MenuItemVisibilityGraph_Unchecked(object sender, RoutedEventArgs e)
         {
             foreach (var vertex in vertexList)
             {
@@ -1673,7 +1687,7 @@ else if (lineSplited[0].StartsWith("RobotMargin:"))
                 vertexList[0].Ymm = Robot.Ymm;
             }
             int i = 0;
-            if (adjacencySegmentList != null && vertexList != null && vertexList[0] != null)
+            if (adjacencySegmentList != null && vertexList != null && vertexList[0] != null && ucVertex.IDhover == 0)
             {    foreach (var segment in adjacencySegmentList)
                 {
                     if (vertexList[0].IsAdjacentTo(i))
@@ -1716,7 +1730,7 @@ else if (lineSplited[0].StartsWith("RobotMargin:"))
         {
             byte[] toSend = new byte[7];
 
-            if ((bool)Fake_Robot_2.IsChecked)
+            if ((bool)MenuItemFakeRobot2.IsChecked)
             {
                 /*
                 double dist = Math.Sqrt((Robot_2.Xmm - Robot.Xmm) * (Robot_2.Xmm - Robot.Xmm) + (Robot_2.Ymm - Robot.Ymm) * (Robot_2.Ymm - Robot.Ymm));
@@ -1772,7 +1786,7 @@ else if (lineSplited[0].StartsWith("RobotMargin:"))
         {
             byte[] toSend = new byte[7];
 
-            if ((bool)Fake_Robot_3.IsChecked)
+            if ((bool)MenuItemFakeRobot3.IsChecked)
             {
                 /*
                 double dist = Math.Sqrt((Robot_3.Xmm - Robot.Xmm) * (Robot_3.Xmm - Robot.Xmm) + (Robot_3.Ymm - Robot.Ymm) * (Robot_3.Ymm - Robot.Ymm));
@@ -1887,17 +1901,87 @@ else if (lineSplited[0].StartsWith("RobotMargin:"))
             SocketComEsp32Omni.Stop();
         }
 
+        private void Esp32PamiSimulator_Checked(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Task.Run(() => {
+                    try
+                    {
+                        TcpClient client = new TcpClient("127.0.0.1", 4000);
+                        if (client != null)
+                        {
+                            Debug.WriteLine("TcpClient created");
+                            if (client.Client.Connected)
+                                Debug.WriteLine("TcpClient Connected");
+                            SocketComPAMI_1.Stop();
+                            SocketComPAMI_1.NewClient(client);
+
+                            // Send initial request
+                            SocketComPAMI_1.Send("PrintTeleplot:1");
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Application.Current?.Dispatcher.Invoke(new Action(() => { Esp32PamiSimulator.IsChecked = false; }));
+                        Debug.WriteLine(ex.Message);
+                    }
+                });
+            }
+            catch (Exception ex)
+            {
+                Application.Current?.Dispatcher.Invoke(new Action(() => { Esp32PamiSimulator.IsChecked = false; }));
+                Debug.WriteLine(ex.Message);
+            }
+        }
+
+        private void Esp32PamiSimulator_Unchecked(object sender, RoutedEventArgs e)
+        {
+            SocketComPAMI_1.Stop();
+        }
+
+        Point lastPosRobot_2, lastPosRobot_3;
         private void FakeRobotTimer_Tick(object sender, EventArgs e)
         {
-            if ((bool)Fake_Robot_2.IsChecked)
+            if ((bool)MenuItemFakeRobot2.IsChecked)
             {
-                string messagetoSend = "AddObs;2" + ";" + ((int)Robot_2.Xmm).ToString() + ";" + ((int)Robot_2.Ymm).ToString() + '\n';
-                SocketComEsp32Omni.Send(messagetoSend);
+                if ((int)lastPosRobot_2.X != (int)Robot_2.Xmm || (int)lastPosRobot_2.Y != (int)Robot_2.Ymm)
+                {
+                    string messagetoSend = "AddObs;8" + ";" + ((int)Robot_2.Xmm).ToString() + ";" + ((int)Robot_2.Ymm).ToString() + '\n';
+                    SocketComEsp32Omni.Send(messagetoSend);
+                    lastPosRobot_2.X = (int)Robot_2.Xmm;
+                    lastPosRobot_2.Y = (int)Robot_2.Ymm;
+                }
             }
-            if ((bool)Fake_Robot_3.IsChecked)
+            else
             {
-                string messagetoSend = "AddObs;3" + ";" + ((int)Robot_3.Xmm).ToString() + ";" + ((int)Robot_3.Ymm).ToString() + '\n';
-                SocketComEsp32Omni.Send(messagetoSend);
+                if ((int)lastPosRobot_2.X != 0 || (int)lastPosRobot_2.Y != 0)
+                {
+                    string messagetoSend = "AddObs;8" + ";" + (0).ToString() + ";" + (0).ToString() + '\n';
+                    SocketComEsp32Omni.Send(messagetoSend);
+                    lastPosRobot_2.X = 0;
+                    lastPosRobot_2.Y = 0;
+                }
+            }
+            if ((bool)MenuItemFakeRobot3.IsChecked)
+            {
+                if ((int)lastPosRobot_3.X != (int)Robot_3.Xmm || (int)lastPosRobot_3.Y != (int)Robot_3.Ymm)
+                {
+                    string messagetoSend = "AddObs;9" + ";" + ((int)Robot_3.Xmm).ToString() + ";" + ((int)Robot_3.Ymm).ToString() + '\n';
+                    SocketComEsp32Omni.Send(messagetoSend);
+                    lastPosRobot_3.X = (int)Robot_3.Xmm;
+                    lastPosRobot_3.Y = (int)Robot_3.Ymm;
+                }
+            }
+            else
+            {
+                if ((int)lastPosRobot_3.X != 0 || (int)lastPosRobot_3.Y != 0)
+                {
+                    string messagetoSend = "AddObs;9" + ";" + (0).ToString() + ";" + (0).ToString() + '\n';
+                    SocketComEsp32Omni.Send(messagetoSend);
+                    lastPosRobot_3.X = 0;
+                    lastPosRobot_3.Y = 0;
+                }
             }
         }
 
@@ -1905,23 +1989,42 @@ else if (lineSplited[0].StartsWith("RobotMargin:"))
         {
             FakeRobotTimer.Start();
         }
-
         private void Fake_Robot_Unchecked(object sender, RoutedEventArgs e)
         {
-            if(!(bool)Fake_Robot_2.IsChecked && !(bool)Fake_Robot_3.IsChecked)
+            if (!(bool)MenuItemFakeRobot2.IsChecked && !(bool)MenuItemFakeRobot3.IsChecked)
             {
                 FakeRobotTimer.Stop();
             }
-            if ((bool)!Fake_Robot_2.IsChecked)
+            if ((bool)!MenuItemFakeRobot2.IsChecked)
             {
-                string messagetoSend = "AddObs;2" + ";" + 0 + ";" + 0 + '\n';
+                string messagetoSend = "AddObs;8" + ";" + 0 + ";" + 0 + '\n';
                 SocketComEsp32Omni.Send(messagetoSend);
             }
-            if ((bool)!Fake_Robot_3.IsChecked)
+            if ((bool)!MenuItemFakeRobot3.IsChecked)
             {
-                string messagetoSend = "AddObs;3" + ";" + 0 + ";" + 0 + '\n';
+                string messagetoSend = "AddObs;9" + ";" + 0 + ";" + 0 + '\n';
                 SocketComEsp32Omni.Send(messagetoSend);
             }
+        }
+
+        private void btReset_Click(object sender, RoutedEventArgs e)
+        {
+            SocketComEsp32Omni.Send("Restart");
+        }
+
+        private void btStep_Click(object sender, RoutedEventArgs e)
+        {
+            SocketComEsp32Omni.Send("DebugAddSteps:1");
+        }
+
+        private void btPause_Click(object sender, RoutedEventArgs e)
+        {
+            SocketComEsp32Omni.Send("DebugEnable:1");
+        }
+
+        private void btStart_Click(object sender, RoutedEventArgs e)
+        {
+            SocketComEsp32Omni.Send("DebugEnable:0");
         }
     }
 }

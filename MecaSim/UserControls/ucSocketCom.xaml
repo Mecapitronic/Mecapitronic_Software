@@ -12,28 +12,33 @@
              x:Name="mySocketComH" x:Class="MecaSim.UserControls.ucSocketCom"
              mc:Ignorable="d">
     <Grid>
-        <StackPanel x:Name="SocketConfig" Orientation="Vertical" Width="300" HorizontalAlignment="Left">
+        <StackPanel x:Name="SocketConfig" Orientation="Vertical" Width="auto" HorizontalAlignment="Stretch">
             <StackPanel.ContextMenu>
                 <ContextMenu>
                     <MenuItem x:Name="MenuItemScrollToEnd" Header="Scroll To End" IsCheckable="True" IsChecked="{Binding ScrollToEnd}"/>
                 </ContextMenu>
             </StackPanel.ContextMenu>
             <DockPanel Height="30">
+                <Expander x:Name="expTrRx" DockPanel.Dock="Left" IsExpanded="True"></Expander>
                 <Button x:Name="btSocketClose" Width="40" DockPanel.Dock="Right" Content="Close"  Click="btSocketClose_Click" IsEnabled="False"/>
                 <Button x:Name="btClear" Width="40" DockPanel.Dock="Right" Content="Clear" Margin="0,0,0,0" IsEnabled="True" Click="btClear_Click"/>
-                <Label x:Name="lblTitle" DockPanel.Dock="Right" Content="{Binding Title, FallbackValue=Title, RelativeSource={RelativeSource AncestorType={x:Type local:ucSocketCom}, Mode=FindAncestor}}"
+                
+                <Button x:Name="lblTitle" DockPanel.Dock="Right" Content="{Binding Title, FallbackValue=Title, RelativeSource={RelativeSource AncestorType={x:Type local:ucSocketCom}, Mode=FindAncestor}}"
                        Padding="0" FontSize="15" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
                        BorderBrush="Black" BorderThickness="1" Background="Orange"/>
+                
             </DockPanel>
-            <DockPanel Height="30">
-                <Button x:Name="btTxUpdate" Width="40" DockPanel.Dock="Right" Content="TX" IsEnabled="True" Click="btTxUpdate_Click"/>
-                <TextBox x:Name="tbTX" DockPanel.Dock="Right" FontFamily="Consolas" FontSize="14" VerticalContentAlignment="Center" KeyDown="tbTX_KeyDown"/>
-            </DockPanel>
-            <ComboBox x:Name="cbCommands" DropDownClosed="cbCommands_DropDownClosed" MaxDropDownHeight="1000" PreviewMouseDown="cbCommands_PreviewMouseDown"
-                      ItemsSource="{Binding CommandsList, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:ucSocketCom}}}"
-                      IsSynchronizedWithCurrentItem="True"/>
-            <TextBox x:Name="tbRX" TextWrapping="Wrap" Text="" Height="250" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" FontFamily="Consolas"/>
-            <Label x:Name="lblErreur" Content="Erreur : " Foreground="Red" Visibility="Collapsed"/>
+            <StackPanel x:Name="spTxRx" Visibility="{c:Binding IsExpanded, ElementName=expTrRx}">
+                <DockPanel Height="30">
+                    <Button x:Name="btTxUpdate" Width="40" DockPanel.Dock="Right" Content="TX" IsEnabled="True" Click="btTxUpdate_Click"/>
+                    <TextBox x:Name="tbTX" DockPanel.Dock="Right" FontFamily="Consolas" FontSize="14" VerticalContentAlignment="Center" KeyDown="tbTX_KeyDown"/>
+                </DockPanel>
+                <ComboBox x:Name="cbCommands" DropDownClosed="cbCommands_DropDownClosed" MaxDropDownHeight="1000" PreviewMouseDown="cbCommands_PreviewMouseDown"
+                          ItemsSource="{Binding CommandsList, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:ucSocketCom}}}"
+                          IsSynchronizedWithCurrentItem="True"/>
+                <TextBox x:Name="tbRX" TextWrapping="Wrap" Text="" Height="250" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" FontFamily="Consolas"/>
+                <Label x:Name="lblErreur" Content="Erreur : " Foreground="Red" Visibility="Collapsed"/>
+            </StackPanel>
         </StackPanel>
     </Grid>
 </UserControl>
