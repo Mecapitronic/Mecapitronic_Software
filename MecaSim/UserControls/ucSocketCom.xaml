@@ -7,10 +7,12 @@
              xmlns:sys="clr-namespace:System;assembly=mscorlib" 
              xmlns:io="clr-namespace:System.IO.Ports;assembly=System"
              xmlns:c="clr-namespace:CalcBinding;assembly=CalcBinding"
-             xmlns:Configuration="clr-namespace:System.Configuration;assembly=System.Configuration.ConfigurationManager" x:Name="mySocketComH" x:Class="MecaSim.UserControls.ucSocketCom"
+             xmlns:Configuration="clr-namespace:System.Configuration;assembly=System.Configuration.ConfigurationManager"
+             xmlns:Specialized="clr-namespace:System.Collections.Specialized;assembly=System.Collections.Specialized"
+             x:Name="mySocketComH" x:Class="MecaSim.UserControls.ucSocketCom"
              mc:Ignorable="d">
     <Grid>
-        <StackPanel x:Name="SocketConfig" Orientation="Vertical" Width="200" HorizontalAlignment="Left">
+        <StackPanel x:Name="SocketConfig" Orientation="Vertical" Width="300" HorizontalAlignment="Left">
             <StackPanel.ContextMenu>
                 <ContextMenu>
                     <MenuItem x:Name="MenuItemScrollToEnd" Header="Scroll To End" IsCheckable="True" IsChecked="{Binding ScrollToEnd}"/>
@@ -18,40 +20,19 @@
             </StackPanel.ContextMenu>
             <DockPanel Height="30">
                 <Button x:Name="btSocketClose" Width="40" DockPanel.Dock="Right" Content="Close"  Click="btSocketClose_Click" IsEnabled="False"/>
-                <Button x:Name="btClear" Width="40" DockPanel.Dock="Right" Content="Clear"  Margin="0,0,0,0" IsEnabled="True" Click="btClear_Click"/>
-                <Label x:Name="lblTitle"  DockPanel.Dock="Right" Content="{Binding Title, FallbackValue=Title,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:ucSocketCom}}}"
-                       Padding="0"  FontSize="15" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                <Button x:Name="btClear" Width="40" DockPanel.Dock="Right" Content="Clear" Margin="0,0,0,0" IsEnabled="True" Click="btClear_Click"/>
+                <Label x:Name="lblTitle" DockPanel.Dock="Right" Content="{Binding Title, FallbackValue=Title, RelativeSource={RelativeSource AncestorType={x:Type local:ucSocketCom}, Mode=FindAncestor}}"
+                       Padding="0" FontSize="15" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
                        BorderBrush="Black" BorderThickness="1" Background="Orange"/>
             </DockPanel>
             <DockPanel Height="30">
-                <TextBox x:Name="tbTX" Width="160" DockPanel.Dock="Left" FontFamily="Consolas" FontSize="14" VerticalContentAlignment="Center" KeyDown="tbTX_KeyDown"/>
-                <Button x:Name="btTxUpdate" Width="40" DockPanel.Dock="Left" Content="TX" IsEnabled="True" Click="btTxUpdate_Click"/>
+                <Button x:Name="btTxUpdate" Width="40" DockPanel.Dock="Right" Content="TX" IsEnabled="True" Click="btTxUpdate_Click"/>
+                <TextBox x:Name="tbTX" DockPanel.Dock="Right" FontFamily="Consolas" FontSize="14" VerticalContentAlignment="Center" KeyDown="tbTX_KeyDown"/>
             </DockPanel>
-            <ComboBox x:Name="cbCommands" DropDownClosed="cbCommands_DropDownClosed">
-                <ComboBoxItem Content=""/>
-                <ComboBoxItem Content="Help"/>
-                <ComboBoxItem Content="AX12Prise"/>
-                <ComboBoxItem Content="AX12Depose"/>
-                <ComboBoxItem Content="AX12Tourne"/>
-                <ComboBoxItem Content="AX12Haut"/>
-                <ComboBoxItem Content="AX12Mid"/>
-                <ComboBoxItem Content="AX12Bas"/>
-                <ComboBoxItem Content="UpdateMapping"/>                
-                <ComboBoxItem Content="MappingList"/>
-                <ComboBoxItem Content="ObstacleList"/>
-                <ComboBoxItem Content="LD06Config:50;1000;200;100;4;80"/>
-                <ComboBoxItem Content="AddObs:0:500:1000"/>
-                <ComboBoxItem Content="PF:10"/>
-                <ComboBoxItem Content="Nav:10"/>
-                <ComboBoxItem Content="DebugEnable:1"/>
-                <ComboBoxItem Content="DebugSteps:1"/>
-                <ComboBoxItem Content="GoToPose:1500:1000:0"/>
-                <ComboBoxItem Content="SetPose:1500:1000:0"/>
-                <ComboBoxItem Content="WifiStatus"/>
-                <ComboBoxItem Content="Reboot"/>
-                <ComboBoxItem Content="PrintTeleplotUDP:1"/>
-            </ComboBox>
-            <TextBox x:Name="tbRX" TextWrapping="Wrap" Text="" Height="150" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" FontFamily="Consolas"/>
+            <ComboBox x:Name="cbCommands" DropDownClosed="cbCommands_DropDownClosed" MaxDropDownHeight="1000" PreviewMouseDown="cbCommands_PreviewMouseDown"
+                      ItemsSource="{Binding CommandsList, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:ucSocketCom}}}"
+                      IsSynchronizedWithCurrentItem="True"/>
+            <TextBox x:Name="tbRX" TextWrapping="Wrap" Text="" Height="250" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" FontFamily="Consolas"/>
             <Label x:Name="lblErreur" Content="Erreur : " Foreground="Red" Visibility="Collapsed"/>
         </StackPanel>
     </Grid>

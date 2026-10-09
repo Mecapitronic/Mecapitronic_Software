@@ -683,7 +683,7 @@ server.MySocketEvent += Server_MySocketEvent;
                             }
                         }
                     }
-                    if (lineSplited[0].StartsWith(">Orient:"))
+else if (lineSplited[0].StartsWith(">Orient:"))
                     {
                         message = message.Replace(">Orient:", "");
                         message = message.Replace("|xy", "");
@@ -704,7 +704,7 @@ server.MySocketEvent += Server_MySocketEvent;
                             }
                         }
                     }
-                    if (lineSplited[0].StartsWith(">Target:"))
+else if (lineSplited[0].StartsWith(">Target:"))
                     {
                         message = message.Replace(">Target:", "");
                         message = message.Replace("|xy", "");
@@ -728,7 +728,7 @@ server.MySocketEvent += Server_MySocketEvent;
                             }
                         }
                     }
-                    if (lineSplited[0].StartsWith(">TargetOrient:"))
+                    else if (lineSplited[0].StartsWith(">TargetOrient:"))
                     {
                         message = message.Replace(">TargetOrient:", "");
                         message = message.Replace("|xy", "");
@@ -750,7 +750,7 @@ server.MySocketEvent += Server_MySocketEvent;
                         }
                     }
 
-                    if (lineSplited[0].StartsWith("VertexList:"))
+                    else if (lineSplited[0].StartsWith("VertexList:"))
                     {
                         message = message.Replace("VertexList:", "");
                         message = message.Replace("|xy", "");
@@ -796,7 +796,7 @@ server.MySocketEvent += Server_MySocketEvent;
                                     }));
                     }
 
-                    if (lineSplited[0].StartsWith("SegmentList:"))
+else if (lineSplited[0].StartsWith("SegmentList:"))
                     {
                         message = message.Replace("SegmentList:", "");
                         message = message.Replace("|xy", "");
@@ -844,7 +844,7 @@ server.MySocketEvent += Server_MySocketEvent;
                         }));
                     }
 
-                    if (lineSplited[0].StartsWith("CircleList:"))
+                    else if (lineSplited[0].StartsWith("CircleList:"))
                     {
                         message = message.Replace("CircleList:", "");
                         message = message.Replace("|xy", "");
@@ -896,7 +896,7 @@ server.MySocketEvent += Server_MySocketEvent;
                         }));
                     }
 
-                    if (lineSplited[0].StartsWith("ObstacleList:") || lineSplited[0].StartsWith(">ObsRob:"))
+                    else if (lineSplited[0].StartsWith("ObstacleList:") || lineSplited[0].StartsWith(">ObsRob:"))
                     {
                         message = message.Replace("ObstacleList:", "");
                         message = message.Replace(">ObsRob:", "");
@@ -945,7 +945,7 @@ server.MySocketEvent += Server_MySocketEvent;
                         }));
                     }
 
-                    if (lineSplited[0].StartsWith("AdvRob:") || lineSplited[0].StartsWith(">AdvRob:"))
+else if (lineSplited[0].StartsWith("AdvRob:") || lineSplited[0].StartsWith(">AdvRob:"))
                     {
                         message = message.Replace("AdvRob:", "");
                         message = message.Replace(">AdvRob:", "");
@@ -977,9 +977,7 @@ server.MySocketEvent += Server_MySocketEvent;
                         }));
                     }
                     
-
-
-                    if (lineSplited[0].StartsWith("RobotRadius:"))
+else if (lineSplited[0].StartsWith("RobotRadius:"))
                     {
                         message = message.Replace("RobotRadius:", "");
                         message = message.Replace("|xy", "");
@@ -1000,7 +998,7 @@ server.MySocketEvent += Server_MySocketEvent;
                         }
                     }
 
-                    if (lineSplited[0].StartsWith("RobotMargin:"))
+else if (lineSplited[0].StartsWith("RobotMargin:"))
                     {
                         message = message.Replace("RobotMargin:", "");
                         message = message.Replace("|xy", "");
@@ -1016,6 +1014,88 @@ server.MySocketEvent += Server_MySocketEvent;
                                 Application.Current?.Dispatcher.Invoke(new Action(() =>
                                 {
                                     Robot.Marginmm = (int)var_out1;
+                                }));
+                            }
+                        }
+                    }
+
+                    else if (lineSplited[0].StartsWith(">Orient:"))
+                    {
+                        message = message.Replace(">Orient:", "");
+                        message = message.Replace("|xy", "");
+                        message = message.Replace("\r", "");
+                        message = message.Replace(".", ",");
+
+                        String[] dataSplited = message.Split(':');
+                        if (dataSplited.Length == 1)
+                        {
+                            double var_out1;
+
+                            if (double.TryParse(dataSplited[0], out var_out1))
+                            {
+                                Application.Current?.Dispatcher.Invoke(new Action(() =>
+                                {
+                                    Robot.Angle = (int)var_out1;// / 100;
+                                }));
+                            }
+                        }
+                    }
+                    else if (lineSplited[0].StartsWith(">linear.isRunning:"))
+                    {
+                        message = message.Replace(">linear.isRunning:", "");
+                        message = message.Replace("|xy", "");
+                        message = message.Replace("\r", "");
+                        message = message.Replace(".", ",");
+
+                        String[] dataSplited = message.Split(':');
+                        if (dataSplited.Length == 1)
+                        {
+                            bool var_out1;
+                            if (bool.TryParse(dataSplited[0], out var_out1))
+                            {
+                                Application.Current?.Dispatcher.Invoke(new Action(() =>
+                                {
+                                    lblMotionLinear.Content = "Motion Linear : " + (var_out1 ? "Running" : "Stopped");
+                                }));
+                            }
+                        }
+                    }
+                    else if (lineSplited[0].StartsWith(">angular.isRunning:"))
+                    {
+                        message = message.Replace(">angular.isRunning:", "");
+                        message = message.Replace("|xy", "");
+                        message = message.Replace("\r", "");
+                        message = message.Replace(".", ",");
+
+                        String[] dataSplited = message.Split(':');
+                        if (dataSplited.Length == 1)
+                        {
+                            bool var_out1;
+                            if (bool.TryParse(dataSplited[0], out var_out1))
+                            {
+                                Application.Current?.Dispatcher.Invoke(new Action(() =>
+                                {
+                                    lblMotionAngular.Content = "Motion Angular : " + (var_out1 ? "Running" : "Stopped");
+                                }));
+                            }
+                        }
+                    }
+                    else if (lineSplited[0].StartsWith(">OnHold:"))
+                    {
+                        message = message.Replace(">OnHold:", "");
+                        message = message.Replace("|xy", "");
+                        message = message.Replace("\r", "");
+                        message = message.Replace(".", ",");
+
+                        String[] dataSplited = message.Split(':');
+                        if (dataSplited.Length == 1)
+                        {
+                            bool var_out1;
+                            if (bool.TryParse(dataSplited[0], out var_out1))
+                            {
+                                Application.Current?.Dispatcher.Invoke(new Action(() =>
+                                {
+                                    lblOnHold.Content = "On Hold : " + (var_out1 ? "Holding" : "Run");
                                 }));
                             }
                         }
@@ -1779,6 +1859,13 @@ server.MySocketEvent += Server_MySocketEvent;
                                 Debug.WriteLine("TcpClient Connected");
                             SocketComEsp32Omni.Stop();
                             SocketComEsp32Omni.NewClient(client);
+
+                            // Send initial request to populate command dropdownbox
+                            SocketComEsp32Omni.Send("Help");
+
+                            // Send initial request to populate map
+                            SocketComEsp32Omni.Send("MappingList");
+                            SocketComEsp32Omni.Send("ObstacleList");
                         }
                     }
                     catch (Exception ex)

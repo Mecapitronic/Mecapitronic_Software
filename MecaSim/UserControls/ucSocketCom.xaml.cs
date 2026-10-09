@@ -1,19 +1,17 @@
-﻿using System;
+﻿using MecaSim.Classes;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Diagnostics;
-using System.Drawing;
-using System.IO.Ports;
 using System.Net.Sockets;
 using System.Text;
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
+using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Threading;
-using MecaSim.Classes;
 
 namespace MecaSim.UserControls
 {
@@ -44,6 +42,19 @@ namespace MecaSim.UserControls
             timerConnected = new DispatcherTimer();
             timerConnected.Interval = TimeSpan.FromMilliseconds(1000);
             timerConnected.Tick += timerConnected_Tick;
+            BindingOperations.EnableCollectionSynchronization(mCommandsList, _lock);
+        }
+
+        private static object _lock = new object();
+        private ObservableCollection<string> mCommandsList = new ObservableCollection<string>();
+        public ObservableCollection<string> CommandsList
+        {
+            get { return mCommandsList; }
+            set
+            {
+                mCommandsList = value;
+                OnPropertyChanged(nameof(CommandsList));
+            }
         }
 
         private string title = "Title";
@@ -53,7 +64,7 @@ namespace MecaSim.UserControls
             set
             {
                 title = value;
-                OnPropertyChanged("Title");
+                OnPropertyChanged(nameof(Title));
             }
         }
 
@@ -64,7 +75,7 @@ namespace MecaSim.UserControls
             set
             {
                 scrollToEnd = value;
-                OnPropertyChanged("ScrollToEnd");
+                OnPropertyChanged(nameof(ScrollToEnd));
             }
         }
 
@@ -115,7 +126,7 @@ namespace MecaSim.UserControls
                     lblTitle.Background = System.Windows.Media.Brushes.Green;
                 else
                     lblTitle.Background = System.Windows.Media.Brushes.Red;
-                OnPropertyChanged("Connected");
+                OnPropertyChanged(nameof(Connected));
             }
         }
 
@@ -159,6 +170,7 @@ namespace MecaSim.UserControls
 
         MyEventArgs args = new MyEventArgs("SocketPAMI", "");
         private List<byte> dataReceivedByte = [];
+        private bool helpCommandListSession = false;
         private void SocketDataReceived()
         {
             threadrun = true;
@@ -204,15 +216,32 @@ namespace MecaSim.UserControls
                                     {
                                         lastHB = DateTime.Now;
                                     }
+                                    else if (message.Contains("Help Commands List Start"))
+                                    {
+                                        helpCommandListSession = true;
+                                        CommandsList.Clear();
+                                    }
+                                    else if (message.Contains("Help Commands List End"))
+                                    {
+                                        helpCommandListSession = false;
+                                    }
                                     else if (!message.StartsWith('>'))
                                     {
                                         Application.Current?.Dispatcher.BeginInvoke(new Action(() =>
                                         {
                                             //tbRX.Clear();
                                             tbRX.AppendText(message);
-                                            if(ScrollToEnd)
+                                            if (ScrollToEnd)
                                                 tbRX.ScrollToEnd();
                                         }));
+                                    }
+
+                                    if (helpCommandListSession)
+                                    {
+                                        if (message.StartsWith(" > "))
+                                        {
+                                            CommandsList.Add(message.Remove(0,3).Replace("\r", "").Replace("\n", ""));
+                                        }
                                     }
                                 }
                             }
@@ -242,6 +271,9 @@ namespace MecaSim.UserControls
 
         private void btTxUpdate_Click(object sender, RoutedEventArgs e)
         {
+            try
+            {
+
             if (client != null)
             {
                 Connected = client.Connected;
@@ -256,6 +288,11 @@ namespace MecaSim.UserControls
                     byte[] bytes = Encoding.UTF8.GetBytes(toSend);
                     int numBytes = client.Client.Send(bytes);
                 }
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.ToString());
             }
         }
 
@@ -275,9 +312,17 @@ namespace MecaSim.UserControls
 
         private void cbCommands_DropDownClosed(object sender, EventArgs e)
         {
-            if((ComboBoxItem)cbCommands.SelectedItem != null)
-                tbTX.Text = ((ComboBoxItem)cbCommands.SelectedItem).Content.ToString();
+            if((string)cbCommands.SelectedItem != null)
+                tbTX.Text = (string)cbCommands.SelectedItem;
             tbTX.Focus();
+        }
+
+        private void cbCommands_PreviewMouseDown(object sender, MouseButtonEventArgs e)
+        {
+            if (CommandsList.Count == 0)
+            {
+                CommandsList.Add("Help");
+            }
         }
     }
 }
