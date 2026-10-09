@@ -426,7 +426,7 @@ server.MySocketEvent += Server_MySocketEvent;
                                 //int var_ack;
                                 //if (int.TryParse(dataSplited[1], out var_ack))
                                 //{
-                                Application.Current.Dispatcher.Invoke(new Action(() => { FwInterface.lblCmdUart.Content = "Current UART CMD : " + dataSplited[1]; }));
+                                Application.Current?.Dispatcher.Invoke(new Action(() => { FwInterface.lblCmdUart.Content = "Current UART CMD : " + dataSplited[1]; }));
                                 break;
                                 //}
                             }
@@ -434,7 +434,7 @@ server.MySocketEvent += Server_MySocketEvent;
                             int var_out;
                             if (int.TryParse(dataSplited[0], out var_out))
                             {
-                                Application.Current.Dispatcher.Invoke(new Action(() => { Robot.Xmm = var_out; }));
+                                Application.Current?.Dispatcher.Invoke(new Action(() => { Robot.Xmm = var_out; }));
                             }
                         }
                         if (dataSplited.Length > 1 && dataSplited[1] != "")
@@ -442,7 +442,7 @@ server.MySocketEvent += Server_MySocketEvent;
                             int var_out;
                             if (int.TryParse(dataSplited[1], out var_out))
                             {
-                                Application.Current.Dispatcher.Invoke(new Action(() => { Robot.Ymm = var_out; }));
+                                Application.Current?.Dispatcher.Invoke(new Action(() => { Robot.Ymm = var_out; }));
                             }
                         }
                         if (dataSplited.Length > 2 && dataSplited[2] != "")
@@ -450,7 +450,7 @@ server.MySocketEvent += Server_MySocketEvent;
                             double var_out;
                             if (double.TryParse(dataSplited[2], out var_out))
                             {
-                                Application.Current.Dispatcher.Invoke(new Action(() => { Robot.Angle = var_out; }));
+                                Application.Current?.Dispatcher.Invoke(new Action(() => { Robot.Angle = var_out; }));
                             }
                         }
                         if (dataSplited.Length > 3 && dataSplited[3] != "")
@@ -471,7 +471,7 @@ server.MySocketEvent += Server_MySocketEvent;
                                                 if (double.TryParse(lidarSplited[j + 1], out var_out2))
                                                 {
 
-                                                    Application.Current.Dispatcher.Invoke(new Action(() =>
+                                                    Application.Current?.Dispatcher.Invoke(new Action(() =>
                                                     {
                                                         obstacleListRobot[j / 3].Radius = var_out3;
 
@@ -486,7 +486,7 @@ server.MySocketEvent += Server_MySocketEvent;
                                         }
                                         else if (obstacleListRobot[j / 3].Visibility == Visibility.Visible)
                                         {
-                                            Application.Current.Dispatcher.Invoke(new Action(() =>
+                                            Application.Current?.Dispatcher.Invoke(new Action(() =>
                                             {
                                                 obstacleListRobot[j / 3].Visibility = Visibility.Collapsed;
                                             }));
@@ -497,7 +497,7 @@ server.MySocketEvent += Server_MySocketEvent;
                         }
                         else
                         {
-                            Application.Current.Dispatcher.Invoke(new Action(() =>
+                            Application.Current?.Dispatcher.Invoke(new Action(() =>
                             {
                                 foreach (var item in obstacleListRobot)
                                 {
@@ -596,7 +596,7 @@ server.MySocketEvent += Server_MySocketEvent;
                                 {
                                     if (int.TryParse(dataSplited[2], out var_out3))
                                     {
-                                        Application.Current.Dispatcher.Invoke(new Action(() =>
+                                        Application.Current?.Dispatcher.Invoke(new Action(() =>
                                         {
                                             obstacleListLidar[var_out3].Radius = 20;
                                             obstacleListLidar[var_out3].Xmm = (int)var_out1;
@@ -625,7 +625,7 @@ server.MySocketEvent += Server_MySocketEvent;
                                 {
                                     if (double.TryParse(dataSplited[2], out var_out3))
                                     {
-                                        Application.Current.Dispatcher.Invoke(new Action(() =>
+                                        Application.Current?.Dispatcher.Invoke(new Action(() =>
                                         {
                                             Robot.Xmm = (int)var_out1;
                                             Robot.Ymm = (int)var_out2;
@@ -674,7 +674,7 @@ server.MySocketEvent += Server_MySocketEvent;
                             {
                                 if (double.TryParse(dataSplited[1], out var_out2))
                                 {
-                                    Application.Current.Dispatcher.Invoke(new Action(() =>
+                                    Application.Current?.Dispatcher.Invoke(new Action(() =>
                                     {
                                         Robot.Xmm = (int)var_out1;
                                         Robot.Ymm = (int)var_out2;
@@ -697,7 +697,7 @@ server.MySocketEvent += Server_MySocketEvent;
 
                             if (double.TryParse(dataSplited[0], out var_out1))
                             {
-                                Application.Current.Dispatcher.Invoke(new Action(() =>
+                                Application.Current?.Dispatcher.Invoke(new Action(() =>
                                 {
                                     Robot.Angle = (int)var_out1;// / 100;
                                 }));
@@ -719,7 +719,7 @@ server.MySocketEvent += Server_MySocketEvent;
                             {
                                 if (double.TryParse(dataSplited[1], out var_out2))
                                 {
-                                    Application.Current.Dispatcher.Invoke(new Action(() =>
+                                    Application.Current?.Dispatcher.Invoke(new Action(() =>
                                     {
                                         RobotTarget.Xmm = (int)var_out1;
                                         RobotTarget.Ymm = (int)var_out2;
@@ -742,7 +742,7 @@ server.MySocketEvent += Server_MySocketEvent;
 
                             if (double.TryParse(dataSplited[0], out var_out1))
                             {
-                                Application.Current.Dispatcher.Invoke(new Action(() =>
+                                Application.Current?.Dispatcher.Invoke(new Action(() =>
                                 {
                                     RobotTarget.Angle = (int)var_out1;// / 100;
                                 }));
@@ -757,7 +757,7 @@ server.MySocketEvent += Server_MySocketEvent;
                         message = message.Replace("\r", "");
                         message = message.Replace(".", ",");
                         String[] dataSplited = message.Split(';');
-                        Application.Current.Dispatcher.Invoke(new Action(() =>
+                        Application.Current?.Dispatcher.Invoke(new Action(() =>
                                     {
                                         int i = 0;
                                         foreach (string s in dataSplited)
@@ -803,7 +803,7 @@ server.MySocketEvent += Server_MySocketEvent;
                         message = message.Replace("\r", "");
                         message = message.Replace(".", ",");
                         String[] dataSplited = message.Split(';');
-                        Application.Current.Dispatcher.Invoke(new Action(() =>
+                        Application.Current?.Dispatcher.Invoke(new Action(() =>
                         {
                             int i = 0;
                             foreach (string s in dataSplited)
@@ -851,7 +851,7 @@ server.MySocketEvent += Server_MySocketEvent;
                         message = message.Replace("\r", "");
                         message = message.Replace(".", ",");
                         String[] dataSplited = message.Split(';');
-                        Application.Current.Dispatcher.Invoke(new Action(() =>
+                        Application.Current?.Dispatcher.Invoke(new Action(() =>
                         {
                             int i = 0;
                             foreach (string s in dataSplited)
@@ -904,7 +904,7 @@ server.MySocketEvent += Server_MySocketEvent;
                         message = message.Replace("\r", "");
                         message = message.Replace(".", ",");
                         String[] dataSplited = message.Split(';');
-                        Application.Current.Dispatcher.Invoke(new Action(() =>
+                        Application.Current?.Dispatcher.Invoke(new Action(() =>
                         {
                             int i = 0;
                             foreach (string s in dataSplited)
@@ -953,7 +953,7 @@ server.MySocketEvent += Server_MySocketEvent;
                         message = message.Replace("\r", "");
                         message = message.Replace(".", ",");
                         String[] dataSplited = message.Split(';');
-                        Application.Current.Dispatcher.Invoke(new Action(() =>
+                        Application.Current?.Dispatcher.Invoke(new Action(() =>
                         {
                             int i = 0;
                             foreach (string s in dataSplited)
@@ -992,7 +992,7 @@ server.MySocketEvent += Server_MySocketEvent;
                             double var_out1;
                             if (double.TryParse(dataSplited[0], out var_out1))
                             {
-                                    Application.Current.Dispatcher.Invoke(new Action(() =>
+                                    Application.Current?.Dispatcher.Invoke(new Action(() =>
                                     {
                                         Robot.Radiusmm = (int)var_out1;
                                     }));                                
@@ -1013,7 +1013,7 @@ server.MySocketEvent += Server_MySocketEvent;
                             double var_out1;
                             if (double.TryParse(dataSplited[0], out var_out1))
                             {
-                                Application.Current.Dispatcher.Invoke(new Action(() =>
+                                Application.Current?.Dispatcher.Invoke(new Action(() =>
                                 {
                                     Robot.Marginmm = (int)var_out1;
                                 }));
@@ -1054,7 +1054,7 @@ server.MySocketEvent += Server_MySocketEvent;
                             double var_out;
                             if (double.TryParse(dataSplited[0], out var_out))
                             {
-                                Application.Current.Dispatcher.Invoke(new Action(() => { mapObject.Xmm = var_out; }));
+                                Application.Current?.Dispatcher.Invoke(new Action(() => { mapObject.Xmm = var_out; }));
                             }
                         }
                         if (dataSplited.Length > 1 && dataSplited[1] != "")
@@ -1062,7 +1062,7 @@ server.MySocketEvent += Server_MySocketEvent;
                             double var_out;
                             if (double.TryParse(dataSplited[1], out var_out))
                             {
-                                Application.Current.Dispatcher.Invoke(new Action(() => { mapObject.Ymm = var_out; }));
+                                Application.Current?.Dispatcher.Invoke(new Action(() => { mapObject.Ymm = var_out; }));
                             }
                         }
                         if (dataSplited.Length > 2 && dataSplited[2] != "")
@@ -1070,7 +1070,7 @@ server.MySocketEvent += Server_MySocketEvent;
                             double var_out;
                             if (double.TryParse(dataSplited[2], out var_out))
                             {
-                                Application.Current.Dispatcher.Invoke(new Action(() => { mapObject.Angle = var_out; }));
+                                Application.Current?.Dispatcher.Invoke(new Action(() => { mapObject.Angle = var_out; }));
                             }
                         }
                     }
@@ -1088,7 +1088,7 @@ server.MySocketEvent += Server_MySocketEvent;
                             double var_out;
                             if (double.TryParse(dataSplited[0], out var_out))
                             {
-                                Application.Current.Dispatcher.Invoke(new Action(() => { mapObject.Angle = var_out; }));
+                                Application.Current?.Dispatcher.Invoke(new Action(() => { mapObject.Angle = var_out; }));
                             }
                         }
                     }
@@ -1783,14 +1783,14 @@ server.MySocketEvent += Server_MySocketEvent;
                     }
                     catch (Exception ex)
                     {
-                        Application.Current.Dispatcher.Invoke(new Action(() => { Esp32OmniSimulator.IsChecked = false; }));
+                        Application.Current?.Dispatcher.Invoke(new Action(() => { Esp32OmniSimulator.IsChecked = false; }));
                         Debug.WriteLine(ex.Message);
                     }
                 });
             }
             catch (Exception ex)
             {
-                Application.Current.Dispatcher.Invoke(new Action(() => { Esp32OmniSimulator.IsChecked = false; }));
+                Application.Current?.Dispatcher.Invoke(new Action(() => { Esp32OmniSimulator.IsChecked = false; }));
                 Debug.WriteLine(ex.Message);
             }
         }
