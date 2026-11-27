@@ -1,0 +1,89 @@
+# Guide d'utilisation - Éditeur de stratégie avec fichiers d'actions
+
+## 🎯 Objectif
+
+Remplacer les champs texte simples de "pré-action" et "post-action" par des **références à des fichiers texte** stockés dans un répertoire centralisé.
+
+## 📂 Structure de fichiers
+
+### Répertoire des actions
+
+Les fichiers d'actions sont localisés dans : `{répertoire d'exécution}/Actions/`
+
+Exemple: `Debug/Actions/`
+
+Les fichiers doivent être au format `.txt` et portent des noms explicites :
+- `demarrage.txt`
+- `stop.txt`
+- `recharge.txt`
+- `calibration.txt`
+- etc.
+
+### Affichage dans l'interface
+
+Dans les cellules de la grille, seul le **nom sans extension** s'affiche :
+- Fichier `demarrage.txt` → Affiche "demarrage"
+- Fichier `stop.txt` → Affiche "stop"
+
+## 🚀 Utilisation
+
+### Ouvrir le gestionnaire de fichiers
+
+1. Ouvrez l'**éditeur de stratégie**
+2. Cliquez sur le bouton **"Gérer les fichiers d'actions"**
+3. La fenêtre de gestion s'ouvre
+
+### Gestionnaire de fichiers
+
+#### Charger des fichiers texte
+1. Cliquez sur **"Charger des fichiers..."**
+2. Sélectionnez un ou plusieurs fichiers `.txt` sur votre ordinateur
+3. Les fichiers sont copiés dans le répertoire `Actions/`
+
+#### Créer un nouveau fichier
+1. Cliquez sur **"Nouveau fichier..."**
+2. Nommez votre fichier (`.txt` est ajouté automatiquement)
+3. Le fichier vide est créé et devient immédiatement éditable
+
+#### Modifier un fichier
+1. Sélectionnez un fichier dans la liste
+2. Modifiez le contenu dans la zone d'édition
+3. Cliquez sur **"Enregistrer"** pour sauvegarder
+
+#### Supprimer un fichier
+1. Sélectionnez le fichier à supprimer
+2. Cliquez sur **"Supprimer"**
+3. Confirmez la suppression
+
+### Sélectionner un fichier dans une action
+
+Pour **pré-action** :
+1. Dans la grille, trouvez la colonne "Pré-action"
+2. Cliquez sur le bouton **"..."** à droite du nom du fichier
+3. Une fenêtre s'ouvre avec la liste des fichiers disponibles
+4. Sélectionnez un fichier ou "(Aucune action)"
+5. Un aperçu du contenu s'affiche en lecture seule
+6. Cliquez **"Valider"** pour confirmer
+
+Pour **post-action** :
+- Même processus, mais colonne "Post-action"
+
+## 💾 Stockage des stratégies
+
+Les fichiers de stratégie JSON conservent les **noms de fichiers** (pas les chemins complets) :
+
+```json
+{
+  "date": "2026-11-27T12:00:00Z",
+  "actions": [
+	{
+	  "ID": 1,
+	  "desc": "Prise du 1er élément",
+	  "pre": "demarrage.txt",
+	  "post": "stop.txt"
+	}
+  ]
+}
+```
+
+Cela rend les stratégies **portables** : elles fonctionnent sur différents ordinateurs tant que les fichiers d'actions sont présents dans le répertoire `Actions/`.

@@ -340,7 +340,7 @@
                     <my:ucRobot x:Name="Robot" Radiusmm="135" Marginmm="20" IsSensorsVisible="Visible" MoveEvent="Robot_MoveEvent"
                                 Xmm="300" Ymm="1750" Angle="180" Panel.ZIndex="2" ImageSource="{StaticResource RobotOmniImg}"/>
                     <my:ucRobot x:Name="RobotGoTo" Radiusmm="135" Marginmm="20" IsSensorsVisible="Collapsed" Xmm="500" Ymm="500" Angle="180" Panel.ZIndex="2" ImageSource="{StaticResource RobotOmniImg}" Opacity="0.5" Visibility="{c:Binding IsExpanded, ElementName=Expander_RobotGoTo}"/>
-                    <my:ucRobot x:Name="RobotTarget" Radiusmm="135" Marginmm="20" IsSensorsVisible="Collapsed" Xmm="500" Ymm="1000" Angle="180" Panel.ZIndex="2" ImageSource="{StaticResource RobotOmniImg}" Opacity="0.5" Visibility="Collapsed"/>
+                    <my:ucRobot x:Name="RobotTarget" Radiusmm="135" Marginmm="20" IsSensorsVisible="Collapsed" Xmm="500" Ymm="1000" Angle="180" Panel.ZIndex="2" ImageSource="{StaticResource RobotOmniImg}" Opacity="0.5" Visibility="Visible"/>
                     <my:ucMapObject x:Name="Robot_2" NameText="R2" HeightMM="200" WidthMM="200" MoveEvent="Robot_2_MoveEvent" Xmm="1500" Ymm="500" Background="White" Opacity="0.7" Panel.ZIndex="2"
                                     Visibility="{c:Binding IsChecked, ElementName=MenuItemFakeRobot2}"/>
                     <my:ucMapObject x:Name="Robot_3" NameText="R3" HeightMM="200" WidthMM="200" MoveEvent="Robot_3_MoveEvent" Xmm="1500" Ymm="1000" Background="White" Opacity="0.7" Panel.ZIndex="2"

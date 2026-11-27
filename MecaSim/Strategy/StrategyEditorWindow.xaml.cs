@@ -9,8 +9,9 @@ using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Windows;
+using MecaSim.Classes;
 
-namespace MecaSim
+namespace MecaSim.Strategy
 {
     public partial class StrategyEditorWindow : Window
     {
@@ -20,7 +21,10 @@ namespace MecaSim
             Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
         };
 
+        private string currentStrategyDirectoryPath = string.Empty;
+        private string currentStrategyFilePath = string.Empty;
         public ObservableCollection<StrategyAction> Actions { get; } = new ObservableCollection<StrategyAction>();
+        public ObservableCollection<ActionFileItem> ActionFiles { get; } = new ObservableCollection<ActionFileItem>();
         public string Date { get; set; } = DateTime.UtcNow.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture);
 
         public static StrategyEditorWindowDesignData DesignData { get; } = new StrategyEditorWindowDesignData();
@@ -56,6 +60,40 @@ namespace MecaSim
             RemoveButton.Content = selectedCount > 1 ? "Supprimer les actions" : "Supprimer l'action";
         }
 
+        private void ManageActionFiles_Click(object sender, RoutedEventArgs e)
+        {
+            var managerWindow = new ActionFilesManagerWindow(currentStrategyDirectoryPath)
+            {
+                Owner = this
+            };
+            managerWindow.RefreshFileList();
+            managerWindow.Show();
+            RefreshActionFilesList();
+        }
+
+        private void RefreshActionFilesList()
+        {
+            ActionFiles.Clear();
+            if (Directory.Exists(currentStrategyDirectoryPath))
+            {
+                var files = Directory.GetFiles(currentStrategyDirectoryPath, "*.txt", SearchOption.TopDirectoryOnly)
+                    .OrderBy(f => Path.GetFileName(f));
+
+                foreach (string filePath in files)
+                {
+                    try
+                    {
+                        ActionFiles.Add(ActionFileItem.Create(filePath));
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(this, $"Erreur lors de la lecture du fichier {Path.GetFileName(filePath)} :\n{ex.Message}",
+                            "Erreur", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    }
+                }
+            }
+        }
+
         private void ChooseAllow_Click(object sender, RoutedEventArgs e)
         {
             if (sender is System.Windows.Controls.Button button && button.DataContext is StrategyAction action)
@@ -87,6 +125,37 @@ namespace MecaSim
             }
         }
 
+        private void ChoosePreAction_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is System.Windows.Controls.Button button && button.DataContext is StrategyAction action)
+                ChooseActionFile(action, true);
+        }
+
+        private void ChoosePostAction_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is System.Windows.Controls.Button button && button.DataContext is StrategyAction action)
+                ChooseActionFile(action, false);
+        }
+
+        private void ChooseActionFile(StrategyAction action, bool isPre)
+        {
+            RefreshActionFilesList();
+            var picker = new ActionFilePickerWindow(ActionFiles, isPre ? action.Pre : action.Post)
+            {
+                Owner = this
+            };
+
+            if (picker.ShowDialog() == true)
+            {
+                if (isPre)
+                    action.Pre = picker.SelectedFileName;
+                else
+                    action.Post = picker.SelectedFileName;
+
+                ActionsGrid.Items.Refresh();
+            }
+        }
+
         private void Open_Click(object sender, RoutedEventArgs e)
         {
             var dialog = new OpenFileDialog
@@ -109,6 +178,9 @@ namespace MecaSim
                 foreach (StrategyAction action in file.Actions)
                     Actions.Add(action);
                 Date = file.Date ?? string.Empty;
+                currentStrategyFilePath = dialog.FileName;
+                currentStrategyDirectoryPath = Path.GetDirectoryName(currentStrategyFilePath);
+                FilePathTextBox.Text = currentStrategyFilePath;
                 DataContext = null;
                 DataContext = this;
             }
@@ -141,6 +213,9 @@ namespace MecaSim
                 DateTextBox.GetBindingExpression(System.Windows.Controls.TextBox.TextProperty)?.UpdateTarget();
                 var file = new StrategyActionFile { Date = Date, Actions = Actions.ToList() };
                 File.WriteAllText(dialog.FileName, JsonSerializer.Serialize(file, jsonOptions));
+                currentStrategyFilePath = dialog.FileName;
+                currentStrategyDirectoryPath = Path.GetDirectoryName(currentStrategyFilePath);
+                FilePathTextBox.Text = currentStrategyFilePath;
             }
             catch (Exception ex)
             {
@@ -155,9 +230,9 @@ namespace MecaSim
 
         public ObservableCollection<StrategyAction> Actions { get; } = new ObservableCollection<StrategyAction>
         {
-            new StrategyAction { ID = 1, Description = "Prise du 1er element", VertexID = 2, Available = true, Iteration = 1, Pre = "PrePrise", Allow = new System.Collections.Generic.List<byte> { 2, 3 }, Deny = new System.Collections.Generic.List<byte> { 4 } },
-            new StrategyAction { ID = 2, Description = "Depose du 1er element", VertexID = 5, Iteration = 1, Post = "Depose", Allow = new System.Collections.Generic.List<byte> { 3 } },
-            new StrategyAction { ID = 3, Description = "Prise du 2eme element", VertexID = 6, Iteration = 1, Pre = "PrePrise", Allow = new System.Collections.Generic.List<byte> { 2 }, Deny = new System.Collections.Generic.List<byte> { 1, 4 } }
+            new StrategyAction { ID = 1, Description = "Prise du 1er element", VertexID = 2, Available = true, Iteration = 1, Pre = "PrePrise.txt", Allow = new System.Collections.Generic.List<byte> { 2, 3 }, Deny = new System.Collections.Generic.List<byte> { 4 } },
+            new StrategyAction { ID = 2, Description = "Depose du 1er element", VertexID = 5, Iteration = 1, Post = "Depose.txt", Allow = new System.Collections.Generic.List<byte> { 3 } },
+            new StrategyAction { ID = 3, Description = "Prise du 2eme element", VertexID = 6, Iteration = 1, Pre = "PrePrise.txt", Allow = new System.Collections.Generic.List<byte> { 2 }, Deny = new System.Collections.Generic.List<byte> { 1, 4 } }
         };
     }
 

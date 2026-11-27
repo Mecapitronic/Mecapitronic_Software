@@ -3,7 +3,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace MecaSim
+namespace MecaSim.Strategy
 {
     public partial class ActionReferencePickerWindow : Window
     {

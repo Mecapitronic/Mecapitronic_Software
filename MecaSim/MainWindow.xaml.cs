@@ -1,4 +1,5 @@
 ﻿using MecaSim.Classes;
+using MecaSim.Strategy;
 using MecaSim.UserControls;
 using Microsoft.Win32;
 using System;
@@ -1247,9 +1248,9 @@ namespace MecaSim
         }
 
 
-        ucVertex[] vertexList = new ucVertex[26];
-        ucCircle[] circleList = new ucCircle[0];
-        ucSegment[] segmentList = new ucSegment[2];
+        ucVertex[] vertexList = new ucVertex[16];
+        ucCircle[] circleList = new ucCircle[8];
+        ucSegment[] segmentList = new ucSegment[3];
         ucSegment[] adjacencySegmentList = new ucSegment[26];
         List<ucSegment> adjacencySegmentList2 = new List<ucSegment>();
         ucCircle[] obstacleListRobot = new ucCircle[10];
@@ -1846,7 +1847,7 @@ namespace MecaSim
 
         private void OpenStrategyEditor_Click(object sender, RoutedEventArgs e)
         {
-            new StrategyEditorWindow { Owner = this }.ShowDialog();
+            new StrategyEditorWindow { Owner = this }.Show();
         }
 
         private void MenuItemRobotGoto_Click(object sender, RoutedEventArgs e)

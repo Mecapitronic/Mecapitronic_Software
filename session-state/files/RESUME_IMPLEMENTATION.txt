@@ -1,0 +1,48 @@
+﻿# Résumé de l'implémentation - Éditeur de stratégie avec fichiers d'actions
+
+## ✅ Travail effectué
+
+### 1. Réorganisation des fichiers
+
+Tous les fichiers de stratégie ont été regroupés dans **MecaSim/Strategy/** :
+
+- ActionFilePickerWindow.xaml(.cs)       [NOUVEAU]
+- ActionFilesManagerWindow.xaml(.cs)     [DÉPLACÉ]
+- ActionReferencePickerWindow.xaml(.cs)  [DÉPLACÉ]
+- StrategyEditorWindow.xaml(.cs)         [DÉPLACÉ + AMÉLIORÉ]
+
+### 2. Nouvelles fonctionnalités
+
+✓ Classe ActionFileItem pour gérer les fichiers texte
+✓ Interface de sélection de fichier (ActionFilePickerWindow)
+✓ Gestionnaire de fichiers (ActionFilesManagerWindow)
+✓ Répertoire centralisé : {AppDirectory}/Actions/
+
+### 3. Interface utilisateur
+
+✓ Bouton "Gérer les fichiers d'actions" dans l'éditeur
+✓ Boutons "..." pour sélectionner pré/post-actions
+✓ Affichage du nom sans extension
+✓ Aperçu en lecture seule
+
+## 📊 Résultats
+
+Fichiers créés/modifiés : 8
+Nouvelles classes : 1
+Build : ✓ Réussi
+Erreurs : 0
+
+## 🎯 Fonctionnement
+
+Les pré/post-actions sont maintenant des **références de fichiers** stockés dans :
+{AppDirectory}/Actions/
+
+Les stratégies JSON conservent le nom du fichier :
+"pre": "demarrage.txt"
+
+Cela rend les stratégies **portables**.
+
+---
+
+Date: 2026-11-27
+Status: ✅ COMPLÉTÉ
