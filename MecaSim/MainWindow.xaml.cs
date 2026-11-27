@@ -251,7 +251,6 @@ namespace MecaSim
             SocketComPAMI_2.Stop();
             SocketComPAMI_3.Stop();
             SocketComPAMI_4.Stop();
-
         }
 
         private void Map_MouseMove(object sender, MouseEventArgs e)
@@ -375,7 +374,7 @@ namespace MecaSim
 
                     while (angle > 180) angle -= 360;
                     while (angle < -180) angle += 360;
-                    toSend += "00" + ";" + ((int)Robot_2.Xmm).ToString() + ";" + ((int)Robot_2.Ymm).ToString() + '\n';
+                    toSend += "00" + ":" + ((int)Robot_2.Xmm).ToString() + ":" + ((int)Robot_2.Ymm).ToString() + '\n';
                 }
                 if (Robot_3 != null & (bool)MenuItemFakeRobot3.IsChecked)
                 {
@@ -387,7 +386,7 @@ namespace MecaSim
 
                     while (angle > 180) angle -= 360;
                     while (angle < -180) angle += 360;
-                    toSend += "01" + ";" + ((int)Robot_3.Xmm).ToString() + ";" + ((int)Robot_3.Ymm).ToString() + '\n';
+                    toSend += "01" + ":" + ((int)Robot_3.Xmm).ToString() + ":" + ((int)Robot_3.Ymm).ToString() + '\n';
                 }
 
                 if (FwInterface.threadIsRunning && toSend != "")
@@ -1757,7 +1756,7 @@ namespace MecaSim
                         FirmwareRobot.SendUART2_byte(b);
                     }
                 }
-                string messagetoSend = "AddObs;2" + ";" + ((int)Robot_2.Xmm).ToString() + ";" + ((int)Robot_2.Ymm).ToString() + '\n';
+                string messagetoSend = "AddObs:2" + ":" + ((int)Robot_2.Xmm).ToString() + ":" + ((int)Robot_2.Ymm).ToString() + '\n';
                 //SocketComEsp32Omni.Send(messagetoSend);
             }
             else
@@ -1777,7 +1776,7 @@ namespace MecaSim
                         FirmwareRobot.SendUART2_byte(b);
                     }
                 }
-                string messagetoSend = "AddObs;2;0;0"+'\n';
+                string messagetoSend = "AddObs:2;0;0"+'\n';
                 //SocketComEsp32Omni.Send(messagetoSend);
             }
         }
@@ -1805,7 +1804,7 @@ namespace MecaSim
                 toSend[4] = (byte)((int)Robot_3.Ymm % 256);
                 toSend[5] = (byte)((int)Robot_3.Ymm >> 8);
                 toSend[6] = 0x0A;
-                string messagetoSend = "02" + ";" + ((int)Robot_3.Xmm).ToString() + ";" + ((int)Robot_3.Ymm).ToString() + '\n';
+                string messagetoSend = "02" + ":" + ((int)Robot_3.Xmm).ToString() + ":" + ((int)Robot_3.Ymm).ToString() + '\n';
 
                 if (FwInterface != null && FwInterface.threadIsRunning)
                 {
@@ -1824,7 +1823,7 @@ namespace MecaSim
                 toSend[4] = 0;
                 toSend[5] = 0;
                 toSend[6] = 0x0A;
-                //string messagetoSend = "01" + ";" + ((int)Robot_2.Xmm).ToString() + ";" + ((int)Robot_2.Ymm).ToString() + '\n';
+                //string messagetoSend = "01" + ":" + ((int)Robot_2.Xmm).ToString() + ":" + ((int)Robot_2.Ymm).ToString() + '\n';
 
                 if (FwInterface != null && FwInterface.threadIsRunning)
                 {
@@ -1860,7 +1859,7 @@ namespace MecaSim
         private void btRobotGoTo_Click(object sender, RoutedEventArgs e)
         {
             // Send to robot coordinates
-            SocketComEsp32Omni.Send("GoToPose:" + (int)RobotGoTo.Xmm + ";" + (int)RobotGoTo.Ymm + ";" + (int)RobotGoTo.Angle);
+            SocketComEsp32Omni.Send("GoToPose:" + (int)RobotGoTo.Xmm + ":" + (int)RobotGoTo.Ymm + ":" + (int)RobotGoTo.Angle);
         }
 
         private void Esp32OmniSimulator_Checked(object sender, RoutedEventArgs e)
@@ -1952,7 +1951,7 @@ namespace MecaSim
             {
                 if ((int)lastPosRobot_2.X != (int)Robot_2.Xmm || (int)lastPosRobot_2.Y != (int)Robot_2.Ymm)
                 {
-                    string messagetoSend = "AddObs;8" + ";" + ((int)Robot_2.Xmm).ToString() + ";" + ((int)Robot_2.Ymm).ToString() + '\n';
+                    string messagetoSend = "AddObs:8" + ":" + ((int)Robot_2.Xmm).ToString() + ":" + ((int)Robot_2.Ymm).ToString() + '\n';
                     SocketComEsp32Omni.Send(messagetoSend);
                     lastPosRobot_2.X = (int)Robot_2.Xmm;
                     lastPosRobot_2.Y = (int)Robot_2.Ymm;
@@ -1962,7 +1961,7 @@ namespace MecaSim
             {
                 if ((int)lastPosRobot_2.X != 0 || (int)lastPosRobot_2.Y != 0)
                 {
-                    string messagetoSend = "AddObs;8" + ";" + (0).ToString() + ";" + (0).ToString() + '\n';
+                    string messagetoSend = "AddObs:8" + ":" + (0).ToString() + ":" + (0).ToString() + '\n';
                     SocketComEsp32Omni.Send(messagetoSend);
                     lastPosRobot_2.X = 0;
                     lastPosRobot_2.Y = 0;
@@ -1972,7 +1971,7 @@ namespace MecaSim
             {
                 if ((int)lastPosRobot_3.X != (int)Robot_3.Xmm || (int)lastPosRobot_3.Y != (int)Robot_3.Ymm)
                 {
-                    string messagetoSend = "AddObs;9" + ";" + ((int)Robot_3.Xmm).ToString() + ";" + ((int)Robot_3.Ymm).ToString() + '\n';
+                    string messagetoSend = "AddObs:9" + ":" + ((int)Robot_3.Xmm).ToString() + ":" + ((int)Robot_3.Ymm).ToString() + '\n';
                     SocketComEsp32Omni.Send(messagetoSend);
                     lastPosRobot_3.X = (int)Robot_3.Xmm;
                     lastPosRobot_3.Y = (int)Robot_3.Ymm;
@@ -1982,7 +1981,7 @@ namespace MecaSim
             {
                 if ((int)lastPosRobot_3.X != 0 || (int)lastPosRobot_3.Y != 0)
                 {
-                    string messagetoSend = "AddObs;9" + ";" + (0).ToString() + ";" + (0).ToString() + '\n';
+                    string messagetoSend = "AddObs:9" + ":" + (0).ToString() + ":" + (0).ToString() + '\n';
                     SocketComEsp32Omni.Send(messagetoSend);
                     lastPosRobot_3.X = 0;
                     lastPosRobot_3.Y = 0;
@@ -2002,12 +2001,12 @@ namespace MecaSim
             }
             if ((bool)!MenuItemFakeRobot2.IsChecked)
             {
-                string messagetoSend = "AddObs;8" + ";" + 0 + ";" + 0 + '\n';
+                string messagetoSend = "AddObs:8" + ":" + 0 + ":" + 0 + '\n';
                 SocketComEsp32Omni.Send(messagetoSend);
             }
             if ((bool)!MenuItemFakeRobot3.IsChecked)
             {
-                string messagetoSend = "AddObs;9" + ";" + 0 + ";" + 0 + '\n';
+                string messagetoSend = "AddObs:9" + ":" + 0 + ":" + 0 + '\n';
                 SocketComEsp32Omni.Send(messagetoSend);
             }
         }
