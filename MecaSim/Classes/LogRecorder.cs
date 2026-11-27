@@ -49,10 +49,9 @@ namespace MecaSim.Classes
             {
                 StreamWriter _streamWriter = new StreamWriter(_fileToWrite, true);
                 _streamWriter.Close();
-                string[] dir = Directory.GetFiles(@".\", "log*.txt");
                 FileInfo fInfo = new FileInfo(_fileToWrite);
                 if ((fInfo.Length > 1048576) || (forced))           //1Mo = 1048576 octets
-                    File.Move(_fileToWrite, "log_" + dir.Length + ".txt");
+                    File.Move(_fileToWrite, "log_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".txt");
                 _streamWriter.Close();
             }
             catch (Exception e)
