@@ -19,7 +19,7 @@
                 </ContextMenu>
             </StackPanel.ContextMenu>
             <DockPanel Height="30">
-                <Expander x:Name="expTrRx" DockPanel.Dock="Left" IsExpanded="True"></Expander>
+                <Expander x:Name="expTrRx" DockPanel.Dock="Left" IsExpanded="{Binding IsTrRxExpanded, ElementName=mySocketComH, Mode=TwoWay}"></Expander>
                 <Button x:Name="btSocketClose" Width="40" DockPanel.Dock="Right" Content="Close"  Click="btSocketClose_Click" IsEnabled="False"/>
                 <Button x:Name="btClear" Width="40" DockPanel.Dock="Right" Content="Clear" Margin="0,0,0,0" IsEnabled="True" Click="btClear_Click"/>
                 

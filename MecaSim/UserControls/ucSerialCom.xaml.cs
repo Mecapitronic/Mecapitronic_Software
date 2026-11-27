@@ -15,6 +15,15 @@ namespace MecaSim.UserControls
     /// </summary>
     public partial class ucSerialCom : UserControl, INotifyPropertyChanged
     {
+        public static readonly DependencyProperty IsTrRxExpandedProperty =
+            DependencyProperty.Register(nameof(IsTrRxExpanded), typeof(bool), typeof(ucSerialCom), new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault));
+
+        public bool IsTrRxExpanded
+        {
+            get => (bool)GetValue(IsTrRxExpandedProperty);
+            set => SetValue(IsTrRxExpandedProperty, value);
+        }
+
         #region INotifyPropertyChanged members
         public event PropertyChangedEventHandler PropertyChanged;
         private void OnPropertyChanged(string propertyName)

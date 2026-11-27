@@ -28,7 +28,7 @@
     <Grid>
         <StackPanel x:Name="SerialConfig" Orientation="Vertical" Width="auto" HorizontalAlignment="Stretch">
             <DockPanel>
-                <Expander x:Name="expTrRx" IsExpanded="False"></Expander>
+                <Expander x:Name="expTrRx" IsExpanded="{Binding IsTrRxExpanded, ElementName=mySerialCom, Mode=TwoWay}"></Expander>
                 <Label Content="{Binding Title, FallbackValue=Title,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:ucSerialCom}}}"
                    Padding="0"  FontSize="15" HorizontalContentAlignment="Center" BorderBrush="Black" BorderThickness="1"/>
             </DockPanel>

@@ -20,6 +20,15 @@ namespace MecaSim.UserControls
     /// </summary>
     public partial class ucSocketCom : UserControl, INotifyPropertyChanged
     {
+        public static readonly DependencyProperty IsTrRxExpandedProperty =
+            DependencyProperty.Register(nameof(IsTrRxExpanded), typeof(bool), typeof(ucSocketCom), new FrameworkPropertyMetadata(true, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault));
+
+        public bool IsTrRxExpanded
+        {
+            get => (bool)GetValue(IsTrRxExpandedProperty);
+            set => SetValue(IsTrRxExpandedProperty, value);
+        }
+
         #region INotifyPropertyChanged members
         public event PropertyChangedEventHandler PropertyChanged;
         private void OnPropertyChanged(string propertyName)

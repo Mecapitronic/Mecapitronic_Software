@@ -126,10 +126,10 @@
         </StackPanel>
 
         <StackPanel Grid.Column="0" Grid.Row="1" Orientation="Vertical" VerticalAlignment="Top" Visibility="{c:Binding IsChecked, ElementName=ToggleSerialCom}">
-            <my:ucSerialCom x:Name="SerialComRobot" Title="Robot Serial" MyEvent="SerialComRobot_MyEvent" BaudRate="230400" Visibility="Visible"/>
-            <my:ucSocketCom x:Name="SocketComEsp32Lidar" Title="Esp32Lidar" MyEvent="SocketComEsp32Lidar_MyEvent"/>
+            <my:ucSerialCom x:Name="SerialComRobot" Title="Robot Serial" MyEvent="SerialComRobot_MyEvent" BaudRate="230400" IsTrRxExpanded="False" Visibility="Visible"/>
+            <my:ucSocketCom x:Name="SocketComEsp32Lidar" Title="Esp32Lidar" MyEvent="SocketComEsp32Lidar_MyEvent" IsTrRxExpanded="False"/>
             <!--my:ucSerialCom x:Name="SerialComEsp32Lidar" Title="Esp32Lidar" MyEvent="SerialComEsp32Lidar_MyEvent" BaudRate="921600" /-->
-            <my:ucSocketCom x:Name="SocketComEsp32Omni" Title="Omni" MyEvent="SocketComEsp32Omni_MyEvent"/>
+            <my:ucSocketCom x:Name="SocketComEsp32Omni" Title="Omni" MyEvent="SocketComEsp32Omni_MyEvent" IsTrRxExpanded="True"/>
         </StackPanel>
 
         <StackPanel Grid.Column="2" Grid.Row="1" Orientation="Vertical" Visibility="{c:Binding IsChecked, ElementName=ToggleRobotsCoord}">
@@ -359,9 +359,9 @@
 
         <StackPanel Grid.Column="6" Grid.Row="1" Orientation="Vertical" VerticalAlignment="Top" Visibility="{c:Binding IsChecked, ElementName=TogglePAMI}">
             <my:ucSocketCom x:Name="SocketComPAMI_1" Title="PAMI 1" MyEvent="SocketComPAMI_1_MyEvent"/>
-            <my:ucSocketCom x:Name="SocketComPAMI_2" Title="PAMI 2" MyEvent="SocketComPAMI_2_MyEvent"/>
-            <my:ucSocketCom x:Name="SocketComPAMI_3" Title="PAMI 3" MyEvent="SocketComPAMI_3_MyEvent"/>
-            <my:ucSocketCom x:Name="SocketComPAMI_4" Title="PAMI 4" MyEvent="SocketComPAMI_4_MyEvent"/>
+            <my:ucSocketCom x:Name="SocketComPAMI_2" Title="PAMI 2" MyEvent="SocketComPAMI_2_MyEvent" IsTrRxExpanded="False"/>
+            <my:ucSocketCom x:Name="SocketComPAMI_3" Title="PAMI 3" MyEvent="SocketComPAMI_3_MyEvent" IsTrRxExpanded="False"/>
+            <my:ucSocketCom x:Name="SocketComPAMI_4" Title="PAMI 4" MyEvent="SocketComPAMI_4_MyEvent" IsTrRxExpanded="False"/>
         </StackPanel>
 
         <StackPanel Grid.Column="8" Grid.Row="1" Orientation="Vertical" Visibility="{c:Binding IsChecked, ElementName=ToggleFirmware}">
