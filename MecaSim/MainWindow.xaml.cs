@@ -1845,6 +1845,11 @@ namespace MecaSim
             ownedWindow.Show();
         }
 
+        private void OpenStrategyEditor_Click(object sender, RoutedEventArgs e)
+        {
+            new StrategyEditorWindow { Owner = this }.ShowDialog();
+        }
+
         private void MenuItemRobotGoto_Click(object sender, RoutedEventArgs e)
         {
             Expander_RobotGoTo.IsExpanded = true;

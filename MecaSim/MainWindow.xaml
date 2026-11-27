@@ -105,6 +105,14 @@
                     </StackPanel>
                 </Button>
             </ToolBar>
+            <ToolBar x:Name="ToolBarStrategy">
+                <Button x:Name="btOpenStrategyEditor" Click="OpenStrategyEditor_Click" ToolTip="Ouvrir l'&#233;diteur de strat&#233;gie">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="{StaticResource Strategy}" Width="20" Height="20" Stretch="Uniform"/>
+                        <Label Content="Strategy"/>
+                    </StackPanel>
+                </Button>
+            </ToolBar>
         </ToolBarTray>
 
         <StackPanel x:Name="spLoggerReplay" Grid.ColumnSpan="99" Grid.Row="2">

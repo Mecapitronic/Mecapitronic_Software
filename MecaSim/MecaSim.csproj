@@ -34,6 +34,7 @@
     <None Remove="Ressources\robot_2025_2.png" />
     <None Remove="Ressources\robot_2026.png" />
     <None Remove="Ressources\step.png" />
+    <None Remove="Ressources\strategy.png" />
     <None Remove="Ressources\Terrain2026.png" />
     <None Remove="Ressources\Terrain2026_2.png" />
     <None Remove="Ressources\terrain_2024_180.png" />
@@ -97,6 +98,9 @@
 	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 	  </Resource>
 	  <Resource Include="Ressources\stop.png">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </Resource>
+	  <Resource Include="Ressources\strategy.png">
 	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 	  </Resource>
 	  <Resource Include="Ressources\Terrain2026.png" />

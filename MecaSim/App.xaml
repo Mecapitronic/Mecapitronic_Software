@@ -24,6 +24,7 @@
         <ImageSource x:Key="Pause">/Ressources/pause.png</ImageSource>
         <ImageSource x:Key="Record">/Ressources/record.png</ImageSource>
         <ImageSource x:Key="Graph">/Ressources/graph.png</ImageSource>
+        <ImageSource x:Key="Strategy">/Ressources/strategy.png</ImageSource>
         <ImageSource x:Key="Icone">/Ressources/MecapiLogo.ico</ImageSource>
         <ImageSource x:Key="Map2024">/Ressources/terrain_2024.png</ImageSource>
         <ImageSource x:Key="Map2024_180">/Ressources/terrain_2024_180.png</ImageSource>
